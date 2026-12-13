@@ -1,4 +1,4 @@
-const CACHE_NAME = 'exam-drill-cache-v11';
+const CACHE_NAME = 'exam-drill-cache-v16';
 const ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,6 @@ const ASSETS = [
   './icon.svg',
   './js/app.js?v=20261206-10',
   './js/dataLoader.js?v=20261206-10',
-  './js/diagrams.js?v=20261206-10',
   './js/quizEngine.js?v=20261206-10',
   './js/storage.js?v=20261206-10',
   './js/studyFormatter.js?v=20261206-10',

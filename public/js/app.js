@@ -1,5 +1,4 @@
 import { loadSubjectData, loadSubjects } from './dataLoader.js?v=20261206-10';
-import { createDiagramCardElement } from './diagrams.js?v=20261206-10';
 import {
   buildExamPaper,
   filterQuestionsByChapters,
@@ -17,7 +16,10 @@ import {
 import {
   buildFormattedFactFragment,
   buildFormattedFragment,
+  buildPatternClueFragment,
+  buildPatternHighlightedFragment,
   createFormattedTrapElement,
+  detectPatternSignal,
 } from './studyFormatter.js?v=20261206-10';
 
 const THEME_STORAGE_KEY = 'exam-drill-app:theme';
@@ -45,7 +47,7 @@ const ui = {
     concept: document.getElementById('stage-concept'),
     exam: document.getElementById('stage-exam'),
     review: document.getElementById('stage-review'),
-    diagrams: document.getElementById('stage-diagrams'),
+    pattern: document.getElementById('stage-pattern'),
   },
   notesViewBtns: Array.from(document.querySelectorAll('[data-notes-view]')),
   notesExpandAllBtn: document.getElementById('notes-expand-all-btn'),
@@ -67,11 +69,10 @@ const ui = {
   reviewBookmarkCount: document.getElementById('review-bookmark-count'),
   reviewHintCount: document.getElementById('review-hint-count'),
   reviewBody: document.getElementById('review-body'),
-  diagramsGrid: document.getElementById('diagrams-grid'),
-  diagramModal: document.getElementById('diagram-modal'),
-  diagramModalTitle: document.getElementById('diagram-modal-title'),
-  diagramModalBody: document.getElementById('diagram-modal-body'),
-  diagramModalClose: document.getElementById('diagram-modal-close'),
+  patternBody: document.getElementById('pattern-body'),
+  patternFilterBtns: Array.from(document.querySelectorAll('[data-pattern-filter]')),
+  patternShuffleBtn: document.getElementById('pattern-shuffle-btn'),
+  patternResetBtn: document.getElementById('pattern-reset-btn'),
   noteModal: document.getElementById('note-modal'),
   noteModalTitle: document.getElementById('note-modal-title'),
   noteModalBody: document.getElementById('note-modal-body'),
@@ -109,6 +110,13 @@ let reviewViewMode = 'single'; // 'single' | 'list'
 let reviewChapterFilter = 'all';
 let reviewIndex = 0;
 let reviewSessions = {}; // { [questionId]: { question, selected: string[], result: object | null } }
+
+// ⚡ 패턴 스피드 찍기 세션 상태
+let patternFilter = 'all'; // 'all' | 'likely_false' | 'likely_true'
+let patternDeck = [];
+let patternIndex = 0;
+let patternAnswered = null; // { pickedSignal, isCorrect }
+let patternStats = { solved: 0, correct: 0, streak: 0, bestStreak: 0 };
 
 // 문항별 비차단 개념/힌트 사이드 패널 상태: { [paneKey]: { showAll: boolean, title: string } }
 let openInlineNotes = {};
@@ -202,7 +210,11 @@ function resolveSelectedChapterIds(subjectData, progress) {
     return validChapterIds;
   }
   const validSet = new Set(validChapterIds);
-  return progress.selectedChapterIds.filter((id) => validSet.has(id));
+  const matched = progress.selectedChapterIds.filter((id) => validSet.has(id));
+  if (matched.length === 0 && progress.selectedChapterIds.length > 0) {
+    return validChapterIds;
+  }
+  return matched;
 }
 
 function getCurrentProgress() {
@@ -287,22 +299,6 @@ function toggleBookmark(questionId) {
         : [...prev.bookmarkIds, questionId],
     };
   });
-}
-
-function openDiagramModal(diagrams, titleText = '관련 필수 도표') {
-  if (!ui.diagramModal || !Array.isArray(diagrams) || diagrams.length === 0) return;
-  ui.diagramModalTitle.textContent = titleText;
-  ui.diagramModalBody.innerHTML = '';
-  for (const diagram of diagrams) {
-    ui.diagramModalBody.appendChild(
-      createDiagramCardElement(diagram, getChapterLabel(diagram.chapterId))
-    );
-  }
-  if (typeof ui.diagramModal.showModal === 'function') {
-    ui.diagramModal.showModal();
-  } else {
-    ui.diagramModal.setAttribute('open', 'open');
-  }
 }
 
 function createStudyNoteCardElement(note, { showCheck = false, onAfterCheck = null } = {}) {
@@ -444,38 +440,6 @@ function createStudyNoteCardElement(note, { showCheck = false, onAfterCheck = nu
     }
     callout.appendChild(trapList);
     card.appendChild(callout);
-  }
-
-  if (note.diagramId) {
-    const diagram = getDiagramById(note.diagramId);
-    if (diagram) {
-      const diagWrap = document.createElement('div');
-      diagWrap.className = 'note-diagram-inline';
-
-      const toggleBtn = document.createElement('button');
-      toggleBtn.type = 'button';
-      toggleBtn.className = 'btn btn-secondary note-diagram-toggle';
-      toggleBtn.setAttribute('aria-expanded', 'false');
-      toggleBtn.textContent = `관련 도표 펼치기 · ${diagram.title}`;
-
-      const panel = document.createElement('div');
-      panel.className = 'note-diagram-panel';
-      panel.hidden = true;
-      panel.appendChild(createDiagramCardElement(diagram, getChapterLabel(diagram.chapterId)));
-
-      toggleBtn.addEventListener('click', () => {
-        const willOpen = panel.hidden;
-        panel.hidden = !willOpen;
-        toggleBtn.setAttribute('aria-expanded', String(willOpen));
-        toggleBtn.textContent = willOpen
-          ? `관련 도표 접기 · ${diagram.title}`
-          : `관련 도표 펼치기 · ${diagram.title}`;
-      });
-
-      diagWrap.appendChild(toggleBtn);
-      diagWrap.appendChild(panel);
-      card.appendChild(diagWrap);
-    }
   }
 
   return card;
@@ -653,23 +617,14 @@ function createBookmarkButton(questionId, onAfterToggle) {
   return btn;
 }
 
-function createDiagramQuickButton(diagramId) {
-  if (!diagramId) return null;
-  const diagram = getDiagramById(diagramId);
-  if (!diagram) return null;
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'btn btn-secondary';
-  btn.textContent = '도표 보기';
-  btn.addEventListener('click', () => {
-    openDiagramModal([diagram], `필수 도표 · ${diagram.title}`);
-  });
-  return btn;
+function createDiagramQuickButton() {
+  return null;
 }
 
-function renderChoiceReviews(choiceReviews) {
+function renderChoiceReviews(choiceReviews, questionType = 'multi_correct') {
   const wrap = document.createElement('div');
   wrap.className = 'rationale-list';
+  const isSingleNegative = questionType === 'single_negative';
 
   choiceReviews.forEach((choice, idx) => {
     const item = document.createElement('div');
@@ -681,7 +636,9 @@ function renderChoiceReviews(choiceReviews) {
     header.className = 'rationale-header';
 
     const num = document.createElement('span');
-    num.textContent = `${idx + 1}. ${choice.text}`;
+    num.className = 'rationale-choice-text';
+    num.appendChild(document.createTextNode(`${idx + 1}. `));
+    num.appendChild(buildPatternHighlightedFragment(choice.text || ''));
     header.appendChild(num);
 
     const truthBadge = document.createElement('span');
@@ -694,6 +651,26 @@ function renderChoiceReviews(choiceReviews) {
       pickedBadge.className = 'badge badge-primary';
       pickedBadge.textContent = '내 선택';
       header.appendChild(pickedBadge);
+    }
+
+    const autoDetected = detectPatternSignal(choice.text || '');
+    const signal = choice.patternSignal || autoDetected.signal;
+    const hintText = choice.patternHint || autoDetected.defaultHint;
+
+    if (signal === 'likely_true') {
+      const patBadge = document.createElement('span');
+      patBadge.className = 'badge badge-pattern-true';
+      patBadge.textContent = isSingleNegative
+        ? '🔵 참 패턴 (오답 소거 대상)'
+        : '🔵 참 패턴 (정답 가능성↑)';
+      header.appendChild(patBadge);
+    } else if (signal === 'likely_false') {
+      const patBadge = document.createElement('span');
+      patBadge.className = 'badge badge-pattern-false';
+      patBadge.textContent = isSingleNegative
+        ? '🔴 거짓 패턴 (정답 가능성↑)'
+        : '🔴 거짓 패턴 (오답 가능성↑)';
+      header.appendChild(patBadge);
     }
 
     if (choice.trapTag) {
@@ -709,6 +686,16 @@ function renderChoiceReviews(choiceReviews) {
 
     item.appendChild(header);
     item.appendChild(rationale);
+
+    if (hintText) {
+      const hintLine = document.createElement('p');
+      hintLine.className = `pattern-hint-line ${
+        signal === 'likely_false' ? 'is-pattern-false' : 'is-pattern-true'
+      }`;
+      hintLine.textContent = hintText;
+      item.appendChild(hintLine);
+    }
+
     wrap.appendChild(item);
   });
 
@@ -816,8 +803,11 @@ function renderSummary() {
   const filteredNotesCount = (currentSubjectData.studyNotes || []).filter((n) =>
     selectedIds.includes(n.chapterId)
   ).length;
+  const patternDrillCount = (currentSubjectData.conceptQuestions || []).filter(
+    (q) => Boolean(detectPatternSignal(q.prompt || '').signal)
+  ).length;
   ui.examConfigNote.textContent =
-    `실전 모의고사 설정: 목표 ${cfg.totalQuestions}문항 (복수정답 ${multiPct}% · 단일부정 ${singlePct}%), 선택 단원 개념 정리 ${filteredNotesCount}주제, 필수 도표 ${currentSubjectData.diagrams.length}종 등록됨.`;
+    `실전 모의고사 설정: 목표 ${cfg.totalQuestions}문항 (복수정답 ${multiPct}% · 단일부정 ${singlePct}%), 선택 테마 초압축 요약 ${filteredNotesCount}장, ⚡ 패턴 스피드 찍기 ${patternDrillCount}선지 등록됨.`;
 }
 
 function updateReviewCounts() {
@@ -1259,7 +1249,11 @@ function rebuildConceptDeck() {
   const selectedIds = resolveSelectedChapterIds(currentSubjectData, progress);
   const byChapter = filterQuestionsByChapters(currentSubjectData.conceptQuestions, selectedIds);
   const byType =
-    conceptFilter === 'all' ? byChapter : byChapter.filter((q) => q.type === conceptFilter);
+    conceptFilter === 'all'
+      ? byChapter
+      : conceptFilter === 'priority'
+        ? byChapter.filter((q) => q.priorityTag === 'high_miss' || q.priorityTag === 'high_hit')
+        : byChapter.filter((q) => q.type === conceptFilter);
   const completedSet = new Set(progress.completedConceptIds || []);
   const filtered = conceptUnmasteredOnly
     ? byType.filter((q) => !completedSet.has(q.id))
@@ -1333,6 +1327,18 @@ function renderConceptStage() {
   typeBadge.textContent = getQuestionTypeLabel(question);
   badges.appendChild(typeBadge);
 
+  if (question.priorityTag === 'high_miss') {
+    const pBadge = document.createElement('span');
+    pBadge.className = 'badge badge-high-miss';
+    pBadge.textContent = `🔥 ${question.priorityLabel || '고오답'}`;
+    badges.appendChild(pBadge);
+  } else if (question.priorityTag === 'high_hit') {
+    const pBadge = document.createElement('span');
+    pBadge.className = 'badge badge-high-hit';
+    pBadge.textContent = `⭐ ${question.priorityLabel || '고정답률'}`;
+    badges.appendChild(pBadge);
+  }
+
   if (isCompleted) {
     const doneBadge = document.createElement('span');
     doneBadge.className = 'badge badge-success';
@@ -1360,7 +1366,11 @@ function renderConceptStage() {
 
   const prompt = document.createElement('p');
   prompt.className = 'question-prompt';
-  prompt.textContent = question.prompt;
+  if (conceptCurrentResult) {
+    prompt.appendChild(buildPatternHighlightedFragment(question.prompt || ''));
+  } else {
+    prompt.textContent = question.prompt;
+  }
   mainCol.appendChild(prompt);
 
   const handleAnswer = (answerInput) => {
@@ -1460,8 +1470,20 @@ function renderConceptStage() {
       feedback.appendChild(trap);
     }
 
+    const autoPat = detectPatternSignal(question.prompt || '');
+    const patSignal = question.patternSignal || autoPat.signal;
+    const patHint = question.patternHint || autoPat.defaultHint;
+    if (patSignal && patHint) {
+      const patLine = document.createElement('p');
+      patLine.className = `pattern-hint-line ${
+        patSignal === 'likely_false' ? 'is-pattern-false' : 'is-pattern-true'
+      }`;
+      patLine.textContent = patHint;
+      feedback.appendChild(patLine);
+    }
+
     if (conceptCurrentResult.choiceReviews.length > 0) {
-      feedback.appendChild(renderChoiceReviews(conceptCurrentResult.choiceReviews));
+      feedback.appendChild(renderChoiceReviews(conceptCurrentResult.choiceReviews, conceptCurrentResult.type));
     }
 
     mainCol.appendChild(feedback);
@@ -1652,7 +1674,11 @@ function createExamQuestionCard({
 
   const prompt = document.createElement('p');
   prompt.className = 'question-prompt';
-  prompt.textContent = question.prompt;
+  if (conceptCurrentResult) {
+    prompt.appendChild(buildPatternHighlightedFragment(question.prompt || ''));
+  } else {
+    prompt.textContent = question.prompt;
+  }
   mainCol.appendChild(prompt);
 
   const choiceList = document.createElement('div');
@@ -1738,7 +1764,7 @@ function createExamQuestionCard({
       feedback.appendChild(sum);
     }
 
-    feedback.appendChild(renderChoiceReviews(qResult.choiceReviews));
+    feedback.appendChild(renderChoiceReviews(qResult.choiceReviews, qResult.type));
     mainCol.appendChild(feedback);
   }
 
@@ -2327,7 +2353,7 @@ function renderReviewStage() {
       }
 
       if (session.result.choiceReviews.length > 0) {
-        feedback.appendChild(renderChoiceReviews(session.result.choiceReviews));
+        feedback.appendChild(renderChoiceReviews(session.result.choiceReviews, session.result.type));
       }
 
       const actionBar = document.createElement('div');
@@ -2419,23 +2445,221 @@ function renderReviewStage() {
 }
 
 // =========================================================
-// Stage 4: 필수 도표 뷰어
+// Stage 4: ⚡ 패턴 스피드 찍기 (1초 직관 훈련)
 // =========================================================
-function renderDiagramsStage() {
-  ui.diagramsGrid.innerHTML = '';
-  if (!currentSubjectData || currentSubjectData.diagrams.length === 0) {
-    const empty = document.createElement('div');
-    empty.className = 'empty-state';
-    empty.textContent = '등록된 필수 도표가 없습니다.';
-    ui.diagramsGrid.appendChild(empty);
+function rebuildPatternDeck(shouldShuffle = false) {
+  if (!currentSubjectData) {
+    patternDeck = [];
+    patternIndex = 0;
+    patternAnswered = null;
     return;
   }
 
-  for (const diagram of currentSubjectData.diagrams) {
-    ui.diagramsGrid.appendChild(
-      createDiagramCardElement(diagram, getChapterLabel(diagram.chapterId))
-    );
+  const progress = getCurrentProgress();
+  const selectedIds = resolveSelectedChapterIds(currentSubjectData, progress);
+  const byChapter = filterQuestionsByChapters(currentSubjectData.conceptQuestions, selectedIds);
+
+  const candidates = byChapter
+    .map((q) => {
+      const auto = detectPatternSignal(q.prompt || '');
+      if (!auto.signal) return null;
+      const hint = q.patternHint || auto.defaultHint;
+      return { ...q, _patternSignal: auto.signal, _patternHint: hint };
+    })
+    .filter(Boolean);
+
+  const filtered =
+    patternFilter === 'all'
+      ? candidates
+      : candidates.filter((q) => q._patternSignal === patternFilter);
+
+  patternDeck = shouldShuffle ? shuffleArray(filtered) : filtered;
+  patternIndex = 0;
+  patternAnswered = null;
+}
+
+function renderPatternStage() {
+  if (!ui.patternBody) return;
+  ui.patternBody.innerHTML = '';
+
+  if (patternDeck.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    empty.textContent = '선택한 테마·필터에 해당하는 패턴 문제가 없습니다. 상단 학습 범위나 필터를 확인하세요.';
+    ui.patternBody.appendChild(empty);
+    return;
   }
+
+  const rate =
+    patternStats.solved > 0 ? Math.round((patternStats.correct / patternStats.solved) * 100) : 0;
+
+  const strip = document.createElement('div');
+  strip.className = 'pattern-score-strip';
+  strip.innerHTML = `
+    <span>진행 <strong>${patternIndex + 1} / ${patternDeck.length}</strong></span>
+    <span>정답률 <strong>${rate}%</strong> (${patternStats.correct}/${patternStats.solved})</span>
+    <span>🔥 연속 정답 <strong>${patternStats.streak}</strong> (최고 ${patternStats.bestStreak})</span>
+  `;
+  ui.patternBody.appendChild(strip);
+
+  const item = patternDeck[patternIndex];
+  const card = document.createElement('article');
+  card.className = 'question-card';
+
+  const badges = document.createElement('div');
+  badges.className = 'badge-group';
+
+  const chBadge = document.createElement('span');
+  chBadge.className = 'badge';
+  chBadge.textContent = getChapterLabel(item.chapterId);
+  badges.appendChild(chBadge);
+
+  if (item.priorityTag === 'high_miss') {
+    const pBadge = document.createElement('span');
+    pBadge.className = 'badge badge-high-miss';
+    pBadge.textContent = `🔥 ${item.priorityLabel || '고오답'}`;
+    badges.appendChild(pBadge);
+  } else if (item.priorityTag === 'high_hit') {
+    const pBadge = document.createElement('span');
+    pBadge.className = 'badge badge-high-hit';
+    pBadge.textContent = `⭐ ${item.priorityLabel || '고정답률'}`;
+    badges.appendChild(pBadge);
+  }
+
+  if (patternAnswered) {
+    const sigBadge = document.createElement('span');
+    sigBadge.className = `badge ${
+      item._patternSignal === 'likely_false' ? 'badge-pattern-false' : 'badge-pattern-true'
+    }`;
+    sigBadge.textContent =
+      item._patternSignal === 'likely_false'
+        ? '🔴 거짓 패턴 (X 유력)'
+        : '🔵 참 패턴 (O 유력)';
+    badges.appendChild(sigBadge);
+  }
+
+  card.appendChild(badges);
+
+  const prompt = document.createElement('p');
+  prompt.className = 'question-prompt pattern-prompt';
+  if (patternAnswered) {
+    prompt.appendChild(buildPatternHighlightedFragment(item.prompt || ''));
+  } else {
+    prompt.appendChild(buildPatternClueFragment(item.prompt || ''));
+  }
+  card.appendChild(prompt);
+
+  const handlePick = (pickedOX) => {
+    if (patternAnswered) return;
+    const isCorrect = pickedOX === item.answer;
+    patternAnswered = { pickedOX, isCorrect };
+    patternStats.solved += 1;
+    if (isCorrect) {
+      patternStats.correct += 1;
+      patternStats.streak += 1;
+      if (patternStats.streak > patternStats.bestStreak) {
+        patternStats.bestStreak = patternStats.streak;
+      }
+    } else {
+      patternStats.streak = 0;
+    }
+    renderPatternStage();
+  };
+
+  const btnGrid = document.createElement('div');
+  btnGrid.className = 'pattern-choice-grid';
+
+  const oBtn = document.createElement('button');
+  oBtn.type = 'button';
+  oBtn.className = 'pattern-pick-btn pattern-btn-ox';
+  oBtn.disabled = Boolean(patternAnswered);
+  oBtn.innerHTML = '<strong>O (참)</strong><span>진하게 표시된 특징이 참(올바른) 패턴</span>';
+  if (patternAnswered) {
+    if (item.answer === 'O') oBtn.classList.add('is-correct');
+    else if (patternAnswered.pickedOX === 'O') oBtn.classList.add('is-wrong');
+  }
+  oBtn.addEventListener('click', () => handlePick('O'));
+
+  const xBtn = document.createElement('button');
+  xBtn.type = 'button';
+  xBtn.className = 'pattern-pick-btn pattern-btn-ox';
+  xBtn.disabled = Boolean(patternAnswered);
+  xBtn.innerHTML = '<strong>X (거짓)</strong><span>진하게 표시된 특징이 거짓(함정) 패턴</span>';
+  if (patternAnswered) {
+    if (item.answer === 'X') xBtn.classList.add('is-correct');
+    else if (patternAnswered.pickedOX === 'X') xBtn.classList.add('is-wrong');
+  }
+  xBtn.addEventListener('click', () => handlePick('X'));
+
+  btnGrid.appendChild(oBtn);
+  btnGrid.appendChild(xBtn);
+  card.appendChild(btnGrid);
+
+  if (patternAnswered) {
+    const fb = document.createElement('div');
+    fb.className = `feedback-box ${patternAnswered.isCorrect ? 'is-correct' : 'is-wrong'}`;
+
+    const fbTitle = document.createElement('p');
+    fbTitle.className = 'feedback-title';
+    fbTitle.textContent = patternAnswered.isCorrect
+      ? `정답입니다! [${item.answer}] (${item._patternSignal === 'likely_false' ? '🔴 거짓 패턴' : '🔵 참 패턴'})`
+      : `오답입니다! 정답은 [${item.answer}] (${item._patternSignal === 'likely_false' ? '🔴 거짓 패턴' : '🔵 참 패턴'})입니다.`;
+    fb.appendChild(fbTitle);
+
+    if (item._patternHint) {
+      const hintLine = document.createElement('p');
+      hintLine.className = `pattern-hint-line ${
+        item._patternSignal === 'likely_false' ? 'is-pattern-false' : 'is-pattern-true'
+      }`;
+      hintLine.textContent = item._patternHint;
+      fb.appendChild(hintLine);
+    }
+
+    if (item.explanation) {
+      const exp = document.createElement('p');
+      exp.className = 'feedback-text';
+      exp.textContent = item.explanation;
+      fb.appendChild(exp);
+    }
+
+    card.appendChild(fb);
+  }
+
+  const footer = document.createElement('div');
+  footer.className = 'stage-footer';
+
+  const prevBtn = document.createElement('button');
+  prevBtn.type = 'button';
+  prevBtn.className = 'btn btn-ghost';
+  prevBtn.textContent = '← 이전';
+  prevBtn.disabled = patternIndex === 0;
+  prevBtn.addEventListener('click', () => {
+    if (patternIndex > 0) {
+      patternIndex -= 1;
+      patternAnswered = null;
+      renderPatternStage();
+    }
+  });
+
+  const nextBtn = document.createElement('button');
+  nextBtn.type = 'button';
+  nextBtn.className = 'btn btn-primary';
+  nextBtn.textContent = patternIndex + 1 < patternDeck.length ? '다음 패턴 →' : '처음부터 다시';
+  nextBtn.addEventListener('click', () => {
+    if (patternIndex + 1 < patternDeck.length) {
+      patternIndex += 1;
+    } else {
+      patternIndex = 0;
+    }
+    patternAnswered = null;
+    renderPatternStage();
+  });
+
+  footer.appendChild(prevBtn);
+  footer.appendChild(nextBtn);
+  card.appendChild(footer);
+
+  ui.patternBody.appendChild(card);
 }
 
 // =========================================================
@@ -2458,7 +2682,7 @@ function setActiveMode(mode) {
     if (examPaper.length === 0 && examInstantDeck.length === 0) generateNewExamPaper();
     renderExamStage();
   } else if (mode === 'review') renderReviewStage();
-  else if (mode === 'diagrams') renderDiagramsStage();
+  else if (mode === 'pattern') renderPatternStage();
 }
 
 function persistSelectedChapters(nextChapterIds) {
@@ -2472,10 +2696,12 @@ function persistSelectedChapters(nextChapterIds) {
   renderChapterFilter();
   renderSummary();
   rebuildConceptDeck();
+  rebuildPatternDeck();
   generateNewExamPaper();
   if (activeMode === 'notes') renderNotesStage();
   else if (activeMode === 'concept') renderConceptStage();
   else if (activeMode === 'exam') renderExamStage();
+  else if (activeMode === 'pattern') renderPatternStage();
 }
 
 function handleChapterToggle(chapterId, isChecked) {
@@ -2521,8 +2747,8 @@ async function selectSubject(subjectId) {
     renderSummary();
     updateReviewCounts();
     rebuildConceptDeck();
+    rebuildPatternDeck(true);
     generateNewExamPaper();
-    renderDiagramsStage();
     setActiveMode(activeMode);
   } catch (error) {
     showError(`과목 데이터를 불러오지 못했습니다: ${error.message}`);
@@ -2692,17 +2918,32 @@ async function init() {
       ui.reviewClearBtn.addEventListener('click', () => clearCurrentReviewList());
     }
 
-    ui.diagramModalClose.addEventListener('click', () => {
-      if (typeof ui.diagramModal.close === 'function') ui.diagramModal.close();
-      else ui.diagramModal.removeAttribute('open');
-    });
+    for (const btn of ui.patternFilterBtns) {
+      btn.addEventListener('click', () => {
+        patternFilter = btn.dataset.patternFilter || 'all';
+        for (const b of ui.patternFilterBtns) {
+          b.classList.toggle('is-active', b === btn);
+        }
+        rebuildPatternDeck(true);
+        renderPatternStage();
+      });
+    }
 
-    ui.diagramModal.addEventListener('click', (event) => {
-      if (event.target === ui.diagramModal) {
-        if (typeof ui.diagramModal.close === 'function') ui.diagramModal.close();
-        else ui.diagramModal.removeAttribute('open');
-      }
-    });
+    if (ui.patternShuffleBtn) {
+      ui.patternShuffleBtn.addEventListener('click', () => {
+        rebuildPatternDeck(true);
+        renderPatternStage();
+      });
+    }
+
+    if (ui.patternResetBtn) {
+      ui.patternResetBtn.addEventListener('click', () => {
+        patternStats = { solved: 0, correct: 0, streak: 0, bestStreak: 0 };
+        patternIndex = 0;
+        patternAnswered = null;
+        renderPatternStage();
+      });
+    }
 
     if (ui.noteModalClose && ui.noteModal) {
       ui.noteModalClose.addEventListener('click', () => {
@@ -2720,7 +2961,7 @@ async function init() {
 
     document.addEventListener('keydown', (event) => {
       if (activeMode !== 'concept') return;
-      if (ui.diagramModal?.open || ui.noteModal?.open) return;
+      if (ui.noteModal?.open) return;
       const tag = event.target?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (conceptDeck.length === 0) return;

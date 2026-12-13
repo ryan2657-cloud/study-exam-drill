@@ -139,9 +139,9 @@
           class="mode-tab"
           role="tab"
           aria-selected="false"
-          data-mode="diagrams"
+          data-mode="pattern"
         >
-          필수 도표 뷰어
+          ⚡ 패턴 스피드 찍기
         </button>
       </nav>
 
@@ -168,17 +168,16 @@
         <div id="notes-body"></div>
       </section>
 
-      <!-- 1단계: 개념 암기 드릴 -->
+      <!-- 1단계: 기출 80선지 O/X 드릴 -->
       <section id="stage-concept" class="card stage-panel" aria-labelledby="concept-heading" hidden>
         <div class="card-header">
           <div>
-            <h2 id="concept-heading">1단계 · 개념 암기 드릴</h2>
-            <p class="muted">O/X 또는 4지선다를 선택하면 즉시 정답·해설·핵심 암기·함정 포인트가 표시됩니다.</p>
+            <h2 id="concept-heading">1단계 · 기출 80선지 O/X 드릴</h2>
+            <p class="muted">실제 시험에 나온 80개 선지를 O/X로 빠르게 판별합니다. 채점 즉시 고정답(파랑)·고오답(빨강) 핵심 구문이 강조됩니다.</p>
           </div>
-          <div class="sub-filter-group" role="group" aria-label="개념 문항 유형 필터">
-            <button type="button" class="chip-btn is-active" data-concept-filter="all">전체 혼합</button>
-            <button type="button" class="chip-btn" data-concept-filter="ox">O/X 퀴즈</button>
-            <button type="button" class="chip-btn" data-concept-filter="single_choice">개념 4지선다</button>
+          <div class="sub-filter-group" role="group" aria-label="기출 선지 필터">
+            <button type="button" class="chip-btn is-active" data-concept-filter="all">전체 80선지 O/X</button>
+            <button type="button" class="chip-btn" data-concept-filter="priority">★ 고오답·고정답률 핵심만</button>
             <button
               type="button"
               id="concept-unmastered-btn"
@@ -261,26 +260,24 @@
         <div id="review-body"></div>
       </section>
 
-      <!-- 필수 도표 뷰어 -->
-      <section id="stage-diagrams" class="card stage-panel" aria-labelledby="diagrams-heading" hidden>
+      <!-- ⚡ 패턴 스피드 찍기 -->
+      <section id="stage-pattern" class="card stage-panel" aria-labelledby="pattern-heading" hidden>
         <div class="card-header">
           <div>
-            <h2 id="diagrams-heading">필수 도표 · 그림 뷰어</h2>
-            <p class="muted">시험 직전 반드시 눈으로 익혀야 할 핵심 도표와 핵심 포인트를 모아봅니다.</p>
+            <h2 id="pattern-heading">⚡ 패턴 스피드 찍기 (특징 보고 O/X)</h2>
+            <p class="muted">선지 안의 <strong>진하게 강조된 핵심 특징</strong>만 보고 빠르게 O(참) / X(거짓)를 고르세요. 채점 즉시 파랑(참)·빨강(거짓)으로 점등됩니다.</p>
+          </div>
+          <div class="sub-filter-group" role="group" aria-label="패턴 문제 필터">
+            <button type="button" class="chip-btn is-active" data-pattern-filter="all">전체 패턴</button>
+            <button type="button" class="chip-btn" data-pattern-filter="likely_false">🔴 거짓 패턴만</button>
+            <button type="button" class="chip-btn" data-pattern-filter="likely_true">🔵 참 패턴만</button>
+            <button type="button" id="pattern-shuffle-btn" class="btn btn-secondary">순서 섞기</button>
+            <button type="button" id="pattern-reset-btn" class="btn btn-ghost">처음부터</button>
           </div>
         </div>
-        <div id="diagrams-grid" class="diagram-grid"></div>
+        <div id="pattern-body"></div>
       </section>
     </main>
-
-    <!-- 문항 내 도표 빠른 열람 모달 -->
-    <dialog id="diagram-modal" class="diagram-modal" aria-labelledby="diagram-modal-title">
-      <div class="modal-header">
-        <h3 id="diagram-modal-title">필수 도표</h3>
-        <button type="button" id="diagram-modal-close" class="btn btn-ghost" aria-label="닫기">닫기</button>
-      </div>
-      <div id="diagram-modal-body" class="modal-body"></div>
-    </dialog>
 
     <!-- 문항 내 관련 개념 빠른 열람 모달 -->
     <dialog id="note-modal" class="diagram-modal note-modal" aria-labelledby="note-modal-title">

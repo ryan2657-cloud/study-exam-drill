@@ -1088,8 +1088,8 @@ body {
 /* Clean Natural Highlights */
 .hl-underline {
   color: var(--text);
-  font-weight: 600;
-  border-bottom: 1.5px solid var(--underline-color);
+  font-weight: 800;
+  border-bottom: 2px solid var(--primary);
   padding-bottom: 1px;
 }
 
@@ -1117,6 +1117,223 @@ body {
 .hl-trap-wrong {
   color: var(--trap-wrong-color);
   font-weight: 700;
+}
+
+/* 출제 패턴 신호 하이라이트 (파랑 = 거의 참 / 빨강 = 거의 거짓) */
+.hl-pattern-true {
+  display: inline;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(37, 99, 235, 0.13);
+  color: #1d4ed8;
+  font-weight: 700;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.hl-pattern-false {
+  display: inline;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(220, 38, 38, 0.13);
+  color: #b91c1c;
+  font-weight: 700;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+[data-theme='dark'] .hl-pattern-true {
+  background: rgba(96, 165, 250, 0.22);
+  color: #93c5fd;
+}
+
+[data-theme='dark'] .hl-pattern-false {
+  background: rgba(248, 113, 113, 0.22);
+  color: #fca5a5;
+}
+
+.badge-pattern-true {
+  background: rgba(37, 99, 235, 0.12);
+  border: 1px solid rgba(37, 99, 235, 0.35);
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.badge-pattern-false {
+  background: rgba(220, 38, 38, 0.12);
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+[data-theme='dark'] .badge-pattern-true {
+  background: rgba(96, 165, 250, 0.18);
+  border-color: rgba(96, 165, 250, 0.42);
+  color: #93c5fd;
+}
+
+[data-theme='dark'] .badge-pattern-false {
+  background: rgba(248, 113, 113, 0.18);
+  border-color: rgba(248, 113, 113, 0.42);
+  color: #fca5a5;
+}
+
+.pattern-hint-line {
+  margin: 6px 0 0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.pattern-hint-line.is-pattern-true {
+  background: rgba(37, 99, 235, 0.08);
+  border-left: 3px solid #2563eb;
+  color: #1e40af;
+}
+
+.pattern-hint-line.is-pattern-false {
+  background: rgba(220, 38, 38, 0.08);
+  border-left: 3px solid #dc2626;
+  color: #991b1b;
+}
+
+[data-theme='dark'] .pattern-hint-line.is-pattern-true {
+  background: rgba(96, 165, 250, 0.14);
+  border-left-color: #60a5fa;
+  color: #bfdbfe;
+}
+
+[data-theme='dark'] .pattern-hint-line.is-pattern-false {
+  background: rgba(248, 113, 113, 0.14);
+  border-left-color: #f87171;
+  color: #fecaca;
+}
+
+.badge-high-miss {
+  background: rgba(220, 38, 38, 0.12);
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.badge-high-hit {
+  background: rgba(21, 128, 61, 0.12);
+  border: 1px solid rgba(21, 128, 61, 0.35);
+  color: #15803d;
+  font-weight: 700;
+}
+
+[data-theme='dark'] .badge-high-miss {
+  background: rgba(248, 113, 113, 0.2);
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fca5a5;
+}
+
+[data-theme='dark'] .badge-high-hit {
+  background: rgba(82, 209, 138, 0.18);
+  border-color: rgba(82, 209, 138, 0.4);
+  color: #86efac;
+}
+
+/* ⚡ 패턴 스피드 찍기 */
+.pattern-score-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.pattern-prompt {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  margin: 12px 0 16px;
+}
+
+.pattern-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.pattern-pick-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.pattern-pick-btn span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.hl-pattern-clue {
+  font-weight: 900;
+  color: var(--text);
+  background: rgba(100, 116, 139, 0.16);
+  border-bottom: 2px solid var(--text);
+  padding: 1px 5px;
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+[data-theme='dark'] .hl-pattern-clue {
+  color: #ffffff;
+  background: rgba(148, 163, 184, 0.25);
+  border-bottom-color: #e2e8f0;
+}
+
+.pattern-btn-ox strong {
+  font-size: 1.2rem;
+}
+
+.pattern-btn-ox:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.pattern-btn-true:hover:not(:disabled) {
+  border-color: #2563eb;
+  background: rgba(37, 99, 235, 0.06);
+}
+
+.pattern-btn-false:hover:not(:disabled) {
+  border-color: #dc2626;
+  background: rgba(220, 38, 38, 0.06);
+}
+
+.pattern-pick-btn.is-correct {
+  border-color: var(--success);
+  background: var(--success-bg);
+}
+
+.pattern-pick-btn.is-wrong {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+
+@media (max-width: 640px) {
+  .pattern-choice-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Warm Cream Trap Card (원문 유지 + 오답 키워드만 강조) */

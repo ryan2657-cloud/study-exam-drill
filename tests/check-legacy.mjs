@@ -20,7 +20,9 @@ import {
   normalizeStorageState,
 } from '../public/js/storage.js';
 import {
+  detectPatternSignal,
   splitFactSubhead,
+  tokenizePatternText,
   tokenizeStudyText,
 } from '../public/js/studyFormatter.js';
 
@@ -95,11 +97,11 @@ function testDataLoadersAndQuizEngine() {
     fs.readFileSync(path.join(ROOT_DIR, 'public', 'data', 'satellite-nav.json'), 'utf8')
   );
   const subjectData = normalizeSubjectData(subjectRaw);
-  assert.equal(subjectData.chapters.length, 7);
-  assert.equal(subjectData.diagrams.length, 4);
-  assert.equal(subjectData.studyNotes.length, 19);
-  assert.equal(subjectData.conceptQuestions.length, 65);
-  assert.equal(subjectData.examQuestions.length, 62);
+  assert.equal(subjectData.chapters.length, 5);
+  assert.equal(subjectData.diagrams.length, 0);
+  assert.equal(subjectData.studyNotes.length, 6);
+  assert.equal(subjectData.conceptQuestions.length, 80);
+  assert.equal(subjectData.examQuestions.length, 20);
 
   // studyNotes 미포함 타 과목 JSON 폴백 방어 검증
   const withoutNotes = normalizeSubjectData({
@@ -169,44 +171,45 @@ function testDataLoadersAndQuizEngine() {
     assert.ok(noteIds.has(eq.noteId), `Missing valid noteId for exam question: ${eq.id}`);
   }
 
-  // note-ch09-1 MEO, note-ch12-1 QZSS, note-midterm-1 Top 1~8 정확성 검증
-  const ch09Note1 = subjectData.studyNotes.find((n) => n.id === 'note-ch09-1');
+  // 1단계 O/X 전용 80선지 + 고오답/고정답률 태깅 + 0단계 6장 초압축 구조 검증
   assert.equal(
-    ch09Note1.comparisonTable.rows[1][1],
-    '2,000~20,000 km대 (GPS 약 20,200 km) / 약 12시간'
+    subjectData.conceptQuestions.every((q) => q.type === 'ox'),
+    true,
+    'All stage-1 conceptQuestions must be O/X'
   );
-  const ch12Note1 = subjectData.studyNotes.find((n) => n.id === 'note-ch12-1');
-  assert.equal(ch12Note1.comparisonTable.rows[4][3], '일본 특화 측지계 (GPS 호환)');
-  const midtermNotes = subjectData.studyNotes.filter((n) => n.chapterId === 'midterm');
-  assert.equal(midtermNotes.length, 3);
-  const midtermFactCount = midtermNotes.reduce((sum, n) => sum + n.keyFacts.length, 0);
-  assert.equal(midtermFactCount, 8);
+  const priorityConceptQuestions = subjectData.conceptQuestions.filter(
+    (q) => q.priorityTag === 'high_miss' || q.priorityTag === 'high_hit'
+  );
+  assert.ok(priorityConceptQuestions.length >= 40, 'Expected priority O/X subset');
 
-  // multi_correct 3개 정답형 비율, midterm 균형, CAS 용어 통일 검증
-  const threeAnswerMulti = subjectData.examQuestions.filter(
-    (q) => q.type === 'multi_correct' && q.choices.filter((c) => c.isCorrect).length === 3
-  );
-  assert.ok(threeAnswerMulti.length >= 10, `Expected at least 10 3-answer multi_correct, got ${threeAnswerMulti.length}`);
+  // 2026 실제 기말고사 20문항 비율(복수정답 11 / 단일부정 9, 복수정답은 모두 정답 2개) 검증
+  const multiExamQuestions = subjectData.examQuestions.filter((q) => q.type === 'multi_correct');
+  const singleNegExamQuestions = subjectData.examQuestions.filter((q) => q.type === 'single_negative');
+  assert.equal(multiExamQuestions.length, 11);
+  assert.equal(singleNegExamQuestions.length, 9);
+  for (const mq of multiExamQuestions) {
+    assert.equal(mq.choices.filter((c) => c.isCorrect).length, 2, `Expected 2 correct choices for ${mq.id}`);
+  }
 
   const midtermSingleNeg = subjectData.examQuestions.filter(
-    (q) => q.chapterId === 'midterm' && q.type === 'single_negative'
+    (q) => q.chapterId === 'theme-midterm' && q.type === 'single_negative'
   );
-  assert.ok(midtermSingleNeg.length >= 1, 'Expected at least 1 single_negative question in midterm');
+  assert.ok(midtermSingleNeg.length >= 1, 'Expected at least 1 single_negative question in theme-midterm');
 
   const rawJsonString = JSON.stringify(subjectRaw);
   assert.equal(rawJsonString.includes('상업 인증'), false, 'Legacy term "상업 인증" must be unified to "상업용 초정밀 서비스(CAS)"');
 
-  // 단원 필터링 검증
-  const ch09And10 = filterQuestionsByChapters(subjectData.examQuestions, ['ch09', 'ch10']);
-  assert.equal(ch09And10.length, 18);
+  // 단원 필터링 검증 (테마 1 + 테마 2 = 10문항)
+  const gpsAndGnss = filterQuestionsByChapters(subjectData.examQuestions, ['theme-gps', 'theme-gnss']);
+  assert.equal(gpsAndGnss.length, 10);
 
   // 셔플 불변성 검증
   const originalIds = subjectData.chapters.map((c) => c.id);
   const shuffledIds = shuffleArray(originalIds, createDeterministicRng(7));
-  assert.deepEqual(originalIds, ['ch09', 'ch10', 'ch11', 'ch12', 'ch13', 'ch15', 'midterm']);
+  assert.deepEqual(originalIds, ['theme-gps', 'theme-gnss', 'theme-dgnss', 'theme-sonar', 'theme-midterm']);
   assert.deepEqual([...shuffledIds].sort(), [...originalIds].sort());
 
-  // 60/40 비율 출제 검증 (20문항 미만 풀 → 가능한 최대치 근사 추출)
+  // 55/45 비율 출제 검증 (20문항 미만 풀 → 가능한 최대치 근사 추출)
   const smallPool = subjectData.examQuestions.slice(0, 6);
   const smallPaper = buildExamPaper(
     smallPool,
@@ -215,34 +218,37 @@ function testDataLoadersAndQuizEngine() {
   );
   assert.equal(smallPaper.length, smallPool.length);
 
-  // 20문항 이상 풀에서 정확히 12 multi_correct + 8 single_negative 추출 검증
+  // 20문항 전체 풀에서 정확히 11 multi_correct + 9 single_negative 추출 검증
   const fullPaper = buildExamPaper(
     subjectData.examQuestions,
     subjectsIndex.subjects[0].examConfig,
     createDeterministicRng(99)
   );
   assert.equal(fullPaper.length, 20);
-  assert.equal(fullPaper.filter((q) => q.type === 'multi_correct').length, 12);
-  assert.equal(fullPaper.filter((q) => q.type === 'single_negative').length, 8);
+  assert.equal(fullPaper.filter((q) => q.type === 'multi_correct').length, 11);
+  assert.equal(fullPaper.filter((q) => q.type === 'single_negative').length, 9);
 
-  // 채점 규칙 검증: multi_correct (정답 2개형 & 정답 3개형 모두 부분 점수 없음)
+  // 채점 규칙 검증: multi_correct (정답 2개형 부분 점수 없음) 및 patternSignal 전달 검증
   const multiQ = subjectData.examQuestions.find(
     (q) => q.type === 'multi_correct' && q.choices.filter((c) => c.isCorrect).length === 2
   );
   const multiCorrectIds = multiQ.choices.filter((c) => c.isCorrect).map((c) => c.id);
   const multiWrongId = multiQ.choices.find((c) => !c.isCorrect).id;
   assert.equal(multiCorrectIds.length, 2);
-  assert.equal(gradeQuestion(multiQ, multiCorrectIds).isCorrect, true);
+  const multiGraded = gradeQuestion(multiQ, multiCorrectIds);
+  assert.equal(multiGraded.isCorrect, true);
   assert.equal(gradeQuestion(multiQ, [multiCorrectIds[0]]).isCorrect, false);
   assert.equal(gradeQuestion(multiQ, [...multiCorrectIds, multiWrongId]).isCorrect, false);
+  assert.ok(multiGraded.choiceReviews.some((c) => c.patternSignal === 'likely_false' || c.patternSignal === 'likely_true'));
 
-  const multi3Q = threeAnswerMulti[0];
-  const multi3CorrectIds = multi3Q.choices.filter((c) => c.isCorrect).map((c) => c.id);
-  const multi3WrongId = multi3Q.choices.find((c) => !c.isCorrect).id;
-  assert.equal(multi3CorrectIds.length, 3);
-  assert.equal(gradeQuestion(multi3Q, multi3CorrectIds).isCorrect, true);
-  assert.equal(gradeQuestion(multi3Q, multi3CorrectIds.slice(0, 2)).isCorrect, false);
-  assert.equal(gradeQuestion(multi3Q, [...multi3CorrectIds, multi3WrongId]).isCorrect, false);
+  // 출제 패턴 토큰화 무손실 및 자동 감지 검증
+  for (const eq of subjectData.examQuestions) {
+    for (const ch of eq.choices) {
+      assert.equal(tokenizePatternText(ch.text).map((t) => t.value).join(''), ch.text);
+    }
+  }
+  assert.equal(detectPatternSignal('전송 데이터 용량을 최소화하기 위해 반송파 위상 정보를 제외하도록 개편되었다.').signal, 'likely_false');
+  assert.equal(detectPatternSignal('측위뿐만 아니라 GNSS 전파 교란 시 정밀 시각 동기 백업 시스템으로도 활용된다.').signal, 'likely_true');
 
   // 채점 규칙 검증: single_negative 단일 정답
   const singleQ = subjectData.examQuestions.find((q) => q.type === 'single_negative');

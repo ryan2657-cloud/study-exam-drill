@@ -167,6 +167,11 @@ export function gradeQuestion(question, selectedInput) {
     isSelected: selectedSet.has(choice.id),
     rationale: typeof choice.rationale === 'string' ? choice.rationale : '',
     trapTag: typeof choice.trapTag === 'string' ? choice.trapTag : '',
+    patternSignal:
+      choice.patternSignal === 'likely_true' || choice.patternSignal === 'likely_false'
+        ? choice.patternSignal
+        : null,
+    patternHint: typeof choice.patternHint === 'string' ? choice.patternHint : '',
   }));
 
   return {

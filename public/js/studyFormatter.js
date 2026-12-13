@@ -143,13 +143,71 @@ const YELLOW_NUM_PATTERNS = [
 
 const SUMMARY_REGEX = new RegExp(`(${SUMMARY_BLUE_CLAUSES.join('|')})`, 'gu');
 
+const PATTERN_FALSE_PHRASES = [
+  '~을\\s*피하기\\s*위해',
+  '~을\\s*최소화하기\\s*위해',
+  '피하기\\s*위해',
+  '최소화하기\\s*위해',
+  '별도의\\s*전파',
+  '분리하여\\s*송신',
+  '겹치지\\s*않는',
+  '제외하도록',
+  'low-pass',
+  '실제\\s*거리보다\\s*짧은',
+  '실제보다\\s*짧게',
+  '24개를\\s*유지하면서',
+  '154번',
+  '약\\s*20cm',
+  '약\\s*2\\s*mm',
+  '20ms와\\s*같다',
+  '약\\s*300\\s*m/s',
+  '-350ps',
+  '50∼100해리',
+  '50~100해리',
+  '진폭이\\s*다른\\s*펄스',
+  'AND\\s*연산',
+  'C/A\\s*코드와\\s*달리',
+  '따뜻한\\s*공기가\\s*아래쪽',
+  '높은\\s*주파수의\\s*음파는\\s*에너지가\\s*커져서',
+  '가시광선보다\\s*짧은\\s*파장',
+  '천정에\\s*위성이\\s*밀집',
+  '적도\\s*쪽의\\s*직경이\\s*더\\s*작은',
+  '해수면과\\s*해저면의\\s*반복적인\\s*반사',
+];
+
+const PATTERN_TRUE_PHRASES = [
+  '~뿐만\\s*아니라\\s*~도',
+  '뿐만\\s*아니라',
+  '으로도\\s*활용된다',
+  '~하지만',
+  '하지만',
+  '~높으나',
+  '높으나',
+  '~수\\s*있으나',
+  '수\\s*있으나',
+  '트레이드오프',
+  '함께\\s*고려해야\\s*한다',
+  '필요하지는\\s*않는다',
+  '않을\\s*수도\\s*있다',
+  '낮아도',
+  '담지\\s*않는다',
+  '이용하지\\s*않고',
+  '한해서만',
+  '종속되지\\s*않고',
+];
+
+const PATTERN_COMBINED_REGEX = new RegExp(
+  `(${PATTERN_FALSE_PHRASES.join('|')})|(${PATTERN_TRUE_PHRASES.join('|')})`,
+  'gu'
+);
+
 const FACT_REGEX = new RegExp(
-  `(${KEYFACT_BLUE_PATTERNS.join('|')})|(${KEYFACT_MINT_PATTERNS.join('|')})|(${YELLOW_NUM_PATTERNS.join('|')})`,
+  `(${PATTERN_FALSE_PHRASES.join('|')})|(${PATTERN_TRUE_PHRASES.join('|')})|(${KEYFACT_BLUE_PATTERNS.join('|')})|(${KEYFACT_MINT_PATTERNS.join('|')})|(${YELLOW_NUM_PATTERNS.join('|')})`,
   'gu'
 );
 
 const TABLE_REGEX = new RegExp(
-  `(${KEYFACT_BLUE_PATTERNS.join('|')})|(${KEYFACT_MINT_PATTERNS.join('|')})|(${YELLOW_NUM_PATTERNS.join('|')})`,
+  `(${PATTERN_FALSE_PHRASES.join('|')})|(${PATTERN_TRUE_PHRASES.join('|')})|(${KEYFACT_BLUE_PATTERNS.join('|')})|(${KEYFACT_MINT_PATTERNS.join('|')})|(${YELLOW_NUM_PATTERNS.join('|')})`,
   'gu'
 );
 
@@ -290,11 +348,15 @@ export function tokenizeStudyText(text, mode = 'fact') {
     if (mode === 'summary') {
       tokens.push({ type: 'blue', value: match[1] });
     } else if (match[1] !== undefined) {
-      tokens.push({ type: 'blue', value: match[1] });
+      tokens.push({ type: 'pattern_false', value: match[1] });
     } else if (match[2] !== undefined) {
-      tokens.push({ type: 'mint', value: match[2] });
+      tokens.push({ type: 'pattern_true', value: match[2] });
     } else if (match[3] !== undefined) {
-      tokens.push({ type: 'yellow', value: match[3] });
+      tokens.push({ type: 'blue', value: match[3] });
+    } else if (match[4] !== undefined) {
+      tokens.push({ type: 'mint', value: match[4] });
+    } else if (match[5] !== undefined) {
+      tokens.push({ type: 'yellow', value: match[5] });
     }
 
     lastIndex = regex.lastIndex;
@@ -353,6 +415,16 @@ export function buildFormattedFragment(text, mode = 'fact', doc = globalThis.doc
       span.className = 'hl-yellow';
       span.textContent = token.value;
       fragment.appendChild(span);
+    } else if (token.type === 'pattern_false') {
+      const span = doc.createElement('span');
+      span.className = 'hl-pattern-false';
+      span.textContent = token.value;
+      fragment.appendChild(span);
+    } else if (token.type === 'pattern_true') {
+      const span = doc.createElement('span');
+      span.className = 'hl-pattern-true';
+      span.textContent = token.value;
+      fragment.appendChild(span);
     } else if (token.type === 'trap_wrong') {
       const span = doc.createElement('span');
       span.className = 'hl-trap-wrong';
@@ -399,4 +471,102 @@ export function createFormattedTrapElement(trapText, doc = globalThis.document) 
   li.appendChild(body);
 
   return li;
+}
+
+/**
+ * 선지 텍스트를 원문 무손실로 분해해 거의 거짓(빨강) / 거의 참(파랑) 패턴 토큰으로 반환한다.
+ */
+export function tokenizePatternText(text) {
+  if (typeof text !== 'string' || !text) return [];
+  const tokens = [];
+  let lastIndex = 0;
+  PATTERN_COMBINED_REGEX.lastIndex = 0;
+
+  let match;
+  while ((match = PATTERN_COMBINED_REGEX.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      tokens.push({ type: 'text', value: text.slice(lastIndex, match.index) });
+    }
+    if (match[1] !== undefined) {
+      tokens.push({ type: 'pattern_false', value: match[1] });
+    } else if (match[2] !== undefined) {
+      tokens.push({ type: 'pattern_true', value: match[2] });
+    }
+    lastIndex = PATTERN_COMBINED_REGEX.lastIndex;
+  }
+
+  if (lastIndex < text.length) {
+    tokens.push({ type: 'text', value: text.slice(lastIndex) });
+  }
+  return tokens;
+}
+
+/**
+ * 선지 텍스트에서 패턴 신호(likely_false / likely_true)를 자동 감지한다.
+ */
+export function detectPatternSignal(text) {
+  const tokens = tokenizePatternText(text);
+  const falseHits = tokens.filter((t) => t.type === 'pattern_false').map((t) => t.value);
+  const trueHits = tokens.filter((t) => t.type === 'pattern_true').map((t) => t.value);
+
+  if (falseHits.length > 0) {
+    return {
+      signal: 'likely_false',
+      matched: falseHits,
+      defaultHint: `빨간 신호(거짓 가능성↑): '${falseHits.join("', '")}' 표현은 이번 시험에서 거짓 함정으로 반복 출제된 패턴입니다.`,
+    };
+  }
+  if (trueHits.length > 0) {
+    return {
+      signal: 'likely_true',
+      matched: trueHits,
+      defaultHint: `파란 신호(참 가능성↑): '${trueHits.join("', '")}' 같은 균형·제약 표현은 이번 시험에서 100% 참 선지로 출제된 패턴입니다.`,
+    };
+  }
+  return { signal: null, matched: [], defaultHint: '' };
+}
+
+/**
+ * 채점 화면 선지 텍스트에서 거의 거짓(빨강) / 거의 참(파랑) 패턴 구문을 하이라이트한다.
+ */
+export function buildPatternHighlightedFragment(text, doc = globalThis.document) {
+  const fragment = doc.createDocumentFragment();
+  const tokens = tokenizePatternText(text);
+
+  for (const token of tokens) {
+    if (token.type === 'text') {
+      fragment.appendChild(doc.createTextNode(token.value));
+    } else if (token.type === 'pattern_false') {
+      const span = doc.createElement('span');
+      span.className = 'hl-pattern-false';
+      span.textContent = token.value;
+      fragment.appendChild(span);
+    } else if (token.type === 'pattern_true') {
+      const span = doc.createElement('span');
+      span.className = 'hl-pattern-true';
+      span.textContent = token.value;
+      fragment.appendChild(span);
+    }
+  }
+  return fragment;
+}
+
+/**
+ * 패턴 스피드 찍기(풀이 전)에서 정답 색깔을 숨긴 채 핵심 특징 구문만 진하게 표시한다.
+ */
+export function buildPatternClueFragment(text, doc = globalThis.document) {
+  const fragment = doc.createDocumentFragment();
+  const tokens = tokenizePatternText(text);
+
+  for (const token of tokens) {
+    if (token.type === 'text') {
+      fragment.appendChild(doc.createTextNode(token.value));
+    } else {
+      const strong = doc.createElement('strong');
+      strong.className = 'hl-pattern-clue';
+      strong.textContent = token.value;
+      fragment.appendChild(strong);
+    }
+  }
+  return fragment;
 }
