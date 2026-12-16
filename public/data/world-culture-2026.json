@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "subjectId": "world-culture-2026",
   "title": "공학도를 위한 세계문화 기말고사",
-  "description": "중국·중동/북아프리카·동남아(4~7)·온라인 동영상 핵심 빈칸 77문항 + 서술형 9문항 (수업 제외 슬라이드 배제)",
+  "description": "중국·중동/북아프리카·동남아(4~7)·온라인 동영상 핵심 빈칸 68문항 + 서술형 5문항 (수업 제외 슬라이드 배제)",
   "chapters": [
     {
       "id": "ch-china",
@@ -35,12 +35,34 @@
       "chapterId": "ch-china",
       "prompt": "중국 외교정책 중 마오쩌둥 시기의 폐쇄적인 대외 노선을 ____이라 하고, 덩샤오핑 시기의 힘을 감추고 실력을 기르는 노선을 도광양회라 한다.",
       "answer": "죽의 장막",
-      "aliases": ["죽의장막"],
+      "aliases": [
+        "죽의장막"
+      ],
       "choices": [
-        { "id": "a", "text": "죽의 장막", "isCorrect": true, "rationale": "마오쩌둥 시기의 폐쇄적 대외 노선을 뜻한다." },
-        { "id": "b", "text": "철의 장막", "isCorrect": false, "rationale": "냉전 시기 소련과 동유럽을 가리키던 표현이다." },
-        { "id": "c", "text": "도광양회", "isCorrect": false, "rationale": "덩샤오핑의 외교 노선이다." },
-        { "id": "d", "text": "화평굴기", "isCorrect": false, "rationale": "후진타오 시기의 외교 구호이다." }
+        {
+          "id": "a",
+          "text": "죽의 장막",
+          "isCorrect": true,
+          "rationale": "마오쩌둥 시기의 폐쇄적 대외 노선을 뜻한다."
+        },
+        {
+          "id": "b",
+          "text": "철의 장막",
+          "isCorrect": false,
+          "rationale": "냉전 시기 소련과 동유럽을 가리키던 표현이다."
+        },
+        {
+          "id": "c",
+          "text": "도광양회",
+          "isCorrect": false,
+          "rationale": "덩샤오핑의 외교 노선이다."
+        },
+        {
+          "id": "d",
+          "text": "화평굴기",
+          "isCorrect": false,
+          "rationale": "후진타오 시기의 외교 구호이다."
+        }
       ],
       "explanation": "Slide 4 판서에서 마오쩌둥=죽의 장막, 덩샤오핑=도광양회로 대비해 강조되었습니다.",
       "sourceHint": "중국 Slide 4 판서",
@@ -51,44 +73,72 @@
       "chapterId": "ch-china",
       "prompt": "덩샤오핑이 주장한 중국의 외교 전략으로, 빛을 감추고 어둠 속에서 힘을 기른다는 뜻의 사자성어는 ____이다.",
       "answer": "도광양회",
-      "aliases": ["도광 양회"],
+      "aliases": [
+        "도광 양회"
+      ],
       "choices": [
-        { "id": "a", "text": "도광양회", "isCorrect": true, "rationale": "덩샤오핑의 실용적 대외 노선이다." },
-        { "id": "b", "text": "죽의 장막", "isCorrect": false, "rationale": "마오쩌둥의 폐쇄적 대외 노선이다." },
-        { "id": "c", "text": "흑묘백묘론", "isCorrect": false, "rationale": "자본주의 시장 요소 도입을 뜻하는 경제 이론이다." },
-        { "id": "d", "text": "일대일로", "isCorrect": false, "rationale": "시진핑 시기의 대외 전략이다." }
+        {
+          "id": "a",
+          "text": "도광양회",
+          "isCorrect": true,
+          "rationale": "덩샤오핑의 실용적 대외 노선이다."
+        },
+        {
+          "id": "b",
+          "text": "죽의 장막",
+          "isCorrect": false,
+          "rationale": "마오쩌둥의 폐쇄적 대외 노선이다."
+        },
+        {
+          "id": "c",
+          "text": "흑묘백묘론",
+          "isCorrect": false,
+          "rationale": "자본주의 시장 요소 도입을 뜻하는 경제 이론이다."
+        },
+        {
+          "id": "d",
+          "text": "일대일로",
+          "isCorrect": false,
+          "rationale": "시진핑 시기의 대외 전략이다."
+        }
       ],
       "explanation": "Slide 4 판서 필기에서 덩샤오핑의 핵심 외교정책으로 강조되었습니다.",
       "sourceHint": "중국 Slide 4 판서",
       "priority": "high"
     },
     {
-      "id": "b-cn-03",
-      "chapterId": "ch-china",
-      "prompt": "대만 정치 구도에서 1949년 이전부터 대만에 거주하던 토착민을 ____이라 하며, 주로 민진당의 지지 기반이 된다.",
-      "answer": "본성인",
-      "aliases": ["본성인(本省人)"],
-      "choices": [
-        { "id": "a", "text": "본성인", "isCorrect": true, "rationale": "1949년 이전부터 대만에 살던 토착민이다." },
-        { "id": "b", "text": "외성인", "isCorrect": false, "rationale": "1949년 국공내전 이후 국민당과 함께 이주한 세력이다." },
-        { "id": "c", "text": "화교", "isCorrect": false, "rationale": "해외 각지에 거주하는 중국인을 뜻한다." },
-        { "id": "d", "text": "한족", "isCorrect": false, "rationale": "중국의 다수 민족을 뜻하는 일반 명칭이다." }
-      ],
-      "explanation": "Slide 4 판서에서 1949년 이전 본성인(민진당)과 1949년 이후 외성인(국민당)을 구분했습니다.",
-      "sourceHint": "중국 Slide 4 판서",
-      "priority": "normal"
-    },
-    {
       "id": "b-cn-04",
       "chapterId": "ch-china",
       "prompt": "1946년부터 1949년까지 벌어져 장제스의 국민당이 패전하고 타이완으로 이주하게 된 내전은 ____이다.",
       "answer": "국공내전",
-      "aliases": ["국공 내전"],
+      "aliases": [
+        "국공 내전"
+      ],
       "choices": [
-        { "id": "a", "text": "국공내전", "isCorrect": true, "rationale": "국민당과 공산당 간의 내전으로 대만 분단의 계기가 되었다." },
-        { "id": "b", "text": "국공합작", "isCorrect": false, "rationale": "항일 등을 위해 국민당과 공산당이 협력한 사건이다." },
-        { "id": "c", "text": "중일전쟁", "isCorrect": false, "rationale": "중국과 일본 간의 전쟁이다." },
-        { "id": "d", "text": "문화대혁명", "isCorrect": false, "rationale": "1966년 마오쩌둥이 주도한 내부 정치 운동이다." }
+        {
+          "id": "a",
+          "text": "국공내전",
+          "isCorrect": true,
+          "rationale": "국민당과 공산당 간의 내전으로 대만 분단의 계기가 되었다."
+        },
+        {
+          "id": "b",
+          "text": "국공합작",
+          "isCorrect": false,
+          "rationale": "항일 등을 위해 국민당과 공산당이 협력한 사건이다."
+        },
+        {
+          "id": "c",
+          "text": "중일전쟁",
+          "isCorrect": false,
+          "rationale": "중국과 일본 간의 전쟁이다."
+        },
+        {
+          "id": "d",
+          "text": "문화대혁명",
+          "isCorrect": false,
+          "rationale": "1966년 마오쩌둥이 주도한 내부 정치 운동이다."
+        }
       ],
       "explanation": "Slide 5에서 빨간 별표와 동그라미로 강조된 사건입니다.",
       "sourceHint": "중국 Slide 5",
@@ -99,12 +149,35 @@
       "chapterId": "ch-china",
       "prompt": "1937년 난징대학살의 참상을 고발한 저서 『난징의 강간』을 출간한 뒤 2004년 자살한 중국계 미국인 작가는 ____이다.",
       "answer": "아이리스 장",
-      "aliases": ["아이리스장", "Iris Chang"],
+      "aliases": [
+        "아이리스장",
+        "Iris Chang"
+      ],
       "choices": [
-        { "id": "a", "text": "아이리스 장", "isCorrect": true, "rationale": "『난징의 강간』을 집필해 일본군의 만행을 세계에 알렸다." },
-        { "id": "b", "text": "지미 라이", "isCorrect": false, "rationale": "홍콩 민주화 관련 언론인이다." },
-        { "id": "c", "text": "장칭", "isCorrect": false, "rationale": "마오쩌둥의 부인이자 사인방의 일원이다." },
-        { "id": "d", "text": "라이칭더", "isCorrect": false, "rationale": "대만 민진당 출신 총통이다." }
+        {
+          "id": "a",
+          "text": "아이리스 장",
+          "isCorrect": true,
+          "rationale": "『난징의 강간』을 집필해 일본군의 만행을 세계에 알렸다."
+        },
+        {
+          "id": "b",
+          "text": "지미 라이",
+          "isCorrect": false,
+          "rationale": "홍콩 민주화 관련 언론인이다."
+        },
+        {
+          "id": "c",
+          "text": "장칭",
+          "isCorrect": false,
+          "rationale": "마오쩌둥의 부인이자 사인방의 일원이다."
+        },
+        {
+          "id": "d",
+          "text": "라이칭더",
+          "isCorrect": false,
+          "rationale": "대만 민진당 출신 총통이다."
+        }
       ],
       "explanation": "Slide 7에서 난징대학살과 함께 빨간 별표와 밑줄로 강조된 인물입니다.",
       "sourceHint": "중국 Slide 7",
@@ -115,12 +188,35 @@
       "chapterId": "ch-china",
       "prompt": "1959년 마오쩌둥은 급진적 경제·사회 운동인 ____ 운동의 실패로 국가주석직에서 물러났다.",
       "answer": "대약진",
-      "aliases": ["대약진 운동", "대약진운동"],
+      "aliases": [
+        "대약진 운동",
+        "대약진운동"
+      ],
       "choices": [
-        { "id": "a", "text": "대약진", "isCorrect": true, "rationale": "대약진 운동의 실패로 대기근이 발생해 마오쩌둥이 주석직에서 물러났다." },
-        { "id": "b", "text": "문화대혁명", "isCorrect": false, "rationale": "1966년 마오쩌둥이 권력 회복을 위해 일으킨 운동이다." },
-        { "id": "c", "text": "개혁개방", "isCorrect": false, "rationale": "1978년 덩샤오핑이 추진한 정책이다." },
-        { "id": "d", "text": "천안문 사태", "isCorrect": false, "rationale": "1989년 일어난 민주화 시위 무력 진압 사건이다." }
+        {
+          "id": "a",
+          "text": "대약진",
+          "isCorrect": true,
+          "rationale": "대약진 운동의 실패로 대기근이 발생해 마오쩌둥이 주석직에서 물러났다."
+        },
+        {
+          "id": "b",
+          "text": "문화대혁명",
+          "isCorrect": false,
+          "rationale": "1966년 마오쩌둥이 권력 회복을 위해 일으킨 운동이다."
+        },
+        {
+          "id": "c",
+          "text": "개혁개방",
+          "isCorrect": false,
+          "rationale": "1978년 덩샤오핑이 추진한 정책이다."
+        },
+        {
+          "id": "d",
+          "text": "천안문 사태",
+          "isCorrect": false,
+          "rationale": "1989년 일어난 민주화 시위 무력 진압 사건이다."
+        }
       ],
       "explanation": "Slide 8에서 빨간 동그라미와 밑줄로 강조된 마오쩌둥 시기의 실패한 경제 운동입니다.",
       "sourceHint": "중국 Slide 8",
@@ -131,12 +227,34 @@
       "chapterId": "ch-china",
       "prompt": "대약진 운동 실패 이후 1959년부터 1968년까지 제2대 국가주석을 지내며 시장경제적 요소를 활용해 경제회복을 추진한 인물은 ____이다.",
       "answer": "류사오치",
-      "aliases": ["유소기"],
+      "aliases": [
+        "유소기"
+      ],
       "choices": [
-        { "id": "a", "text": "류사오치", "isCorrect": true, "rationale": "대약진 운동 이후 제2대 국가주석으로서 실용적 경제 회복을 이끌었다." },
-        { "id": "b", "text": "덩샤오핑", "isCorrect": false, "rationale": "1978년 이후 개혁개방을 주도한 최고 실권자다." },
-        { "id": "c", "text": "장쩌민", "isCorrect": false, "rationale": "3세대 지도자다." },
-        { "id": "d", "text": "후진타오", "isCorrect": false, "rationale": "4세대 지도자다." }
+        {
+          "id": "a",
+          "text": "류사오치",
+          "isCorrect": true,
+          "rationale": "대약진 운동 이후 제2대 국가주석으로서 실용적 경제 회복을 이끌었다."
+        },
+        {
+          "id": "b",
+          "text": "덩샤오핑",
+          "isCorrect": false,
+          "rationale": "1978년 이후 개혁개방을 주도한 최고 실권자다."
+        },
+        {
+          "id": "c",
+          "text": "장쩌민",
+          "isCorrect": false,
+          "rationale": "3세대 지도자다."
+        },
+        {
+          "id": "d",
+          "text": "후진타오",
+          "isCorrect": false,
+          "rationale": "4세대 지도자다."
+        }
       ],
       "explanation": "Slide 8에서 빨간 동그라미와 밑줄로 강조된 인물입니다.",
       "sourceHint": "중국 Slide 8",
@@ -147,12 +265,35 @@
       "chapterId": "ch-china",
       "prompt": "1966년 5월부터 1976년 12월까지 마오쩌둥이 주도하여 중국 사회와 문화유산에 큰 혼란을 가져온 정치 운동은 ____이다.",
       "answer": "문화대혁명",
-      "aliases": ["문화 대혁명", "문혁"],
+      "aliases": [
+        "문화 대혁명",
+        "문혁"
+      ],
       "choices": [
-        { "id": "a", "text": "문화대혁명", "isCorrect": true, "rationale": "1966~1976년 마오쩌둥이 주도한 급진 정치 운동이다." },
-        { "id": "b", "text": "대약진 운동", "isCorrect": false, "rationale": "1958년 시작된 급진 경제 운동이다." },
-        { "id": "c", "text": "국공내전", "isCorrect": false, "rationale": "1946~1949년 국민당과 공산당의 내전이다." },
-        { "id": "d", "text": "천안문 사태", "isCorrect": false, "rationale": "1989년 발생한 사건이다." }
+        {
+          "id": "a",
+          "text": "문화대혁명",
+          "isCorrect": true,
+          "rationale": "1966~1976년 마오쩌둥이 주도한 급진 정치 운동이다."
+        },
+        {
+          "id": "b",
+          "text": "대약진 운동",
+          "isCorrect": false,
+          "rationale": "1958년 시작된 급진 경제 운동이다."
+        },
+        {
+          "id": "c",
+          "text": "국공내전",
+          "isCorrect": false,
+          "rationale": "1946~1949년 국민당과 공산당의 내전이다."
+        },
+        {
+          "id": "d",
+          "text": "천안문 사태",
+          "isCorrect": false,
+          "rationale": "1989년 발생한 사건이다."
+        }
       ],
       "explanation": "Slide 8에서 밑줄로 강조된 마오쩌둥 시기의 주요 사건입니다.",
       "sourceHint": "중국 Slide 8",
@@ -163,12 +304,34 @@
       "chapterId": "ch-china",
       "prompt": "1978년부터 집권하며 개혁·개방 정책을 추진하여 현재 중국 경제 성장의 기틀을 마련한 지도자는 ____이다.",
       "answer": "덩샤오핑",
-      "aliases": ["등소평"],
+      "aliases": [
+        "등소평"
+      ],
       "choices": [
-        { "id": "a", "text": "덩샤오핑", "isCorrect": true, "rationale": "개혁개방과 흑묘백묘론, 선부론을 추진한 2세대 지도자다." },
-        { "id": "b", "text": "마오쩌둥", "isCorrect": false, "rationale": "중화인민공화국을 수립한 1세대 지도자다." },
-        { "id": "c", "text": "류사오치", "isCorrect": false, "rationale": "제2대 국가주석으로 문화대혁명 중 실각했다." },
-        { "id": "d", "text": "장쩌민", "isCorrect": false, "rationale": "덩샤오핑 이후 집권한 3세대 지도자다." }
+        {
+          "id": "a",
+          "text": "덩샤오핑",
+          "isCorrect": true,
+          "rationale": "개혁개방과 흑묘백묘론, 선부론을 추진한 2세대 지도자다."
+        },
+        {
+          "id": "b",
+          "text": "마오쩌둥",
+          "isCorrect": false,
+          "rationale": "중화인민공화국을 수립한 1세대 지도자다."
+        },
+        {
+          "id": "c",
+          "text": "류사오치",
+          "isCorrect": false,
+          "rationale": "제2대 국가주석으로 문화대혁명 중 실각했다."
+        },
+        {
+          "id": "d",
+          "text": "장쩌민",
+          "isCorrect": false,
+          "rationale": "덩샤오핑 이후 집권한 3세대 지도자다."
+        }
       ],
       "explanation": "Slide 8에서 빨간 별표 2개와 두 줄 밑줄로 가장 크게 강조되었습니다.",
       "sourceHint": "중국 Slide 8",
@@ -179,12 +342,34 @@
       "chapterId": "ch-china",
       "prompt": "\"흰 고양이든 검은 고양이든 쥐만 잘 잡으면 된다\"며 경제 발전을 위해 자본주의 요소를 도입한 덩샤오핑의 이론은 ____이다.",
       "answer": "흑묘백묘론",
-      "aliases": ["흑묘 백묘론"],
+      "aliases": [
+        "흑묘 백묘론"
+      ],
       "choices": [
-        { "id": "a", "text": "흑묘백묘론", "isCorrect": true, "rationale": "이념을 가리지 않고 실용적 경제 발전을 추구한 이론이다." },
-        { "id": "b", "text": "선부론", "isCorrect": false, "rationale": "일부 지역이나 사람이 먼저 부자가 되자는 이론이다." },
-        { "id": "c", "text": "도광양회", "isCorrect": false, "rationale": "덩샤오핑의 대외 외교 노선이다." },
-        { "id": "d", "text": "일국양제", "isCorrect": false, "rationale": "홍콩 등에 적용된 통치 원칙이다." }
+        {
+          "id": "a",
+          "text": "흑묘백묘론",
+          "isCorrect": true,
+          "rationale": "이념을 가리지 않고 실용적 경제 발전을 추구한 이론이다."
+        },
+        {
+          "id": "b",
+          "text": "선부론",
+          "isCorrect": false,
+          "rationale": "일부 지역이나 사람이 먼저 부자가 되자는 이론이다."
+        },
+        {
+          "id": "c",
+          "text": "도광양회",
+          "isCorrect": false,
+          "rationale": "덩샤오핑의 대외 외교 노선이다."
+        },
+        {
+          "id": "d",
+          "text": "일국양제",
+          "isCorrect": false,
+          "rationale": "홍콩 등에 적용된 통치 원칙이다."
+        }
       ],
       "explanation": "Slide 10에 '다 외우기' 필기와 빨간 동그라미로 강조된 이론입니다.",
       "sourceHint": "중국 Slide 10",
@@ -195,12 +380,34 @@
       "chapterId": "ch-china",
       "prompt": "모두가 동시에 부자가 될 수 없으므로 일부 지역이나 사람이라도 먼저 부자가 되어야 한다는 덩샤오핑의 이론은 ____이다.",
       "answer": "선부론",
-      "aliases": ["선부 론"],
+      "aliases": [
+        "선부 론"
+      ],
       "choices": [
-        { "id": "a", "text": "선부론", "isCorrect": true, "rationale": "경제특구 지정을 뒷받침한 덩샤오핑의 이론이다." },
-        { "id": "b", "text": "흑묘백묘론", "isCorrect": false, "rationale": "자본주의 시장 요소 도입을 정당화한 이론이다." },
-        { "id": "c", "text": "죽의 장막", "isCorrect": false, "rationale": "마오쩌둥의 폐쇄 외교 노선이다." },
-        { "id": "d", "text": "중국몽", "isCorrect": false, "rationale": "시진핑의 국가 비전이다." }
+        {
+          "id": "a",
+          "text": "선부론",
+          "isCorrect": true,
+          "rationale": "경제특구 지정을 뒷받침한 덩샤오핑의 이론이다."
+        },
+        {
+          "id": "b",
+          "text": "흑묘백묘론",
+          "isCorrect": false,
+          "rationale": "자본주의 시장 요소 도입을 정당화한 이론이다."
+        },
+        {
+          "id": "c",
+          "text": "죽의 장막",
+          "isCorrect": false,
+          "rationale": "마오쩌둥의 폐쇄 외교 노선이다."
+        },
+        {
+          "id": "d",
+          "text": "중국몽",
+          "isCorrect": false,
+          "rationale": "시진핑의 국가 비전이다."
+        }
       ],
       "explanation": "Slide 10에 '다 외우기' 필기와 빨간 동그라미로 강조되었습니다.",
       "sourceHint": "중국 Slide 10",
@@ -211,12 +418,35 @@
       "chapterId": "ch-china",
       "prompt": "덩샤오핑의 선부론에 따라 중국에서 가장 대표적인 경제특구로 지정되어 급성장한 도시는 ____(심천)이다.",
       "answer": "선전",
-      "aliases": ["심천", "선전(=심천)"],
+      "aliases": [
+        "심천",
+        "선전(=심천)"
+      ],
       "choices": [
-        { "id": "a", "text": "선전", "isCorrect": true, "rationale": "홍콩 인접 지역에 지정된 대표적 경제특구다." },
-        { "id": "b", "text": "충칭", "isCorrect": false, "rationale": "내륙의 직할시다." },
-        { "id": "c", "text": "베이징", "isCorrect": false, "rationale": "중국의 수도로 초기 경제특구가 아니다." },
-        { "id": "d", "text": "난징", "isCorrect": false, "rationale": "과거 국민당 정부의 수도였다." }
+        {
+          "id": "a",
+          "text": "선전",
+          "isCorrect": true,
+          "rationale": "홍콩 인접 지역에 지정된 대표적 경제특구다."
+        },
+        {
+          "id": "b",
+          "text": "충칭",
+          "isCorrect": false,
+          "rationale": "내륙의 직할시다."
+        },
+        {
+          "id": "c",
+          "text": "베이징",
+          "isCorrect": false,
+          "rationale": "중국의 수도로 초기 경제특구가 아니다."
+        },
+        {
+          "id": "d",
+          "text": "난징",
+          "isCorrect": false,
+          "rationale": "과거 국민당 정부의 수도였다."
+        }
       ],
       "explanation": "Slide 10에 '다 외우기' 대상으로 포함된 선부론의 대표 사례입니다.",
       "sourceHint": "중국 Slide 10",
@@ -227,12 +457,35 @@
       "chapterId": "ch-china",
       "prompt": "중국의 5개 자치구 중 티베트 지역의 공식 행정 명칭은 ____자치구이다.",
       "answer": "시장",
-      "aliases": ["시장(西藏)", "시짱"],
+      "aliases": [
+        "시장(西藏)",
+        "시짱"
+      ],
       "choices": [
-        { "id": "a", "text": "시장", "isCorrect": true, "rationale": "티베트의 중국 공식 명칭은 시장(西藏) 자치구다." },
-        { "id": "b", "text": "신장", "isCorrect": false, "rationale": "위구르족 지역의 공식 명칭이다." },
-        { "id": "c", "text": "네이멍구", "isCorrect": false, "rationale": "몽골족 자치구다." },
-        { "id": "d", "text": "닝샤", "isCorrect": false, "rationale": "후이족 자치구다." }
+        {
+          "id": "a",
+          "text": "시장",
+          "isCorrect": true,
+          "rationale": "티베트의 중국 공식 명칭은 시장(西藏) 자치구다."
+        },
+        {
+          "id": "b",
+          "text": "신장",
+          "isCorrect": false,
+          "rationale": "위구르족 지역의 공식 명칭이다."
+        },
+        {
+          "id": "c",
+          "text": "네이멍구",
+          "isCorrect": false,
+          "rationale": "몽골족 자치구다."
+        },
+        {
+          "id": "d",
+          "text": "닝샤",
+          "isCorrect": false,
+          "rationale": "후이족 자치구다."
+        }
       ],
       "explanation": "Slide 17에서 교수님이 티베트 옆에 빨간 글씨로 직접 '시장 자치구'라고 필기했습니다.",
       "sourceHint": "중국 Slide 17 필기",
@@ -243,12 +496,36 @@
       "chapterId": "ch-china",
       "prompt": "중국의 5개 자치구 중 1955년에 설치된 서북부 이슬람·튀르크계 거주 지역의 공식 행정 명칭은 ____자치구이다.",
       "answer": "신장위구르",
-      "aliases": ["신장", "신장 위구르", "신장 자치구"],
+      "aliases": [
+        "신장",
+        "신장 위구르",
+        "신장 자치구"
+      ],
       "choices": [
-        { "id": "a", "text": "신장위구르", "isCorrect": true, "rationale": "위구르족이 거주하는 서북부 자치구다." },
-        { "id": "b", "text": "시장", "isCorrect": false, "rationale": "티베트 지역의 공식 명칭이다." },
-        { "id": "c", "text": "광시", "isCorrect": false, "rationale": "남부 좡족 자치구다." },
-        { "id": "d", "text": "네이멍구", "isCorrect": false, "rationale": "북부 내몽골 자치구다." }
+        {
+          "id": "a",
+          "text": "신장위구르",
+          "isCorrect": true,
+          "rationale": "위구르족이 거주하는 서북부 자치구다."
+        },
+        {
+          "id": "b",
+          "text": "시장",
+          "isCorrect": false,
+          "rationale": "티베트 지역의 공식 명칭이다."
+        },
+        {
+          "id": "c",
+          "text": "광시",
+          "isCorrect": false,
+          "rationale": "남부 좡족 자치구다."
+        },
+        {
+          "id": "d",
+          "text": "네이멍구",
+          "isCorrect": false,
+          "rationale": "북부 내몽골 자치구다."
+        }
       ],
       "explanation": "Slide 17에서 위구르 옆에 빨간 글씨로 '신장 자치구'라고 추가 필기했습니다.",
       "sourceHint": "중국 Slide 17 필기",
@@ -259,44 +536,73 @@
       "chapterId": "ch-china",
       "prompt": "1997년 홍콩이 영국에서 중국으로 반환될 때 적용된 원칙으로, 하나의 국가 안에 두 개의 체제를 허용하는 것은 ____이다.",
       "answer": "일국양제",
-      "aliases": ["일국 양제", "一國兩制"],
+      "aliases": [
+        "일국 양제",
+        "一國兩制"
+      ],
       "choices": [
-        { "id": "a", "text": "일국양제", "isCorrect": true, "rationale": "사회주의 중국 내에 홍콩의 자본주의 체제를 허용한 원칙이다." },
-        { "id": "b", "text": "하나의 중국", "isCorrect": false, "rationale": "대만 문제와 관련해 중국이 주장하는 대외 원칙이다." },
-        { "id": "c", "text": "일대일로", "isCorrect": false, "rationale": "시진핑의 육·해상 실크로드 전략이다." },
-        { "id": "d", "text": "격대지정", "isCorrect": false, "rationale": "한 세대를 건너뛰어 후계자를 지정하는 방식이다." }
+        {
+          "id": "a",
+          "text": "일국양제",
+          "isCorrect": true,
+          "rationale": "사회주의 중국 내에 홍콩의 자본주의 체제를 허용한 원칙이다."
+        },
+        {
+          "id": "b",
+          "text": "하나의 중국",
+          "isCorrect": false,
+          "rationale": "대만 문제와 관련해 중국이 주장하는 대외 원칙이다."
+        },
+        {
+          "id": "c",
+          "text": "일대일로",
+          "isCorrect": false,
+          "rationale": "시진핑의 육·해상 실크로드 전략이다."
+        },
+        {
+          "id": "d",
+          "text": "격대지정",
+          "isCorrect": false,
+          "rationale": "한 세대를 건너뛰어 후계자를 지정하는 방식이다."
+        }
       ],
       "explanation": "Slide 20 별표 슬라이드에서 홍콩의 핵심 쟁점으로 강조되었습니다.",
       "sourceHint": "중국 Slide 20",
       "priority": "high"
     },
     {
-      "id": "b-cn-16",
-      "chapterId": "ch-china",
-      "prompt": "타이완은 국제올림픽위원회(IOC) 등 국제 스포츠 대회에서 자국 국기 대신 올림픽기를 사용하며 ____라는 명칭으로 참가한다.",
-      "answer": "차이니스 타이베이",
-      "aliases": ["Chinese Taipei", "차이니스타이베이"],
-      "choices": [
-        { "id": "a", "text": "차이니스 타이베이", "isCorrect": true, "rationale": "하나의 중국 원칙 압박 속에서 사용하는 국제 대회 명칭이다." },
-        { "id": "b", "text": "중화민국", "isCorrect": false, "rationale": "대만의 공식 국호이나 국제 스포츠 대회에서는 사용하지 못한다." },
-        { "id": "c", "text": "타이완공화국", "isCorrect": false, "rationale": "사용되지 않는 명칭이다." },
-        { "id": "d", "text": "차이나 홍콩", "isCorrect": false, "rationale": "홍콩 특별행정구의 참가 명칭이다." }
-      ],
-      "explanation": "Slide 24 및 음성에서 다룬 타이완의 국제적 현실입니다.",
-      "sourceHint": "중국 Slide 24 / 음성 001",
-      "priority": "normal"
-    },
-    {
       "id": "b-cn-17",
       "chapterId": "ch-china",
       "prompt": "세계 해상무역의 약 30%가 통과하며, 중국이 약 90% 해역에 대한 권리를 주장해 주변국과 영유권 갈등을 빚고 있는 바다는 ____이다.",
       "answer": "남중국해",
-      "aliases": ["남중국 해"],
+      "aliases": [
+        "남중국 해"
+      ],
       "choices": [
-        { "id": "a", "text": "남중국해", "isCorrect": true, "rationale": "중국이 인공섬 건설 등으로 영유권을 주장해 분쟁이 치열한 바다다." },
-        { "id": "b", "text": "동중국해", "isCorrect": false, "rationale": "센카쿠/댜오위다오 분쟁 지역이지만 비중이 다르다." },
-        { "id": "c", "text": "황해", "isCorrect": false, "rationale": "한반도와 중국 산둥반도 사이의 바다다." },
-        { "id": "d", "text": "아라비아해", "isCorrect": false, "rationale": "인도양 북서부 해역이다." }
+        {
+          "id": "a",
+          "text": "남중국해",
+          "isCorrect": true,
+          "rationale": "중국이 인공섬 건설 등으로 영유권을 주장해 분쟁이 치열한 바다다."
+        },
+        {
+          "id": "b",
+          "text": "동중국해",
+          "isCorrect": false,
+          "rationale": "센카쿠/댜오위다오 분쟁 지역이지만 비중이 다르다."
+        },
+        {
+          "id": "c",
+          "text": "황해",
+          "isCorrect": false,
+          "rationale": "한반도와 중국 산둥반도 사이의 바다다."
+        },
+        {
+          "id": "d",
+          "text": "아라비아해",
+          "isCorrect": false,
+          "rationale": "인도양 북서부 해역이다."
+        }
       ],
       "explanation": "Slide 27 및 음성에서 '꼭 기억하라'고 반복 강조되었습니다.",
       "sourceHint": "중국 Slide 27 / 음성 001",
@@ -307,12 +613,36 @@
       "chapterId": "ch-china",
       "prompt": "필리핀-타이완-일본(오키나와)을 연결하는 전략선으로, 미국이 중국의 해양 진출을 견제하는 경계선을 ____이라 한다.",
       "answer": "제1도련선",
-      "aliases": ["도련선", "제1 도련선", "1차 도련선"],
+      "aliases": [
+        "도련선",
+        "제1 도련선",
+        "1차 도련선"
+      ],
       "choices": [
-        { "id": "a", "text": "제1도련선", "isCorrect": true, "rationale": "필리핀-대만-일본 오키나와를 잇는 해양 방위·봉쇄선이다." },
-        { "id": "b", "text": "죽의 장막", "isCorrect": false, "rationale": "마오쩌둥 시기의 폐쇄적 외교 노선이다." },
-        { "id": "c", "text": "일대일로", "isCorrect": false, "rationale": "시진핑의 육·해상 실크로드 전략이다." },
-        { "id": "d", "text": "투키디데스의 함정", "isCorrect": false, "rationale": "패권국과 신흥국의 충돌 이론이다." }
+        {
+          "id": "a",
+          "text": "제1도련선",
+          "isCorrect": true,
+          "rationale": "필리핀-대만-일본 오키나와를 잇는 해양 방위·봉쇄선이다."
+        },
+        {
+          "id": "b",
+          "text": "죽의 장막",
+          "isCorrect": false,
+          "rationale": "마오쩌둥 시기의 폐쇄적 외교 노선이다."
+        },
+        {
+          "id": "c",
+          "text": "일대일로",
+          "isCorrect": false,
+          "rationale": "시진핑의 육·해상 실크로드 전략이다."
+        },
+        {
+          "id": "d",
+          "text": "투키디데스의 함정",
+          "isCorrect": false,
+          "rationale": "패권국과 신흥국의 충돌 이론이다."
+        }
       ],
       "explanation": "Slide 28 및 음성에서 '도련선이라는 단어를 기억하라'고 강조했습니다.",
       "sourceHint": "중국 Slide 28 / 음성 001",
@@ -323,12 +653,34 @@
       "chapterId": "ch-china",
       "prompt": "중국 공산당 1당 체제에서 공산당을 대표하며 국가주석을 겸하는 실질적인 중국의 최고 지도자 직책은 ____이다.",
       "answer": "총서기",
-      "aliases": ["공산당 총서기"],
+      "aliases": [
+        "공산당 총서기"
+      ],
       "choices": [
-        { "id": "a", "text": "총서기", "isCorrect": true, "rationale": "중국에서 당이 국가 위에 있으므로 공산당 총서기가 최고 권력자다." },
-        { "id": "b", "text": "국무원 총리", "isCorrect": false, "rationale": "행정부 수반으로 총서기 아래 위치한다." },
-        { "id": "c", "text": "전인대 상무위원장", "isCorrect": false, "rationale": "입법부 수장이다." },
-        { "id": "d", "text": "인민해방군 사령관", "isCorrect": false, "rationale": "군대는 공산당 중앙군사위원회가 통제한다." }
+        {
+          "id": "a",
+          "text": "총서기",
+          "isCorrect": true,
+          "rationale": "중국에서 당이 국가 위에 있으므로 공산당 총서기가 최고 권력자다."
+        },
+        {
+          "id": "b",
+          "text": "국무원 총리",
+          "isCorrect": false,
+          "rationale": "행정부 수반으로 총서기 아래 위치한다."
+        },
+        {
+          "id": "c",
+          "text": "전인대 상무위원장",
+          "isCorrect": false,
+          "rationale": "입법부 수장이다."
+        },
+        {
+          "id": "d",
+          "text": "인민해방군 사령관",
+          "isCorrect": false,
+          "rationale": "군대는 공산당 중앙군사위원회가 통제한다."
+        }
       ],
       "explanation": "Slide 30에서 별표와 밑줄('공산당 대표(제일 높음)')로 강조되었고 괄호형 출제가 예고되었습니다.",
       "sourceHint": "중국 Slide 30 / 음성 002",
@@ -339,44 +691,72 @@
       "chapterId": "ch-china",
       "prompt": "중국에서는 국가보다 공산당이 우위에 있으며, 공산당이 직접 통제하는 중국의 군대 명칭은 ____이다.",
       "answer": "인민해방군",
-      "aliases": ["중국 인민해방군"],
+      "aliases": [
+        "중국 인민해방군"
+      ],
       "choices": [
-        { "id": "a", "text": "인민해방군", "isCorrect": true, "rationale": "국가의 군대가 아니라 공산당의 통제를 받는 군대다." },
-        { "id": "b", "text": "홍위병", "isCorrect": false, "rationale": "문화대혁명 당시 마오쩌둥을 추종한 학생 조직이다." },
-        { "id": "c", "text": "국민혁명군", "isCorrect": false, "rationale": "과거 국민당의 군대다." },
-        { "id": "d", "text": "국무원군", "isCorrect": false, "rationale": "존재하지 않는 명칭이다." }
+        {
+          "id": "a",
+          "text": "인민해방군",
+          "isCorrect": true,
+          "rationale": "국가의 군대가 아니라 공산당의 통제를 받는 군대다."
+        },
+        {
+          "id": "b",
+          "text": "홍위병",
+          "isCorrect": false,
+          "rationale": "문화대혁명 당시 마오쩌둥을 추종한 학생 조직이다."
+        },
+        {
+          "id": "c",
+          "text": "국민혁명군",
+          "isCorrect": false,
+          "rationale": "과거 국민당의 군대다."
+        },
+        {
+          "id": "d",
+          "text": "국무원군",
+          "isCorrect": false,
+          "rationale": "존재하지 않는 명칭이다."
+        }
       ],
       "explanation": "Slide 30 및 음성에서 공산당이 국가와 군대를 통제함이 강조되었습니다.",
       "sourceHint": "중국 Slide 30 / 음성 002",
       "priority": "high"
     },
     {
-      "id": "b-cn-21",
-      "chapterId": "ch-china",
-      "prompt": "중국 공산당 전체 회의는 '전대'라 부르며, 중국의 입법부(국회)에 해당하는 국가 최고 권력기관은 ____(전인대)이다.",
-      "answer": "전국인민대표대회",
-      "aliases": ["전인대"],
-      "choices": [
-        { "id": "a", "text": "전국인민대표대회", "isCorrect": true, "rationale": "줄여서 전인대라 부르며 중국의 입법부에 해당한다." },
-        { "id": "b", "text": "전국대표대회", "isCorrect": false, "rationale": "줄여서 전대라 부르며 공산당 당 대회다." },
-        { "id": "c", "text": "국무원", "isCorrect": false, "rationale": "중국의 행정부에 해당한다." },
-        { "id": "d", "text": "중앙정치국", "isCorrect": false, "rationale": "공산당 내부의 핵심 지도 기관이다." }
-      ],
-      "explanation": "Slide 33 및 음성에서 공산당 모임(전대)과 국회(전인대)의 차이를 구분해 설명했습니다.",
-      "sourceHint": "중국 Slide 33 / 음성 003",
-      "priority": "normal"
-    },
-    {
       "id": "b-cn-22",
       "chapterId": "ch-china",
       "prompt": "1세대 마오쩌둥, 2세대 덩샤오핑에 이어 중국의 3세대 지도자를 지냈으며 '상해방'의 중심 인물은 ____이다.",
       "answer": "장쩌민",
-      "aliases": ["강택민"],
+      "aliases": [
+        "강택민"
+      ],
       "choices": [
-        { "id": "a", "text": "장쩌민", "isCorrect": true, "rationale": "상해방을 대표하는 3세대 지도자다." },
-        { "id": "b", "text": "후진타오", "isCorrect": false, "rationale": "공청단을 대표하는 4세대 지도자다." },
-        { "id": "c", "text": "류사오치", "isCorrect": false, "rationale": "제2대 국가주석이다." },
-        { "id": "d", "text": "시진핑", "isCorrect": false, "rationale": "5세대 최고 지도자다." }
+        {
+          "id": "a",
+          "text": "장쩌민",
+          "isCorrect": true,
+          "rationale": "상해방을 대표하는 3세대 지도자다."
+        },
+        {
+          "id": "b",
+          "text": "후진타오",
+          "isCorrect": false,
+          "rationale": "공청단을 대표하는 4세대 지도자다."
+        },
+        {
+          "id": "c",
+          "text": "류사오치",
+          "isCorrect": false,
+          "rationale": "제2대 국가주석이다."
+        },
+        {
+          "id": "d",
+          "text": "시진핑",
+          "isCorrect": false,
+          "rationale": "5세대 최고 지도자다."
+        }
       ],
       "explanation": "Slide 34~35에서 파란 별표·동그라미로 5세대 지도자 이름·순서 암기를 강조했습니다.",
       "sourceHint": "중국 Slide 34~35 / 음성 004",
@@ -387,12 +767,34 @@
       "chapterId": "ch-china",
       "prompt": "2002년부터 2012년까지 집권한 중국의 4세대 지도자로 '공청단'을 대표하는 인물은 ____이다.",
       "answer": "후진타오",
-      "aliases": ["호금도"],
+      "aliases": [
+        "호금도"
+      ],
       "choices": [
-        { "id": "a", "text": "후진타오", "isCorrect": true, "rationale": "공청단 출신으로 4세대 최고 지도자를 지냈다." },
-        { "id": "b", "text": "장쩌민", "isCorrect": false, "rationale": "3세대 지도자다." },
-        { "id": "c", "text": "시진핑", "isCorrect": false, "rationale": "5세대 지도자다." },
-        { "id": "d", "text": "덩샤오핑", "isCorrect": false, "rationale": "2세대 지도자다." }
+        {
+          "id": "a",
+          "text": "후진타오",
+          "isCorrect": true,
+          "rationale": "공청단 출신으로 4세대 최고 지도자를 지냈다."
+        },
+        {
+          "id": "b",
+          "text": "장쩌민",
+          "isCorrect": false,
+          "rationale": "3세대 지도자다."
+        },
+        {
+          "id": "c",
+          "text": "시진핑",
+          "isCorrect": false,
+          "rationale": "5세대 지도자다."
+        },
+        {
+          "id": "d",
+          "text": "덩샤오핑",
+          "isCorrect": false,
+          "rationale": "2세대 지도자다."
+        }
       ],
       "explanation": "Slide 34~35에서 장쩌민과 함께 반드시 외워야 할 지도자로 강조되었습니다.",
       "sourceHint": "중국 Slide 34~35 / 음성 004",
@@ -403,12 +805,34 @@
       "chapterId": "ch-china",
       "prompt": "마오쩌둥·덩샤오핑 등 혁명 원로의 자제 출신 관료 집단으로 시진핑이 속해 있는 중국 공산당 내 정치 파벌은 ____이다.",
       "answer": "태자당",
-      "aliases": ["태자당(太子黨)"],
+      "aliases": [
+        "태자당(太子黨)"
+      ],
       "choices": [
-        { "id": "a", "text": "태자당", "isCorrect": true, "rationale": "혁명 원로 자제 출신 파벌로 시진핑이 속해 있다." },
-        { "id": "b", "text": "상해방", "isCorrect": false, "rationale": "장쩌민 중심의 상하이 기반 파벌이다." },
-        { "id": "c", "text": "공청단", "isCorrect": false, "rationale": "후진타오 중심의 공산주의청년단 파벌이다." },
-        { "id": "d", "text": "시자쥔", "isCorrect": false, "rationale": "시진핑의 지방 근무 시절 측근 그룹이다." }
+        {
+          "id": "a",
+          "text": "태자당",
+          "isCorrect": true,
+          "rationale": "혁명 원로 자제 출신 파벌로 시진핑이 속해 있다."
+        },
+        {
+          "id": "b",
+          "text": "상해방",
+          "isCorrect": false,
+          "rationale": "장쩌민 중심의 상하이 기반 파벌이다."
+        },
+        {
+          "id": "c",
+          "text": "공청단",
+          "isCorrect": false,
+          "rationale": "후진타오 중심의 공산주의청년단 파벌이다."
+        },
+        {
+          "id": "d",
+          "text": "시자쥔",
+          "isCorrect": false,
+          "rationale": "시진핑의 지방 근무 시절 측근 그룹이다."
+        }
       ],
       "explanation": "Slide 35에서 빨간 동그라미로 강조된 4대 파벌 중 하나입니다.",
       "sourceHint": "중국 Slide 35 / 음성 004",
@@ -419,44 +843,74 @@
       "chapterId": "ch-china",
       "prompt": "'공산주의 청년단'의 줄임말로 후진타오와 리커창을 배출했으며 칭화대학 출신이 많이 포함된 파벌은 ____이다.",
       "answer": "공청단",
-      "aliases": ["공산주의청년단", "공산주의 청년단"],
+      "aliases": [
+        "공산주의청년단",
+        "공산주의 청년단"
+      ],
       "choices": [
-        { "id": "a", "text": "공청단", "isCorrect": true, "rationale": "공산주의 청년단의 약칭으로 후진타오가 대표 인물이다." },
-        { "id": "b", "text": "태자당", "isCorrect": false, "rationale": "혁명 원로 자제 출신 집단이다." },
-        { "id": "c", "text": "상해방", "isCorrect": false, "rationale": "장쩌민 중심의 상하이 연고 파벌이다." },
-        { "id": "d", "text": "시자쥔", "isCorrect": false, "rationale": "시진핑의 측근 그룹이다." }
+        {
+          "id": "a",
+          "text": "공청단",
+          "isCorrect": true,
+          "rationale": "공산주의 청년단의 약칭으로 후진타오가 대표 인물이다."
+        },
+        {
+          "id": "b",
+          "text": "태자당",
+          "isCorrect": false,
+          "rationale": "혁명 원로 자제 출신 집단이다."
+        },
+        {
+          "id": "c",
+          "text": "상해방",
+          "isCorrect": false,
+          "rationale": "장쩌민 중심의 상하이 연고 파벌이다."
+        },
+        {
+          "id": "d",
+          "text": "시자쥔",
+          "isCorrect": false,
+          "rationale": "시진핑의 측근 그룹이다."
+        }
       ],
       "explanation": "Slide 35 및 음성에서 줄임말 의미와 칭화대 출신이 강조되었습니다.",
       "sourceHint": "중국 Slide 35 / 음성 004",
       "priority": "high"
     },
     {
-      "id": "b-cn-26",
-      "chapterId": "ch-china",
-      "prompt": "덩샤오핑이 3세대 장쩌민을 건너뛰고 4세대 후진타오를 후계자로 낙점한 것처럼, 한 세대를 건너뛰어 후계자를 지정하는 방식을 ____이라 한다.",
-      "answer": "격대지정",
-      "aliases": ["격대 지정", "隔代指定"],
-      "choices": [
-        { "id": "a", "text": "격대지정", "isCorrect": true, "rationale": "한 세대를 건너뛰어 차차기 후계자를 미리 지정하던 관행이다." },
-        { "id": "b", "text": "집단지도체제", "isCorrect": false, "rationale": "여러 상무위원이 권력을 분점하는 지도체제다." },
-        { "id": "c", "text": "일국양제", "isCorrect": false, "rationale": "홍콩 등에 적용된 체제 공존 원칙이다." },
-        { "id": "d", "text": "선부론", "isCorrect": false, "rationale": "먼저 부자가 되자는 경제 이론이다." }
-      ],
-      "explanation": "Slide 35 도표에 명시된 중국 권력 승계 메커니즘입니다.",
-      "sourceHint": "중국 Slide 35",
-      "priority": "normal"
-    },
-    {
       "id": "b-cn-27",
       "chapterId": "ch-china",
       "prompt": "시진핑이 내세운 국가 비전으로 '중화민족의 위대한 부흥'을 목표로 경제·군사·과학기술 강국과 통일된 중국을 지향하는 것은 ____이다.",
       "answer": "중국몽",
-      "aliases": ["中國夢", "중국 몽"],
+      "aliases": [
+        "中國夢",
+        "중국 몽"
+      ],
       "choices": [
-        { "id": "a", "text": "중국몽", "isCorrect": true, "rationale": "중화민족의 위대한 부흥을 내세운 시진핑의 핵심 비전이다." },
-        { "id": "b", "text": "일대일로", "isCorrect": false, "rationale": "육·해상 실크로드 인프라·무역 전략이다." },
-        { "id": "c", "text": "도광양회", "isCorrect": false, "rationale": "덩샤오핑의 외교 전략이다." },
-        { "id": "d", "text": "흑묘백묘론", "isCorrect": false, "rationale": "덩샤오핑의 경제 이론이다." }
+        {
+          "id": "a",
+          "text": "중국몽",
+          "isCorrect": true,
+          "rationale": "중화민족의 위대한 부흥을 내세운 시진핑의 핵심 비전이다."
+        },
+        {
+          "id": "b",
+          "text": "일대일로",
+          "isCorrect": false,
+          "rationale": "육·해상 실크로드 인프라·무역 전략이다."
+        },
+        {
+          "id": "c",
+          "text": "도광양회",
+          "isCorrect": false,
+          "rationale": "덩샤오핑의 외교 전략이다."
+        },
+        {
+          "id": "d",
+          "text": "흑묘백묘론",
+          "isCorrect": false,
+          "rationale": "덩샤오핑의 경제 이론이다."
+        }
       ],
       "explanation": "Slide 37에서 큰 빨간 별표와 동그라미, '시진핑 외교전략 3줄 약술형' 필기로 강조되었습니다.",
       "sourceHint": "중국 Slide 37",
@@ -467,12 +921,35 @@
       "chapterId": "ch-china",
       "prompt": "시진핑이 육상 실크로드와 해상 실크로드를 연결하여 무역 확대와 인프라 건설을 통해 중국의 영향력을 넓히려는 외교 전략은 ____이다.",
       "answer": "일대일로",
-      "aliases": ["BRI", "Belt and Road Initiative"],
+      "aliases": [
+        "BRI",
+        "Belt and Road Initiative"
+      ],
       "choices": [
-        { "id": "a", "text": "일대일로", "isCorrect": true, "rationale": "육상·해상 실크로드 연결을 통한 시진핑의 핵심 대외 전략이다." },
-        { "id": "b", "text": "중국몽", "isCorrect": false, "rationale": "중화민족 부흥이라는 상위 국가 비전이다." },
-        { "id": "c", "text": "쿼드", "isCorrect": false, "rationale": "미국·일본·인도·호주의 대중국 견제 협의체다." },
-        { "id": "d", "text": "제1도련선", "isCorrect": false, "rationale": "미국의 대중국 해양 봉쇄선이다." }
+        {
+          "id": "a",
+          "text": "일대일로",
+          "isCorrect": true,
+          "rationale": "육상·해상 실크로드 연결을 통한 시진핑의 핵심 대외 전략이다."
+        },
+        {
+          "id": "b",
+          "text": "중국몽",
+          "isCorrect": false,
+          "rationale": "중화민족 부흥이라는 상위 국가 비전이다."
+        },
+        {
+          "id": "c",
+          "text": "쿼드",
+          "isCorrect": false,
+          "rationale": "미국·일본·인도·호주의 대중국 견제 협의체다."
+        },
+        {
+          "id": "d",
+          "text": "제1도련선",
+          "isCorrect": false,
+          "rationale": "미국의 대중국 해양 봉쇄선이다."
+        }
       ],
       "explanation": "Slide 37에서 별표·동그라미로 강조되었고, 대만·남중국해가 해상 루트에 포함됩니다.",
       "sourceHint": "중국 Slide 37 / 음성 004",
@@ -483,12 +960,35 @@
       "chapterId": "ch-china",
       "prompt": "기존 강대국이 새로운 신흥 강대국의 부상을 견제하면서 필연적으로 전쟁에 빠지게 되는 상황을 뜻하며, 미·중 관계에서 자주 인용되는 개념은 ____이다.",
       "answer": "투키디데스의 함정",
-      "aliases": ["투키디데스 함정", "투키디데스의함정"],
+      "aliases": [
+        "투키디데스 함정",
+        "투키디데스의함정"
+      ],
       "choices": [
-        { "id": "a", "text": "투키디데스의 함정", "isCorrect": true, "rationale": "기존 강대국과 신흥 강대국 간의 구조적 충돌 위험을 뜻한다." },
-        { "id": "b", "text": "자원의 저주", "isCorrect": false, "rationale": "풍부한 자원이 오히려 경제·정치 발전을 저해하는 현상이다." },
-        { "id": "c", "text": "제1도련선", "isCorrect": false, "rationale": "서태평양의 해양 방위선이다." },
-        { "id": "d", "text": "죽의 장막", "isCorrect": false, "rationale": "마오쩌둥 시기의 폐쇄적 외교 노선이다." }
+        {
+          "id": "a",
+          "text": "투키디데스의 함정",
+          "isCorrect": true,
+          "rationale": "기존 강대국과 신흥 강대국 간의 구조적 충돌 위험을 뜻한다."
+        },
+        {
+          "id": "b",
+          "text": "자원의 저주",
+          "isCorrect": false,
+          "rationale": "풍부한 자원이 오히려 경제·정치 발전을 저해하는 현상이다."
+        },
+        {
+          "id": "c",
+          "text": "제1도련선",
+          "isCorrect": false,
+          "rationale": "서태평양의 해양 방위선이다."
+        },
+        {
+          "id": "d",
+          "text": "죽의 장막",
+          "isCorrect": false,
+          "rationale": "마오쩌둥 시기의 폐쇄적 외교 노선이다."
+        }
       ],
       "explanation": "Slide 39에서 빨간 별표·네모로 강조되었고 음성에서 '단어로 기억하라'고 명시했습니다.",
       "sourceHint": "중국 Slide 39 / 음성 004",
@@ -499,12 +999,35 @@
       "chapterId": "ch-china",
       "prompt": "중국의 일대일로에 대응하기 위해 미국·일본·인도·호주 4개국이 결성한 인도·태평양 전략 협의체는 ____이다.",
       "answer": "쿼드",
-      "aliases": ["Quad", "QUAD"],
+      "aliases": [
+        "Quad",
+        "QUAD"
+      ],
       "choices": [
-        { "id": "a", "text": "쿼드", "isCorrect": true, "rationale": "미국·일본·인도·호주 4개국이 참여하는 전략 협의체다." },
-        { "id": "b", "text": "아세안", "isCorrect": false, "rationale": "동남아국가연합이다." },
-        { "id": "c", "text": "일대일로", "isCorrect": false, "rationale": "중국의 대외 인프라 전략이다." },
-        { "id": "d", "text": "PLO", "isCorrect": false, "rationale": "팔레스타인 해방기구다." }
+        {
+          "id": "a",
+          "text": "쿼드",
+          "isCorrect": true,
+          "rationale": "미국·일본·인도·호주 4개국이 참여하는 전략 협의체다."
+        },
+        {
+          "id": "b",
+          "text": "아세안",
+          "isCorrect": false,
+          "rationale": "동남아국가연합이다."
+        },
+        {
+          "id": "c",
+          "text": "일대일로",
+          "isCorrect": false,
+          "rationale": "중국의 대외 인프라 전략이다."
+        },
+        {
+          "id": "d",
+          "text": "PLO",
+          "isCorrect": false,
+          "rationale": "팔레스타인 해방기구다."
+        }
       ],
       "explanation": "Slide 41 필기('4개의 나라 쿼드 / 일본·인도·호주·미국') 및 음성에서 강조되었습니다.",
       "sourceHint": "중국 Slide 41 / 음성 004",
@@ -515,12 +1038,34 @@
       "chapterId": "ch-china",
       "prompt": "중국 국민성 중 10년 이상의 신용과 돈이 매개가 되어 끈끈해지며, 노력보다 우선해 일의 성패를 좌우하는 인맥 관계 문화를 본토 발음으로 ____라 한다.",
       "answer": "꽌시",
-      "aliases": ["관시"],
+      "aliases": [
+        "관시"
+      ],
       "choices": [
-        { "id": "a", "text": "꽌시", "isCorrect": true, "rationale": "교수님이 '관계'가 아니라 반드시 '꽌시'로 쓰라고 강조했다." },
-        { "id": "b", "text": "미엔쯔", "isCorrect": false, "rationale": "체면을 뜻하는 중국 국민성이다." },
-        { "id": "c", "text": "해음문화", "isCorrect": false, "rationale": "같은 발음의 한자 의미를 연결하는 문화다." },
-        { "id": "d", "text": "마흐르", "isCorrect": false, "rationale": "이슬람의 신부 지참금이다." }
+        {
+          "id": "a",
+          "text": "꽌시",
+          "isCorrect": true,
+          "rationale": "교수님이 '관계'가 아니라 반드시 '꽌시'로 쓰라고 강조했다."
+        },
+        {
+          "id": "b",
+          "text": "미엔쯔",
+          "isCorrect": false,
+          "rationale": "체면을 뜻하는 중국 국민성이다."
+        },
+        {
+          "id": "c",
+          "text": "해음문화",
+          "isCorrect": false,
+          "rationale": "같은 발음의 한자 의미를 연결하는 문화다."
+        },
+        {
+          "id": "d",
+          "text": "마흐르",
+          "isCorrect": false,
+          "rationale": "이슬람의 신부 지참금이다."
+        }
       ],
       "explanation": "Slide 46 및 음성에서 '관계라고 쓰지 말고 꽌시, 체면은 미엔쯔라고 쓰라'고 명시했습니다.",
       "sourceHint": "중국 Slide 46 / 음성 004",
@@ -531,12 +1076,34 @@
       "chapterId": "ch-china",
       "prompt": "중국 국민성 중 '예'에서 비롯되어 사양·겸손·우회적 표현을 중시하고 공개 비난을 금기시하는 문화를 본토 발음으로 ____라 한다.",
       "answer": "미엔쯔",
-      "aliases": ["면자"],
+      "aliases": [
+        "면자"
+      ],
       "choices": [
-        { "id": "a", "text": "미엔쯔", "isCorrect": true, "rationale": "체면을 뜻하며 반드시 본토 발음 '미엔쯔'로 답해야 한다." },
-        { "id": "b", "text": "꽌시", "isCorrect": false, "rationale": "인맥·관계를 뜻하는 용어다." },
-        { "id": "c", "text": "선부론", "isCorrect": false, "rationale": "덩샤오핑의 경제 이론이다." },
-        { "id": "d", "text": "할랄", "isCorrect": false, "rationale": "이슬람의 허용된 음식을 뜻한다." }
+        {
+          "id": "a",
+          "text": "미엔쯔",
+          "isCorrect": true,
+          "rationale": "체면을 뜻하며 반드시 본토 발음 '미엔쯔'로 답해야 한다."
+        },
+        {
+          "id": "b",
+          "text": "꽌시",
+          "isCorrect": false,
+          "rationale": "인맥·관계를 뜻하는 용어다."
+        },
+        {
+          "id": "c",
+          "text": "선부론",
+          "isCorrect": false,
+          "rationale": "덩샤오핑의 경제 이론이다."
+        },
+        {
+          "id": "d",
+          "text": "할랄",
+          "isCorrect": false,
+          "rationale": "이슬람의 허용된 음식을 뜻한다."
+        }
       ],
       "explanation": "Slide 46 빨간 별표·동그라미 및 음성에서 본토 발음 암기를 강조했습니다.",
       "sourceHint": "중국 Slide 46 / 음성 004",
@@ -547,12 +1114,34 @@
       "chapterId": "ch-mena",
       "prompt": "아프리카 지역 구분에서 이슬람권인 북아프리카와 블랙 아프리카를 나누는 지리적 기준은 ____이다.",
       "answer": "사하라 사막",
-      "aliases": ["사하라"],
+      "aliases": [
+        "사하라"
+      ],
       "choices": [
-        { "id": "a", "text": "사하라 사막", "isCorrect": true, "rationale": "사하라 사막 이북은 북아프리카(이슬람권), 이남은 블랙 아프리카다." },
-        { "id": "b", "text": "나일강", "isCorrect": false, "rationale": "아프리카 북동부를 흐르는 강이다." },
-        { "id": "c", "text": "아틀라스 산맥", "isCorrect": false, "rationale": "모로코·알제리 북서부 산맥이다." },
-        { "id": "d", "text": "칼라하리 사막", "isCorrect": false, "rationale": "남아프리카 지역의 사막이다." }
+        {
+          "id": "a",
+          "text": "사하라 사막",
+          "isCorrect": true,
+          "rationale": "사하라 사막 이북은 북아프리카(이슬람권), 이남은 블랙 아프리카다."
+        },
+        {
+          "id": "b",
+          "text": "나일강",
+          "isCorrect": false,
+          "rationale": "아프리카 북동부를 흐르는 강이다."
+        },
+        {
+          "id": "c",
+          "text": "아틀라스 산맥",
+          "isCorrect": false,
+          "rationale": "모로코·알제리 북서부 산맥이다."
+        },
+        {
+          "id": "d",
+          "text": "칼라하리 사막",
+          "isCorrect": false,
+          "rationale": "남아프리카 지역의 사막이다."
+        }
       ],
       "explanation": "사하라 사막을 기준으로 이북(모로코·알제리·튀니지·리비아·이집트)과 이남(블랙 아프리카)이 나뉩니다.",
       "sourceHint": "중동·북아프리카 Slide 5 / 음성 002",
@@ -565,10 +1154,30 @@
       "answer": "이집트",
       "aliases": [],
       "choices": [
-        { "id": "a", "text": "이집트", "isCorrect": true, "rationale": "북아프리카 5개국 중 동쪽 끝에 위치한다." },
-        { "id": "b", "text": "수단", "isCorrect": false, "rationale": "북아프리카 5개국에 포함되지 않는다." },
-        { "id": "c", "text": "에티오피아", "isCorrect": false, "rationale": "동아프리카(아프리카의 뿔) 국가다." },
-        { "id": "d", "text": "케냐", "isCorrect": false, "rationale": "동아프리카 국가다." }
+        {
+          "id": "a",
+          "text": "이집트",
+          "isCorrect": true,
+          "rationale": "북아프리카 5개국 중 동쪽 끝에 위치한다."
+        },
+        {
+          "id": "b",
+          "text": "수단",
+          "isCorrect": false,
+          "rationale": "북아프리카 5개국에 포함되지 않는다."
+        },
+        {
+          "id": "c",
+          "text": "에티오피아",
+          "isCorrect": false,
+          "rationale": "동아프리카(아프리카의 뿔) 국가다."
+        },
+        {
+          "id": "d",
+          "text": "케냐",
+          "isCorrect": false,
+          "rationale": "동아프리카 국가다."
+        }
       ],
       "explanation": "음성에서 북아프리카 5개국(모로코, 알제리, 튀니지, 리비아, 이집트) 암기를 강조했습니다.",
       "sourceHint": "중동·북아프리카 Slide 5 / 음성 002",
@@ -579,12 +1188,34 @@
       "chapterId": "ch-mena",
       "prompt": "동남아시아의 말레이시아와 인도네시아가 이슬람권이 된 데에는 이슬람 상인들이 ____을(를) 통과하며 상업 활동을 한 영향이 크다.",
       "answer": "말라카 해협",
-      "aliases": ["말라카해협"],
+      "aliases": [
+        "말라카해협"
+      ],
       "choices": [
-        { "id": "a", "text": "말라카 해협", "isCorrect": true, "rationale": "인도양과 태평양을 잇는 교역로로 이슬람 상인들이 통과하며 전파했다." },
-        { "id": "b", "text": "호르무즈 해협", "isCorrect": false, "rationale": "페르시아만 입구의 해협이다." },
-        { "id": "c", "text": "수에즈 운하", "isCorrect": false, "rationale": "이집트에 건설된 운하다." },
-        { "id": "d", "text": "보스포루스 해협", "isCorrect": false, "rationale": "튀르키예 이스탄불의 해협이다." }
+        {
+          "id": "a",
+          "text": "말라카 해협",
+          "isCorrect": true,
+          "rationale": "인도양과 태평양을 잇는 교역로로 이슬람 상인들이 통과하며 전파했다."
+        },
+        {
+          "id": "b",
+          "text": "호르무즈 해협",
+          "isCorrect": false,
+          "rationale": "페르시아만 입구의 해협이다."
+        },
+        {
+          "id": "c",
+          "text": "수에즈 운하",
+          "isCorrect": false,
+          "rationale": "이집트에 건설된 운하다."
+        },
+        {
+          "id": "d",
+          "text": "보스포루스 해협",
+          "isCorrect": false,
+          "rationale": "튀르키예 이스탄불의 해협이다."
+        }
       ],
       "explanation": "Slide 7 필기 및 음성에서 말레이시아·인도네시아 사이의 말라카 해협이 강조되었습니다.",
       "sourceHint": "중동·북아프리카 Slide 7 필기 / 음성 003",
@@ -595,12 +1226,34 @@
       "chapterId": "ch-mena",
       "prompt": "16~19세기 이슬람 세력이 인도를 점령하여 세웠으며, 타지마할을 남긴 제국은 ____이다.",
       "answer": "무굴 제국",
-      "aliases": ["무굴제국"],
+      "aliases": [
+        "무굴제국"
+      ],
       "choices": [
-        { "id": "a", "text": "무굴 제국", "isCorrect": true, "rationale": "16~19세기 인도를 지배한 이슬람 제국이다." },
-        { "id": "b", "text": "오스만 제국", "isCorrect": false, "rationale": "아나톨리아와 발칸·중동을 지배한 제국이다." },
-        { "id": "c", "text": "사파비 왕조", "isCorrect": false, "rationale": "이란(페르시아)의 시아파 왕조다." },
-        { "id": "d", "text": "아바스 왕조", "isCorrect": false, "rationale": "바그다드를 중심으로 한 중세 이슬람 왕조다." }
+        {
+          "id": "a",
+          "text": "무굴 제국",
+          "isCorrect": true,
+          "rationale": "16~19세기 인도를 지배한 이슬람 제국이다."
+        },
+        {
+          "id": "b",
+          "text": "오스만 제국",
+          "isCorrect": false,
+          "rationale": "아나톨리아와 발칸·중동을 지배한 제국이다."
+        },
+        {
+          "id": "c",
+          "text": "사파비 왕조",
+          "isCorrect": false,
+          "rationale": "이란(페르시아)의 시아파 왕조다."
+        },
+        {
+          "id": "d",
+          "text": "아바스 왕조",
+          "isCorrect": false,
+          "rationale": "바그다드를 중심으로 한 중세 이슬람 왕조다."
+        }
       ],
       "explanation": "Slide 7 필기('무굴 제국 16~19세기') 및 음성에서 강조되었습니다.",
       "sourceHint": "중동·북아프리카 Slide 7 필기 / 음성 007",
@@ -611,12 +1264,35 @@
       "chapterId": "ch-mena",
       "prompt": "아랍어 '이슬람(Islam)'의 본래 뜻은 ____이며, '무슬림(Muslim)'은 그에 복종하는 사람을 의미한다.",
       "answer": "복종",
-      "aliases": ["절대적 복종", "복종교"],
+      "aliases": [
+        "절대적 복종",
+        "복종교"
+      ],
       "choices": [
-        { "id": "a", "text": "복종", "isCorrect": true, "rationale": "유일신 알라에 대한 절대적 복종을 뜻한다." },
-        { "id": "b", "text": "구원", "isCorrect": false, "rationale": "이슬람의 어원적 뜻이 아니다." },
-        { "id": "c", "text": "해방", "isCorrect": false, "rationale": "이슬람의 어원적 뜻이 아니다." },
-        { "id": "d", "text": "순례", "isCorrect": false, "rationale": "하즈(성지순례)에 해당한다." }
+        {
+          "id": "a",
+          "text": "복종",
+          "isCorrect": true,
+          "rationale": "유일신 알라에 대한 절대적 복종을 뜻한다."
+        },
+        {
+          "id": "b",
+          "text": "구원",
+          "isCorrect": false,
+          "rationale": "이슬람의 어원적 뜻이 아니다."
+        },
+        {
+          "id": "c",
+          "text": "해방",
+          "isCorrect": false,
+          "rationale": "이슬람의 어원적 뜻이 아니다."
+        },
+        {
+          "id": "d",
+          "text": "순례",
+          "isCorrect": false,
+          "rationale": "하즈(성지순례)에 해당한다."
+        }
       ],
       "explanation": "Slide 8 초핵심 슬라이드에서 '이슬람=복종(복종교)'으로 설명되었습니다.",
       "sourceHint": "중동·북아프리카 Slide 8 / 음성 003",
@@ -627,12 +1303,35 @@
       "chapterId": "ch-mena",
       "prompt": "이슬람교의 창시자는 ____이며, 메카에서 태어나 히라 동굴에서 첫 계시를 받았다.",
       "answer": "무함마드",
-      "aliases": ["무하마드", "모하메드"],
+      "aliases": [
+        "무하마드",
+        "모하메드"
+      ],
       "choices": [
-        { "id": "a", "text": "무함마드", "isCorrect": true, "rationale": "이슬람교의 창시자이자 마지막 예언자다." },
-        { "id": "b", "text": "우마르", "isCorrect": false, "rationale": "제2대 칼리파다." },
-        { "id": "c", "text": "오트만", "isCorrect": false, "rationale": "제3대 칼리파다." },
-        { "id": "d", "text": "알리", "isCorrect": false, "rationale": "무함마드의 사위이자 제4대 칼리파다." }
+        {
+          "id": "a",
+          "text": "무함마드",
+          "isCorrect": true,
+          "rationale": "이슬람교의 창시자이자 마지막 예언자다."
+        },
+        {
+          "id": "b",
+          "text": "우마르",
+          "isCorrect": false,
+          "rationale": "제2대 칼리파다."
+        },
+        {
+          "id": "c",
+          "text": "오트만",
+          "isCorrect": false,
+          "rationale": "제3대 칼리파다."
+        },
+        {
+          "id": "d",
+          "text": "알리",
+          "isCorrect": false,
+          "rationale": "무함마드의 사위이자 제4대 칼리파다."
+        }
       ],
       "explanation": "Slide 8, 18에서 다룬 이슬람교 창시자입니다.",
       "sourceHint": "중동·북아프리카 Slide 8, 18",
@@ -643,12 +1342,34 @@
       "chapterId": "ch-mena",
       "prompt": "이슬람교의 유일신은 ____(이)며, 시험 답안 작성 시 뒤에 '신'을 붙여 쓰면 감점되므로 주의해야 한다.",
       "answer": "알라",
-      "aliases": ["유일신"],
+      "aliases": [
+        "유일신"
+      ],
       "choices": [
-        { "id": "a", "text": "알라", "isCorrect": true, "rationale": "'알라' 자체가 신을 뜻하므로 '알라신'이라고 쓰면 감점된다." },
-        { "id": "b", "text": "야훼", "isCorrect": false, "rationale": "유대교에서 부르는 신의 이름이다." },
-        { "id": "c", "text": "브라만", "isCorrect": false, "rationale": "힌두교와 관련된 개념이다." },
-        { "id": "d", "text": "무함마드", "isCorrect": false, "rationale": "신이 아니라 예언자(창시자)다." }
+        {
+          "id": "a",
+          "text": "알라",
+          "isCorrect": true,
+          "rationale": "'알라' 자체가 신을 뜻하므로 '알라신'이라고 쓰면 감점된다."
+        },
+        {
+          "id": "b",
+          "text": "야훼",
+          "isCorrect": false,
+          "rationale": "유대교에서 부르는 신의 이름이다."
+        },
+        {
+          "id": "c",
+          "text": "브라만",
+          "isCorrect": false,
+          "rationale": "힌두교와 관련된 개념이다."
+        },
+        {
+          "id": "d",
+          "text": "무함마드",
+          "isCorrect": false,
+          "rationale": "신이 아니라 예언자(창시자)다."
+        }
       ],
       "explanation": "Slide 8 빨간 동그라미 및 음성에서 '알라신이라고 쓰면 감점 처리'라고 직접 경고했습니다.",
       "sourceHint": "중동·북아프리카 Slide 8 / 음성 003",
@@ -659,12 +1380,34 @@
       "chapterId": "ch-mena",
       "prompt": "이슬람교의 경전인 ____은(는) 알라의 계시를 담은 책으로, 시아파에서는 번역을 금지하고 아랍어 원문을 중시한다.",
       "answer": "꾸란",
-      "aliases": ["코란"],
+      "aliases": [
+        "코란"
+      ],
       "choices": [
-        { "id": "a", "text": "꾸란", "isCorrect": true, "rationale": "이슬람교의 최고 경전이다." },
-        { "id": "b", "text": "하디스", "isCorrect": false, "rationale": "무함마드의 언행록(주석서)이다." },
-        { "id": "c", "text": "탈무드", "isCorrect": false, "rationale": "유대교의 율법·전통서다." },
-        { "id": "d", "text": "베다", "isCorrect": false, "rationale": "힌두교의 경전이다." }
+        {
+          "id": "a",
+          "text": "꾸란",
+          "isCorrect": true,
+          "rationale": "이슬람교의 최고 경전이다."
+        },
+        {
+          "id": "b",
+          "text": "하디스",
+          "isCorrect": false,
+          "rationale": "무함마드의 언행록(주석서)이다."
+        },
+        {
+          "id": "c",
+          "text": "탈무드",
+          "isCorrect": false,
+          "rationale": "유대교의 율법·전통서다."
+        },
+        {
+          "id": "d",
+          "text": "베다",
+          "isCorrect": false,
+          "rationale": "힌두교의 경전이다."
+        }
       ],
       "explanation": "Slide 8 필기('번역 X : 시아파') 및 음성에서 강조된 이슬람교 경전입니다.",
       "sourceHint": "중동·북아프리카 Slide 8",
@@ -677,10 +1420,30 @@
       "answer": "오트만",
       "aliases": [],
       "choices": [
-        { "id": "a", "text": "오트만", "isCorrect": true, "rationale": "3대 칼리파 오트만 시기에 꾸란이 결집되었다." },
-        { "id": "b", "text": "우마르", "isCorrect": false, "rationale": "2대 칼리파로 이슬람력 원년을 정했다." },
-        { "id": "c", "text": "아부 바크르", "isCorrect": false, "rationale": "1대 칼리파다." },
-        { "id": "d", "text": "알리", "isCorrect": false, "rationale": "4대 칼리파다." }
+        {
+          "id": "a",
+          "text": "오트만",
+          "isCorrect": true,
+          "rationale": "3대 칼리파 오트만 시기에 꾸란이 결집되었다."
+        },
+        {
+          "id": "b",
+          "text": "우마르",
+          "isCorrect": false,
+          "rationale": "2대 칼리파로 이슬람력 원년을 정했다."
+        },
+        {
+          "id": "c",
+          "text": "아부 바크르",
+          "isCorrect": false,
+          "rationale": "1대 칼리파다."
+        },
+        {
+          "id": "d",
+          "text": "알리",
+          "isCorrect": false,
+          "rationale": "4대 칼리파다."
+        }
       ],
       "explanation": "음성 008에서 2대 우마르(이슬람력), 3대 오트만(꾸란 결집)을 구분해 강조했습니다.",
       "sourceHint": "중동·북아프리카 Slide 8 / 음성 008",
@@ -691,12 +1454,34 @@
       "chapterId": "ch-mena",
       "prompt": "무함마드가 꿈에 승천한 장소이자 예루살렘에 위치한 이슬람교의 대표 성지는 ____(과)와 알 아크사 모스크이다.",
       "answer": "바위의 돔",
-      "aliases": ["바위의돔"],
+      "aliases": [
+        "바위의돔"
+      ],
       "choices": [
-        { "id": "a", "text": "바위의 돔", "isCorrect": true, "rationale": "예루살렘 성전 산에 있는 이슬람교 3대 성지다." },
-        { "id": "b", "text": "카바 신전", "isCorrect": false, "rationale": "메카에 위치한 제1성지다." },
-        { "id": "c", "text": "성묘교회", "isCorrect": false, "rationale": "예루살렘의 기독교 성지다." },
-        { "id": "d", "text": "통곡의 벽", "isCorrect": false, "rationale": "예루살렘의 유대교 성지다." }
+        {
+          "id": "a",
+          "text": "바위의 돔",
+          "isCorrect": true,
+          "rationale": "예루살렘 성전 산에 있는 이슬람교 3대 성지다."
+        },
+        {
+          "id": "b",
+          "text": "카바 신전",
+          "isCorrect": false,
+          "rationale": "메카에 위치한 제1성지다."
+        },
+        {
+          "id": "c",
+          "text": "성묘교회",
+          "isCorrect": false,
+          "rationale": "예루살렘의 기독교 성지다."
+        },
+        {
+          "id": "d",
+          "text": "통곡의 벽",
+          "isCorrect": false,
+          "rationale": "예루살렘의 유대교 성지다."
+        }
       ],
       "explanation": "Slide 9, 12 필기 및 음성에서 '예루살렘은 꼭 나온다'고 강조했습니다.",
       "sourceHint": "중동·북아프리카 Slide 9, 12",
@@ -707,12 +1492,34 @@
       "chapterId": "ch-mena",
       "prompt": "예루살렘에 위치한 유대교의 대표적 성지는 ____이다.",
       "answer": "통곡의 벽",
-      "aliases": ["통곡의벽"],
+      "aliases": [
+        "통곡의벽"
+      ],
       "choices": [
-        { "id": "a", "text": "통곡의 벽", "isCorrect": true, "rationale": "유대교의 가장 신성한 성지다." },
-        { "id": "b", "text": "성묘교회", "isCorrect": false, "rationale": "기독교의 성지다." },
-        { "id": "c", "text": "바위의 돔", "isCorrect": false, "rationale": "이슬람교의 성지다." },
-        { "id": "d", "text": "알 아크사 모스크", "isCorrect": false, "rationale": "이슬람교의 성지다." }
+        {
+          "id": "a",
+          "text": "통곡의 벽",
+          "isCorrect": true,
+          "rationale": "유대교의 가장 신성한 성지다."
+        },
+        {
+          "id": "b",
+          "text": "성묘교회",
+          "isCorrect": false,
+          "rationale": "기독교의 성지다."
+        },
+        {
+          "id": "c",
+          "text": "바위의 돔",
+          "isCorrect": false,
+          "rationale": "이슬람교의 성지다."
+        },
+        {
+          "id": "d",
+          "text": "알 아크사 모스크",
+          "isCorrect": false,
+          "rationale": "이슬람교의 성지다."
+        }
       ],
       "explanation": "Slide 12 별표·동그라미로 유대교 성지=통곡의 벽이 강조되었습니다.",
       "sourceHint": "중동·북아프리카 Slide 12",
@@ -723,12 +1530,34 @@
       "chapterId": "ch-mena",
       "prompt": "예루살렘에 위치한 기독교의 성지는 예수가 묻혔던 자리에 세워진 ____이다.",
       "answer": "성묘교회",
-      "aliases": ["성묘 교회"],
+      "aliases": [
+        "성묘 교회"
+      ],
       "choices": [
-        { "id": "a", "text": "성묘교회", "isCorrect": true, "rationale": "'성스러운 무덤 교회'라는 뜻으로 '성모교회'와 혼동하면 안 된다." },
-        { "id": "b", "text": "성모교회", "isCorrect": false, "rationale": "교수님이 오답 함정으로 직접 경고한 잘못된 표기다." },
-        { "id": "c", "text": "통곡의 벽", "isCorrect": false, "rationale": "유대교의 성지다." },
-        { "id": "d", "text": "바위의 돔", "isCorrect": false, "rationale": "이슬람교의 성지다." }
+        {
+          "id": "a",
+          "text": "성묘교회",
+          "isCorrect": true,
+          "rationale": "'성스러운 무덤 교회'라는 뜻으로 '성모교회'와 혼동하면 안 된다."
+        },
+        {
+          "id": "b",
+          "text": "성모교회",
+          "isCorrect": false,
+          "rationale": "교수님이 오답 함정으로 직접 경고한 잘못된 표기다."
+        },
+        {
+          "id": "c",
+          "text": "통곡의 벽",
+          "isCorrect": false,
+          "rationale": "유대교의 성지다."
+        },
+        {
+          "id": "d",
+          "text": "바위의 돔",
+          "isCorrect": false,
+          "rationale": "이슬람교의 성지다."
+        }
       ],
       "explanation": "Slide 13 별표·동그라미 및 음성에서 '성모교회가 아니라 성묘교회'라고 강조했습니다.",
       "sourceHint": "중동·북아프리카 Slide 13 / 음성 004",
@@ -739,12 +1568,34 @@
       "chapterId": "ch-mena",
       "prompt": "1897년 제1차 시오니스트 회의를 주도하며 유대인의 국가 건설을 주장한 인물은 ____이다.",
       "answer": "헤르츨",
-      "aliases": ["테오도어 헤르츨"],
+      "aliases": [
+        "테오도어 헤르츨"
+      ],
       "choices": [
-        { "id": "a", "text": "헤르츨", "isCorrect": true, "rationale": "시오니즘 운동을 조직하고 유대인 국가 건설을 주장했다." },
-        { "id": "b", "text": "밸푸어", "isCorrect": false, "rationale": "1917년 밸푸어 선언을 발표한 영국 외무장관이다." },
-        { "id": "c", "text": "맥마흔", "isCorrect": false, "rationale": "1915년 맥마흔 서한을 보낸 영국 고등판무관이다." },
-        { "id": "d", "text": "아라파트", "isCorrect": false, "rationale": "PLO를 이끈 팔레스타인 지도자다." }
+        {
+          "id": "a",
+          "text": "헤르츨",
+          "isCorrect": true,
+          "rationale": "시오니즘 운동을 조직하고 유대인 국가 건설을 주장했다."
+        },
+        {
+          "id": "b",
+          "text": "밸푸어",
+          "isCorrect": false,
+          "rationale": "1917년 밸푸어 선언을 발표한 영국 외무장관이다."
+        },
+        {
+          "id": "c",
+          "text": "맥마흔",
+          "isCorrect": false,
+          "rationale": "1915년 맥마흔 서한을 보낸 영국 고등판무관이다."
+        },
+        {
+          "id": "d",
+          "text": "아라파트",
+          "isCorrect": false,
+          "rationale": "PLO를 이끈 팔레스타인 지도자다."
+        }
       ],
       "explanation": "Slide 15 필기('괄호형 총 9개' 구역)에서 동그라미로 강조된 인물입니다.",
       "sourceHint": "중동·북아프리카 Slide 15",
@@ -755,12 +1606,35 @@
       "chapterId": "ch-mena",
       "prompt": "제1차 세계대전 중 영국이 아랍인들에게 오스만 제국으로부터의 독립국가 건설을 약속한 문서는 ____이다.",
       "answer": "맥마흔 서한",
-      "aliases": ["맥마흔 선언", "맥마흔서한"],
+      "aliases": [
+        "맥마흔 선언",
+        "맥마흔서한"
+      ],
       "choices": [
-        { "id": "a", "text": "맥마흔 서한", "isCorrect": true, "rationale": "1915년 영국이 아랍 독립국가를 약속한 문서다." },
-        { "id": "b", "text": "밸푸어 선언", "isCorrect": false, "rationale": "1917년 유대인에게 민족적 고향을 약속한 선언이다." },
-        { "id": "c", "text": "오슬로 협정", "isCorrect": false, "rationale": "1993년 이스라엘과 PLO 간의 평화 협정이다." },
-        { "id": "d", "text": "후다이비야 조약", "isCorrect": false, "rationale": "628년 무함마드와 메카인 사이의 조약이다." }
+        {
+          "id": "a",
+          "text": "맥마흔 서한",
+          "isCorrect": true,
+          "rationale": "1915년 영국이 아랍 독립국가를 약속한 문서다."
+        },
+        {
+          "id": "b",
+          "text": "밸푸어 선언",
+          "isCorrect": false,
+          "rationale": "1917년 유대인에게 민족적 고향을 약속한 선언이다."
+        },
+        {
+          "id": "c",
+          "text": "오슬로 협정",
+          "isCorrect": false,
+          "rationale": "1993년 이스라엘과 PLO 간의 평화 협정이다."
+        },
+        {
+          "id": "d",
+          "text": "후다이비야 조약",
+          "isCorrect": false,
+          "rationale": "628년 무함마드와 메카인 사이의 조약이다."
+        }
       ],
       "explanation": "Slide 15에서 밸푸어 선언과 함께 영국의 이중 약속으로 강조되었습니다.",
       "sourceHint": "중동·북아프리카 Slide 15 / 음성 005",
@@ -771,12 +1645,35 @@
       "chapterId": "ch-mena",
       "prompt": "1917년 영국 외무장관이 유대인들에게 팔레스타인 땅에 '민족적 고향' 건설을 약속한 선언은 ____이다.",
       "answer": "밸푸어 선언",
-      "aliases": ["벨푸어 선언", "밸푸어선언"],
+      "aliases": [
+        "벨푸어 선언",
+        "밸푸어선언"
+      ],
       "choices": [
-        { "id": "a", "text": "밸푸어 선언", "isCorrect": true, "rationale": "유대인 민족적 고향 건설을 약속해 분쟁의 씨앗이 되었다." },
-        { "id": "b", "text": "맥마흔 서한", "isCorrect": false, "rationale": "아랍인들에게 독립국가를 약속한 문서다." },
-        { "id": "c", "text": "오슬로 협정", "isCorrect": false, "rationale": "1993년 체결된 자치 협정이다." },
-        { "id": "d", "text": "후다이비야 조약", "isCorrect": false, "rationale": "무함마드 시기의 조약이다." }
+        {
+          "id": "a",
+          "text": "밸푸어 선언",
+          "isCorrect": true,
+          "rationale": "유대인 민족적 고향 건설을 약속해 분쟁의 씨앗이 되었다."
+        },
+        {
+          "id": "b",
+          "text": "맥마흔 서한",
+          "isCorrect": false,
+          "rationale": "아랍인들에게 독립국가를 약속한 문서다."
+        },
+        {
+          "id": "c",
+          "text": "오슬로 협정",
+          "isCorrect": false,
+          "rationale": "1993년 체결된 자치 협정이다."
+        },
+        {
+          "id": "d",
+          "text": "후다이비야 조약",
+          "isCorrect": false,
+          "rationale": "무함마드 시기의 조약이다."
+        }
       ],
       "explanation": "Slide 15 필기 및 음성에서 맥마흔 서한과 함께 강조되었습니다.",
       "sourceHint": "중동·북아프리카 Slide 15 / 음성 005",
@@ -787,12 +1684,34 @@
       "chapterId": "ch-mena",
       "prompt": "1964년 창설되어 팔레스타인 전체를 대표하며 자치구 수립 협상을 이끈 팔레스타인 해방기구는 ____이다.",
       "answer": "PLO",
-      "aliases": ["팔레스타인 해방기구"],
+      "aliases": [
+        "팔레스타인 해방기구"
+      ],
       "choices": [
-        { "id": "a", "text": "PLO", "isCorrect": true, "rationale": "팔레스타인 해방기구(Palestine Liberation Organization)다." },
-        { "id": "b", "text": "하마스", "isCorrect": false, "rationale": "1987년 등장해 가자지구를 장악한 무장단체다." },
-        { "id": "c", "text": "쿼드", "isCorrect": false, "rationale": "미국·일본·인도·호주 협의체다." },
-        { "id": "d", "text": "아세안", "isCorrect": false, "rationale": "동남아국가연합이다." }
+        {
+          "id": "a",
+          "text": "PLO",
+          "isCorrect": true,
+          "rationale": "팔레스타인 해방기구(Palestine Liberation Organization)다."
+        },
+        {
+          "id": "b",
+          "text": "하마스",
+          "isCorrect": false,
+          "rationale": "1987년 등장해 가자지구를 장악한 무장단체다."
+        },
+        {
+          "id": "c",
+          "text": "쿼드",
+          "isCorrect": false,
+          "rationale": "미국·일본·인도·호주 협의체다."
+        },
+        {
+          "id": "d",
+          "text": "아세안",
+          "isCorrect": false,
+          "rationale": "동남아국가연합이다."
+        }
       ],
       "explanation": "Slide 15에서 밑줄과 음성으로 강조된 5가지 핵심 요소 중 하나입니다.",
       "sourceHint": "중동·북아프리카 Slide 15 / 음성 005",
@@ -803,12 +1722,35 @@
       "chapterId": "ch-mena",
       "prompt": "1987년 등장하여 2007년 팔레스타인 자치구 중 ____을(를) 장악한 무장단체는 하마스이다.",
       "answer": "가자지구",
-      "aliases": ["가자 지구", "가자"],
+      "aliases": [
+        "가자 지구",
+        "가자"
+      ],
       "choices": [
-        { "id": "a", "text": "가자지구", "isCorrect": true, "rationale": "하마스가 장악하고 있는 남서부 해안 자치구다." },
-        { "id": "b", "text": "서안지구", "isCorrect": false, "rationale": "PLO(파타) 중심의 팔레스타인 자치정부가 관할하는 지역이다." },
-        { "id": "c", "text": "시나이 반도", "isCorrect": false, "rationale": "이집트 영토다." },
-        { "id": "d", "text": "골란 고원", "isCorrect": false, "rationale": "이스라엘-시리아 접경 분쟁지다." }
+        {
+          "id": "a",
+          "text": "가자지구",
+          "isCorrect": true,
+          "rationale": "하마스가 장악하고 있는 남서부 해안 자치구다."
+        },
+        {
+          "id": "b",
+          "text": "서안지구",
+          "isCorrect": false,
+          "rationale": "PLO(파타) 중심의 팔레스타인 자치정부가 관할하는 지역이다."
+        },
+        {
+          "id": "c",
+          "text": "시나이 반도",
+          "isCorrect": false,
+          "rationale": "이집트 영토다."
+        },
+        {
+          "id": "d",
+          "text": "골란 고원",
+          "isCorrect": false,
+          "rationale": "이스라엘-시리아 접경 분쟁지다."
+        }
       ],
       "explanation": "Slide 15, 16 필기 및 음성에서 서안지구와 구분해 강조되었습니다.",
       "sourceHint": "중동·북아프리카 Slide 15~16",
@@ -819,44 +1761,72 @@
       "chapterId": "ch-mena",
       "prompt": "1993년 이스라엘과 PLO가 상호 인정하고 서안지구와 가자지구에 자치정부를 수립하기로 합의한 협정은 ____이다.",
       "answer": "오슬로 협정",
-      "aliases": ["오슬로협정"],
+      "aliases": [
+        "오슬로협정"
+      ],
       "choices": [
-        { "id": "a", "text": "오슬로 협정", "isCorrect": true, "rationale": "1993년 이스라엘과 PLO가 체결한 평화 협정이다." },
-        { "id": "b", "text": "후다이비야 조약", "isCorrect": false, "rationale": "이슬람 초기 무함마드의 조약이다." },
-        { "id": "c", "text": "밸푸어 선언", "isCorrect": false, "rationale": "1917년 영국의 선언이다." },
-        { "id": "d", "text": "맥마흔 서한", "isCorrect": false, "rationale": "1915년 영국의 서한이다." }
+        {
+          "id": "a",
+          "text": "오슬로 협정",
+          "isCorrect": true,
+          "rationale": "1993년 이스라엘과 PLO가 체결한 평화 협정이다."
+        },
+        {
+          "id": "b",
+          "text": "후다이비야 조약",
+          "isCorrect": false,
+          "rationale": "이슬람 초기 무함마드의 조약이다."
+        },
+        {
+          "id": "c",
+          "text": "밸푸어 선언",
+          "isCorrect": false,
+          "rationale": "1917년 영국의 선언이다."
+        },
+        {
+          "id": "d",
+          "text": "맥마흔 서한",
+          "isCorrect": false,
+          "rationale": "1915년 영국의 서한이다."
+        }
       ],
       "explanation": "Slide 15에서 밑줄로 강조된 핵심 협정입니다.",
       "sourceHint": "중동·북아프리카 Slide 15 / 음성 005",
       "priority": "high"
     },
     {
-      "id": "b-me-19",
-      "chapterId": "ch-mena",
-      "prompt": "무함마드가 610년경 메카 외곽에서 알라의 첫 계시를 받은 장소는 ____이다.",
-      "answer": "히라 동굴",
-      "aliases": ["히라동굴"],
-      "choices": [
-        { "id": "a", "text": "히라 동굴", "isCorrect": true, "rationale": "무함마드가 명상 중 첫 계시를 받은 장소다." },
-        { "id": "b", "text": "카바 신전", "isCorrect": false, "rationale": "메카 중심부의 성소다." },
-        { "id": "c", "text": "바위의 돔", "isCorrect": false, "rationale": "예루살렘의 승천 기념 건축물이다." },
-        { "id": "d", "text": "알람브라 궁전", "isCorrect": false, "rationale": "스페인 그라나다의 궁전이다." }
-      ],
-      "explanation": "Slide 18 및 음성에서 다룬 이슬람교 탄생의 시발점입니다.",
-      "sourceHint": "중동·북아프리카 Slide 18 / 음성 006",
-      "priority": "normal"
-    },
-    {
       "id": "b-me-20",
       "chapterId": "ch-mena",
       "prompt": "622년 무함마드가 메카의 박해를 피해 야트립(메디나)으로 이동한 사건을 ____(이)라고 한다.",
       "answer": "히즈라",
-      "aliases": ["헤지라"],
+      "aliases": [
+        "헤지라"
+      ],
       "choices": [
-        { "id": "a", "text": "히즈라", "isCorrect": true, "rationale": "이슬람교 생존과 이슬람력 원년의 기준이 된 결정적 사건이다." },
-        { "id": "b", "text": "하즈", "isCorrect": false, "rationale": "메카 성지순례 의무를 뜻한다." },
-        { "id": "c", "text": "탈라크", "isCorrect": false, "rationale": "남성의 일방적 이혼 통고다." },
-        { "id": "d", "text": "할랄", "isCorrect": false, "rationale": "꾸란에서 허용한 음식이다." }
+        {
+          "id": "a",
+          "text": "히즈라",
+          "isCorrect": true,
+          "rationale": "이슬람교 생존과 이슬람력 원년의 기준이 된 결정적 사건이다."
+        },
+        {
+          "id": "b",
+          "text": "하즈",
+          "isCorrect": false,
+          "rationale": "메카 성지순례 의무를 뜻한다."
+        },
+        {
+          "id": "c",
+          "text": "탈라크",
+          "isCorrect": false,
+          "rationale": "남성의 일방적 이혼 통고다."
+        },
+        {
+          "id": "d",
+          "text": "할랄",
+          "isCorrect": false,
+          "rationale": "꾸란에서 허용한 음식이다."
+        }
       ],
       "explanation": "Slide 18, 21에서 빨간 별표와 동그라미로 강조되었습니다.",
       "sourceHint": "중동·북아프리카 Slide 18, 21",
@@ -867,44 +1837,72 @@
       "chapterId": "ch-mena",
       "prompt": "이슬람교의 3대 성지는 순서대로 제1성지 메카, 제2성지 ____, 제3성지 예루살렘이다.",
       "answer": "메디나",
-      "aliases": ["야트립"],
+      "aliases": [
+        "야트립"
+      ],
       "choices": [
-        { "id": "a", "text": "메디나", "isCorrect": true, "rationale": "야트립에서 '예언자의 도시' 메디나로 개명된 제2성지다." },
-        { "id": "b", "text": "다마스쿠스", "isCorrect": false, "rationale": "우마이야 왕조의 수도였다." },
-        { "id": "c", "text": "이스탄불", "isCorrect": false, "rationale": "오스만 제국의 수도였다." },
-        { "id": "d", "text": "카이로", "isCorrect": false, "rationale": "이집트의 수도다." }
+        {
+          "id": "a",
+          "text": "메디나",
+          "isCorrect": true,
+          "rationale": "야트립에서 '예언자의 도시' 메디나로 개명된 제2성지다."
+        },
+        {
+          "id": "b",
+          "text": "다마스쿠스",
+          "isCorrect": false,
+          "rationale": "우마이야 왕조의 수도였다."
+        },
+        {
+          "id": "c",
+          "text": "이스탄불",
+          "isCorrect": false,
+          "rationale": "오스만 제국의 수도였다."
+        },
+        {
+          "id": "d",
+          "text": "카이로",
+          "isCorrect": false,
+          "rationale": "이집트의 수도다."
+        }
       ],
       "explanation": "Slide 18 우측 필기('메카 ->(히즈라) 메디나 -> 예루살렘')로 정리된 3대 성지입니다.",
       "sourceHint": "중동·북아프리카 Slide 18 필기",
       "priority": "high"
     },
     {
-      "id": "b-me-22",
-      "chapterId": "ch-mena",
-      "prompt": "630년 무함마드가 메카에 평화적으로 입성할 수 있게 된 계기가 된 조약은 ____이다.",
-      "answer": "후다이비야 조약",
-      "aliases": ["후다이비야조약"],
-      "choices": [
-        { "id": "a", "text": "후다이비야 조약", "isCorrect": true, "rationale": "메카인과 메디나인의 대치 속에서 맺은 조약이다." },
-        { "id": "b", "text": "오슬로 협정", "isCorrect": false, "rationale": "1993년 이스라엘-PLO 협정이다." },
-        { "id": "c", "text": "밸푸어 선언", "isCorrect": false, "rationale": "1917년 영국의 선언이다." },
-        { "id": "d", "text": "맥마흔 서한", "isCorrect": false, "rationale": "1915년 영국의 서한이다." }
-      ],
-      "explanation": "Slide 18 및 음성에서 메카 입성 계기로 설명되었습니다.",
-      "sourceHint": "중동·북아프리카 Slide 18 / 음성 006",
-      "priority": "normal"
-    },
-    {
       "id": "b-me-23",
       "chapterId": "ch-mena",
       "prompt": "이슬람 달력은 히즈라가 일어난 서기 622년을 원년(AH 1년)으로 삼으며, 제2대 칼리파 ____가 원년의 시작을 정했다.",
       "answer": "우마르",
-      "aliases": ["오마르"],
+      "aliases": [
+        "오마르"
+      ],
       "choices": [
-        { "id": "a", "text": "우마르", "isCorrect": true, "rationale": "2대 칼리파 우마르가 이슬람력 원년을 정했다." },
-        { "id": "b", "text": "오트만", "isCorrect": false, "rationale": "3대 칼리파로 꾸란을 결집했다." },
-        { "id": "c", "text": "아부 바크르", "isCorrect": false, "rationale": "1대 칼리파다." },
-        { "id": "d", "text": "무함마드", "isCorrect": false, "rationale": "이슬람교 창시자다." }
+        {
+          "id": "a",
+          "text": "우마르",
+          "isCorrect": true,
+          "rationale": "2대 칼리파 우마르가 이슬람력 원년을 정했다."
+        },
+        {
+          "id": "b",
+          "text": "오트만",
+          "isCorrect": false,
+          "rationale": "3대 칼리파로 꾸란을 결집했다."
+        },
+        {
+          "id": "c",
+          "text": "아부 바크르",
+          "isCorrect": false,
+          "rationale": "1대 칼리파다."
+        },
+        {
+          "id": "d",
+          "text": "무함마드",
+          "isCorrect": false,
+          "rationale": "이슬람교 창시자다."
+        }
       ],
       "explanation": "음성 008에서 2대 우마르(이슬람력), 3대 오트만(꾸란 결집)의 업적을 강조했습니다.",
       "sourceHint": "중동·북아프리카 Slide 20 / 음성 008",
@@ -915,12 +1913,34 @@
       "chapterId": "ch-mena",
       "prompt": "이슬람 달력은 1년이 354~355일인 ____을(를) 사용하기 때문에 명절이나 라마단 시기가 매년 앞당겨진다.",
       "answer": "태음력",
-      "aliases": ["음력"],
+      "aliases": [
+        "음력"
+      ],
       "choices": [
-        { "id": "a", "text": "태음력", "isCorrect": true, "rationale": "순수 태음력은 태양력보다 약 11일 짧다." },
-        { "id": "b", "text": "태양력", "isCorrect": false, "rationale": "1년이 365일이다." },
-        { "id": "c", "text": "태음태양력", "isCorrect": false, "rationale": "윤달을 두어 계절을 맞추는 달력이다." },
-        { "id": "d", "text": "그레고리력", "isCorrect": false, "rationale": "현재 보편적으로 쓰는 태양력이다." }
+        {
+          "id": "a",
+          "text": "태음력",
+          "isCorrect": true,
+          "rationale": "순수 태음력은 태양력보다 약 11일 짧다."
+        },
+        {
+          "id": "b",
+          "text": "태양력",
+          "isCorrect": false,
+          "rationale": "1년이 365일이다."
+        },
+        {
+          "id": "c",
+          "text": "태음태양력",
+          "isCorrect": false,
+          "rationale": "윤달을 두어 계절을 맞추는 달력이다."
+        },
+        {
+          "id": "d",
+          "text": "그레고리력",
+          "isCorrect": false,
+          "rationale": "현재 보편적으로 쓰는 태양력이다."
+        }
       ],
       "explanation": "Slide 20 및 음성에서 이슬람 달력이 순수 태음력임을 강조했습니다.",
       "sourceHint": "중동·북아프리카 Slide 20 / 음성 006",
@@ -931,12 +1951,35 @@
       "chapterId": "ch-mena",
       "prompt": "무함마드가 메카 입성 후 우상을 제거하면서도 그대로 남겨둔 메카의 성소이자 '검은 돌'이 안치된 곳은 ____이다.",
       "answer": "카바 신전",
-      "aliases": ["카바신전", "카바"],
+      "aliases": [
+        "카바신전",
+        "카바"
+      ],
       "choices": [
-        { "id": "a", "text": "카바 신전", "isCorrect": true, "rationale": "무슬림들이 하루 5번 기도할 때 향하는 메카의 성소다." },
-        { "id": "b", "text": "바위의 돔", "isCorrect": false, "rationale": "예루살렘에 있다." },
-        { "id": "c", "text": "술탄 아흐메트 모스크", "isCorrect": false, "rationale": "튀르키예 이스탄불에 있다." },
-        { "id": "d", "text": "알 아크사 모스크", "isCorrect": false, "rationale": "예루살렘에 있다." }
+        {
+          "id": "a",
+          "text": "카바 신전",
+          "isCorrect": true,
+          "rationale": "무슬림들이 하루 5번 기도할 때 향하는 메카의 성소다."
+        },
+        {
+          "id": "b",
+          "text": "바위의 돔",
+          "isCorrect": false,
+          "rationale": "예루살렘에 있다."
+        },
+        {
+          "id": "c",
+          "text": "술탄 아흐메트 모스크",
+          "isCorrect": false,
+          "rationale": "튀르키예 이스탄불에 있다."
+        },
+        {
+          "id": "d",
+          "text": "알 아크사 모스크",
+          "isCorrect": false,
+          "rationale": "예루살렘에 있다."
+        }
       ],
       "explanation": "Slide 21 좌측 필기('카바 신전', '검은 돌')로 강조되었습니다.",
       "sourceHint": "중동·북아프리카 Slide 21 필기",
@@ -947,12 +1990,35 @@
       "chapterId": "ch-mena",
       "prompt": "무함마드가 신격화를 반대하며 \"나는 너희와 같은 인간이다\"라고 한 결과, 우상 숭배를 피해 기하학적 문양·식물 덩굴·글자를 형상화한 ____이(가) 등장했다.",
       "answer": "아라베스크 무늬",
-      "aliases": ["아라베스크", "아라베스크 문양"],
+      "aliases": [
+        "아라베스크",
+        "아라베스크 문양"
+      ],
       "choices": [
-        { "id": "a", "text": "아라베스크 무늬", "isCorrect": true, "rationale": "사람·동물 형상을 그리지 않는 대신 발달한 이슬람 고유 문양이다." },
-        { "id": "b", "text": "스테인드글라스", "isCorrect": false, "rationale": "유럽 고딕 성당의 대표적 장식이다." },
-        { "id": "c", "text": "프레스코화", "isCorrect": false, "rationale": "르네상스 시기 등의 벽화 기법이다." },
-        { "id": "d", "text": "모자이크", "isCorrect": false, "rationale": "주로 비잔틴·로마 미술에서 많이 쓰였다." }
+        {
+          "id": "a",
+          "text": "아라베스크 무늬",
+          "isCorrect": true,
+          "rationale": "사람·동물 형상을 그리지 않는 대신 발달한 이슬람 고유 문양이다."
+        },
+        {
+          "id": "b",
+          "text": "스테인드글라스",
+          "isCorrect": false,
+          "rationale": "유럽 고딕 성당의 대표적 장식이다."
+        },
+        {
+          "id": "c",
+          "text": "프레스코화",
+          "isCorrect": false,
+          "rationale": "르네상스 시기 등의 벽화 기법이다."
+        },
+        {
+          "id": "d",
+          "text": "모자이크",
+          "isCorrect": false,
+          "rationale": "주로 비잔틴·로마 미술에서 많이 쓰였다."
+        }
       ],
       "explanation": "Slide 22에서 별표와 밑줄로 강조된 이슬람 건축·예술의 핵심입니다.",
       "sourceHint": "중동·북아프리카 Slide 22 필기",
@@ -963,12 +2029,34 @@
       "chapterId": "ch-mena",
       "prompt": "튀르키예 이스탄불에 위치하며, 유일하게 6개의 미나레트를 가진 '블루 모스크'의 정식 명칭은 ____이다.",
       "answer": "술탄 아흐메트 모스크",
-      "aliases": ["술탄아흐메트 모스크"],
+      "aliases": [
+        "술탄아흐메트 모스크"
+      ],
       "choices": [
-        { "id": "a", "text": "술탄 아흐메트 모스크", "isCorrect": true, "rationale": "블루 모스크는 별명이며 시험에서는 정식 명칭으로 암기해야 한다." },
-        { "id": "b", "text": "알 아크사 모스크", "isCorrect": false, "rationale": "예루살렘에 위치한 사원이다." },
-        { "id": "c", "text": "아야 소피아", "isCorrect": false, "rationale": "동로마 비잔틴 성당에서 모스크로 전환된 건축물이다." },
-        { "id": "d", "text": "코르도바 모스크", "isCorrect": false, "rationale": "스페인에 위치한 모스크다." }
+        {
+          "id": "a",
+          "text": "술탄 아흐메트 모스크",
+          "isCorrect": true,
+          "rationale": "블루 모스크는 별명이며 시험에서는 정식 명칭으로 암기해야 한다."
+        },
+        {
+          "id": "b",
+          "text": "알 아크사 모스크",
+          "isCorrect": false,
+          "rationale": "예루살렘에 위치한 사원이다."
+        },
+        {
+          "id": "c",
+          "text": "아야 소피아",
+          "isCorrect": false,
+          "rationale": "동로마 비잔틴 성당에서 모스크로 전환된 건축물이다."
+        },
+        {
+          "id": "d",
+          "text": "코르도바 모스크",
+          "isCorrect": false,
+          "rationale": "스페인에 위치한 모스크다."
+        }
       ],
       "explanation": "음성 008에서 '블루 모스크가 아닌 정식 명칭 술탄 아흐메트 모스크로 외우라'고 강조했습니다.",
       "sourceHint": "중동·북아프리카 Slide 27~28 / 음성 008",
@@ -979,12 +2067,35 @@
       "chapterId": "ch-mena",
       "prompt": "스페인 남부 그라나다 지역에 위치한 이슬람 양식의 '붉은 궁전'은 ____이다.",
       "answer": "알람브라 궁전",
-      "aliases": ["알람브라", "알함브라 궁전"],
+      "aliases": [
+        "알람브라",
+        "알함브라 궁전"
+      ],
       "choices": [
-        { "id": "a", "text": "알람브라 궁전", "isCorrect": true, "rationale": "스페인어 H 묵음 발음으로 '알람브라 궁전' 표기를 권장한다." },
-        { "id": "b", "text": "타지마할", "isCorrect": false, "rationale": "인도 무굴 제국의 무덤 건축물이다." },
-        { "id": "c", "text": "토프카프 궁전", "isCorrect": false, "rationale": "튀르키예 이스탄불에 있다." },
-        { "id": "d", "text": "바위의 돔", "isCorrect": false, "rationale": "예루살렘의 성지다." }
+        {
+          "id": "a",
+          "text": "알람브라 궁전",
+          "isCorrect": true,
+          "rationale": "스페인어 H 묵음 발음으로 '알람브라 궁전' 표기를 권장한다."
+        },
+        {
+          "id": "b",
+          "text": "타지마할",
+          "isCorrect": false,
+          "rationale": "인도 무굴 제국의 무덤 건축물이다."
+        },
+        {
+          "id": "c",
+          "text": "토프카프 궁전",
+          "isCorrect": false,
+          "rationale": "튀르키예 이스탄불에 있다."
+        },
+        {
+          "id": "d",
+          "text": "바위의 돔",
+          "isCorrect": false,
+          "rationale": "예루살렘의 성지다."
+        }
       ],
       "explanation": "Slide 30 빨간 네모 박스 및 음성 008에서 강조된 이슬람 궁전 건축입니다.",
       "sourceHint": "중동·북아프리카 Slide 30 필기 / 음성 008",
@@ -997,10 +2108,30 @@
       "answer": "시아파",
       "aliases": [],
       "choices": [
-        { "id": "a", "text": "시아파", "isCorrect": true, "rationale": "이란·이라크 등지에 많은 혈통 계승 중시 분파다." },
-        { "id": "b", "text": "수니파", "isCorrect": false, "rationale": "80~85%를 차지하는 다수파로 후계자를 칼리파라고 부른다." },
-        { "id": "c", "text": "이바디파", "isCorrect": false, "rationale": "오만 중심의 분파로 시험 범위에서 제외되었다." },
-        { "id": "d", "text": "수피파", "isCorrect": false, "rationale": "이슬람 신비주의 종파다." }
+        {
+          "id": "a",
+          "text": "시아파",
+          "isCorrect": true,
+          "rationale": "이란·이라크 등지에 많은 혈통 계승 중시 분파다."
+        },
+        {
+          "id": "b",
+          "text": "수니파",
+          "isCorrect": false,
+          "rationale": "80~85%를 차지하는 다수파로 후계자를 칼리파라고 부른다."
+        },
+        {
+          "id": "c",
+          "text": "이바디파",
+          "isCorrect": false,
+          "rationale": "오만 중심의 분파로 시험 범위에서 제외되었다."
+        },
+        {
+          "id": "d",
+          "text": "수피파",
+          "isCorrect": false,
+          "rationale": "이슬람 신비주의 종파다."
+        }
       ],
       "explanation": "Slide 34에서 '수니파, 시아파 이 두 개만'이라고 필기하며 집중 비교를 지시했습니다.",
       "sourceHint": "중동·북아프리카 Slide 34 필기 / 음성 008",
@@ -1011,12 +2142,35 @@
       "chapterId": "ch-mena",
       "prompt": "이슬람교 이전부터 유목민의 적응 양식으로 전해진 ____은(는) 부족 내 결속과 전투력 향상, 상속재산 유지 등을 위해 유지되었다.",
       "answer": "사촌혼",
-      "aliases": ["근친혼", "근친 결혼"],
+      "aliases": [
+        "근친혼",
+        "근친 결혼"
+      ],
       "choices": [
-        { "id": "a", "text": "사촌혼", "isCorrect": true, "rationale": "결속과 전투력 증가, 상속재산 유출 방지를 위한 유목민의 전통이다." },
-        { "id": "b", "text": "일부다처제", "isCorrect": false, "rationale": "과부와 아이들 보호를 위해 4명까지 허용한 제도다." },
-        { "id": "c", "text": "약탈혼", "isCorrect": false, "rationale": "해당 내용이 아니다." },
-        { "id": "d", "text": "데릴사위제", "isCorrect": false, "rationale": "유목민의 사촌혼과 무관하다." }
+        {
+          "id": "a",
+          "text": "사촌혼",
+          "isCorrect": true,
+          "rationale": "결속과 전투력 증가, 상속재산 유출 방지를 위한 유목민의 전통이다."
+        },
+        {
+          "id": "b",
+          "text": "일부다처제",
+          "isCorrect": false,
+          "rationale": "과부와 아이들 보호를 위해 4명까지 허용한 제도다."
+        },
+        {
+          "id": "c",
+          "text": "약탈혼",
+          "isCorrect": false,
+          "rationale": "해당 내용이 아니다."
+        },
+        {
+          "id": "d",
+          "text": "데릴사위제",
+          "isCorrect": false,
+          "rationale": "유목민의 사촌혼과 무관하다."
+        }
       ],
       "explanation": "Slide 35 필기에서 교수님이 '결속, 전투력 증가'를 직접 추가 필기하게 했습니다.",
       "sourceHint": "중동·북아프리카 Slide 35 필기 / 음성 008",
@@ -1027,12 +2181,34 @@
       "chapterId": "ch-mena",
       "prompt": "이슬람 결혼 풍속에서 남성의 일방적 이혼 통고(____)에 대비해 신부에게 지불하는 지참금을 마흐르라고 한다.",
       "answer": "탈라크",
-      "aliases": ["딸라크"],
+      "aliases": [
+        "딸라크"
+      ],
       "choices": [
-        { "id": "a", "text": "탈라크", "isCorrect": true, "rationale": "남성이 일방적으로 선언하는 이혼 통고를 뜻한다." },
-        { "id": "b", "text": "마흐르", "isCorrect": false, "rationale": "여성 보호를 위해 신부에게 주는 지참금이다." },
-        { "id": "c", "text": "하즈", "isCorrect": false, "rationale": "메카 성지순례 의무다." },
-        { "id": "d", "text": "할랄", "isCorrect": false, "rationale": "허용된 음식을 뜻한다." }
+        {
+          "id": "a",
+          "text": "탈라크",
+          "isCorrect": true,
+          "rationale": "남성이 일방적으로 선언하는 이혼 통고를 뜻한다."
+        },
+        {
+          "id": "b",
+          "text": "마흐르",
+          "isCorrect": false,
+          "rationale": "여성 보호를 위해 신부에게 주는 지참금이다."
+        },
+        {
+          "id": "c",
+          "text": "하즈",
+          "isCorrect": false,
+          "rationale": "메카 성지순례 의무다."
+        },
+        {
+          "id": "d",
+          "text": "할랄",
+          "isCorrect": false,
+          "rationale": "허용된 음식을 뜻한다."
+        }
       ],
       "explanation": "음성 008에서 탈라크(이혼 통고)와 마흐르(신부 지참금)의 관계를 강조했습니다.",
       "sourceHint": "중동·북아프리카 Slide 36 / 음성 008",
@@ -1045,10 +2221,30 @@
       "answer": "라마단",
       "aliases": [],
       "choices": [
-        { "id": "a", "text": "라마단", "isCorrect": true, "rationale": "해가 떠 있는 동안 금식하는 이슬람력 9월의 의무다." },
-        { "id": "b", "text": "하즈", "isCorrect": false, "rationale": "메카 성지순례 의무다." },
-        { "id": "c", "text": "하지", "isCorrect": false, "rationale": "성지순례를 마친 사람의 호칭이다." },
-        { "id": "d", "text": "히즈라", "isCorrect": false, "rationale": "622년 메카에서 메디나로 이동한 사건이다." }
+        {
+          "id": "a",
+          "text": "라마단",
+          "isCorrect": true,
+          "rationale": "해가 떠 있는 동안 금식하는 이슬람력 9월의 의무다."
+        },
+        {
+          "id": "b",
+          "text": "하즈",
+          "isCorrect": false,
+          "rationale": "메카 성지순례 의무다."
+        },
+        {
+          "id": "c",
+          "text": "하지",
+          "isCorrect": false,
+          "rationale": "성지순례를 마친 사람의 호칭이다."
+        },
+        {
+          "id": "d",
+          "text": "히즈라",
+          "isCorrect": false,
+          "rationale": "622년 메카에서 메디나로 이동한 사건이다."
+        }
       ],
       "explanation": "음성 009에서 5대 의무 중 금식(라마단)과 순례(하즈)를 집중 기억하라고 강조했습니다.",
       "sourceHint": "중동·북아프리카 Slide 37 / 음성 009",
@@ -1061,10 +2257,30 @@
       "answer": "하즈",
       "aliases": [],
       "choices": [
-        { "id": "a", "text": "하즈", "isCorrect": true, "rationale": "메카 성지순례 의무를 뜻한다." },
-        { "id": "b", "text": "하지", "isCorrect": false, "rationale": "순례를 마친 자의 호칭이다." },
-        { "id": "c", "text": "라마단", "isCorrect": false, "rationale": "금식 의무 기간이다." },
-        { "id": "d", "text": "탈라크", "isCorrect": false, "rationale": "일방적 이혼 통고다." }
+        {
+          "id": "a",
+          "text": "하즈",
+          "isCorrect": true,
+          "rationale": "메카 성지순례 의무를 뜻한다."
+        },
+        {
+          "id": "b",
+          "text": "하지",
+          "isCorrect": false,
+          "rationale": "순례를 마친 자의 호칭이다."
+        },
+        {
+          "id": "c",
+          "text": "라마단",
+          "isCorrect": false,
+          "rationale": "금식 의무 기간이다."
+        },
+        {
+          "id": "d",
+          "text": "탈라크",
+          "isCorrect": false,
+          "rationale": "일방적 이혼 통고다."
+        }
       ],
       "explanation": "음성 009에서 순례(하즈)와 순례를 마친 자(하지)를 구분해 강조했습니다.",
       "sourceHint": "중동·북아프리카 Slide 37 / 음성 009",
@@ -1077,10 +2293,30 @@
       "answer": "할랄",
       "aliases": [],
       "choices": [
-        { "id": "a", "text": "할랄", "isCorrect": true, "rationale": "이슬람 율법상 허용된 것을 뜻한다." },
-        { "id": "b", "text": "하람", "isCorrect": false, "rationale": "돼지고기, 술 등 금지된 것을 뜻한다." },
-        { "id": "c", "text": "코셔", "isCorrect": false, "rationale": "유대교의 정결 음식 규율이다." },
-        { "id": "d", "text": "마흐르", "isCorrect": false, "rationale": "신부에게 주는 지참금이다." }
+        {
+          "id": "a",
+          "text": "할랄",
+          "isCorrect": true,
+          "rationale": "이슬람 율법상 허용된 것을 뜻한다."
+        },
+        {
+          "id": "b",
+          "text": "하람",
+          "isCorrect": false,
+          "rationale": "돼지고기, 술 등 금지된 것을 뜻한다."
+        },
+        {
+          "id": "c",
+          "text": "코셔",
+          "isCorrect": false,
+          "rationale": "유대교의 정결 음식 규율이다."
+        },
+        {
+          "id": "d",
+          "text": "마흐르",
+          "isCorrect": false,
+          "rationale": "신부에게 주는 지참금이다."
+        }
       ],
       "explanation": "Slide 39 필기('여기까지') 및 음성 009에서 할랄과 하람(돼지고기·술)까지 시험 범위로 지정했습니다.",
       "sourceHint": "중동·북아프리카 Slide 39 / 음성 009",
@@ -1091,44 +2327,75 @@
       "chapterId": "ch-sea",
       "prompt": "동남아시아라는 지역 명칭은 고유의 명칭이 아니라 ____ 시기 미국의 전쟁 상 필요성에 의해 불리기 시작하였다.",
       "answer": "2차 세계대전",
-      "aliases": ["제2차 세계대전", "2차대전", "제2차세계대전"],
+      "aliases": [
+        "제2차 세계대전",
+        "2차대전",
+        "제2차세계대전"
+      ],
       "choices": [
-        { "id": "a", "text": "2차 세계대전", "isCorrect": true, "rationale": "2차 세계대전 시기 미국의 군사적 필요성에서 유래했다." },
-        { "id": "b", "text": "1차 세계대전", "isCorrect": false, "rationale": "1차 세계대전 시기가 아니다." },
-        { "id": "c", "text": "냉전", "isCorrect": false, "rationale": "2차 세계대전 이후의 시기다." },
-        { "id": "d", "text": "대항해시대", "isCorrect": false, "rationale": "유럽인은 황금의 반도, 인도 저편 등으로 불렀다." }
+        {
+          "id": "a",
+          "text": "2차 세계대전",
+          "isCorrect": true,
+          "rationale": "2차 세계대전 시기 미국의 군사적 필요성에서 유래했다."
+        },
+        {
+          "id": "b",
+          "text": "1차 세계대전",
+          "isCorrect": false,
+          "rationale": "1차 세계대전 시기가 아니다."
+        },
+        {
+          "id": "c",
+          "text": "냉전",
+          "isCorrect": false,
+          "rationale": "2차 세계대전 이후의 시기다."
+        },
+        {
+          "id": "d",
+          "text": "대항해시대",
+          "isCorrect": false,
+          "rationale": "유럽인은 황금의 반도, 인도 저편 등으로 불렀다."
+        }
       ],
       "explanation": "동남아 Slide 4 및 녹음에서 명칭 유래로 반복 강조되었습니다.",
       "sourceHint": "동남아 Slide 4 / 녹음",
       "priority": "high"
     },
     {
-      "id": "b-sa-02",
-      "chapterId": "ch-sea",
-      "prompt": "인도인과 아랍인은 인도양 항해에 중요한 몬순과 관련지어 동남아시아를 ‘____’이라 불렀다.",
-      "answer": "바람 아래에 있는 땅",
-      "aliases": ["바람 아래의 땅", "바람아래에있는땅"],
-      "choices": [
-        { "id": "a", "text": "바람 아래에 있는 땅", "isCorrect": true, "rationale": "인도양 계절풍(몬순)과 관련된 호칭이다." },
-        { "id": "b", "text": "황금의 반도", "isCorrect": false, "rationale": "고대 유럽의 프톨레마이오스가 부른 명칭이다." },
-        { "id": "c", "text": "인도 저편", "isCorrect": false, "rationale": "유럽 동양학자들이 부른 명칭이다." },
-        { "id": "d", "text": "남양", "isCorrect": false, "rationale": "중국인이 부른 명칭이다." }
-      ],
-      "explanation": "Slide 4에서 타 지역 사람들이 동남아시아를 부른 호칭으로 정리되어 있습니다.",
-      "sourceHint": "동남아 Slide 4",
-      "priority": "normal"
-    },
-    {
       "id": "b-sa-03",
       "chapterId": "ch-sea",
       "prompt": "동남아시아 국가들이 결성한 지역 공동체로, 영문명 'Association of Southeast Asian Nations'의 약칭은 ____이다.",
       "answer": "아세안",
-      "aliases": ["ASEAN", "동남아국가연합"],
+      "aliases": [
+        "ASEAN",
+        "동남아국가연합"
+      ],
       "choices": [
-        { "id": "a", "text": "아세안", "isCorrect": true, "rationale": "교수님이 뉴스 등에서 쓰이는 '아세안'으로 암기하라고 강조했다." },
-        { "id": "b", "text": "쿼드", "isCorrect": false, "rationale": "미·일·인·호 4개국 협의체다." },
-        { "id": "c", "text": "아펙", "isCorrect": false, "rationale": "아시아태평양경제협력체다." },
-        { "id": "d", "text": "오커스", "isCorrect": false, "rationale": "호주·영국·미국 안보 동맹이다." }
+        {
+          "id": "a",
+          "text": "아세안",
+          "isCorrect": true,
+          "rationale": "교수님이 뉴스 등에서 쓰이는 '아세안'으로 암기하라고 강조했다."
+        },
+        {
+          "id": "b",
+          "text": "쿼드",
+          "isCorrect": false,
+          "rationale": "미·일·인·호 4개국 협의체다."
+        },
+        {
+          "id": "c",
+          "text": "아펙",
+          "isCorrect": false,
+          "rationale": "아시아태평양경제협력체다."
+        },
+        {
+          "id": "d",
+          "text": "오커스",
+          "isCorrect": false,
+          "rationale": "호주·영국·미국 안보 동맹이다."
+        }
       ],
       "explanation": "Slide 5 및 녹음에서 '아세안'으로 암기하도록 강조했습니다.",
       "sourceHint": "동남아 Slide 5 / 녹음",
@@ -1141,10 +2408,30 @@
       "answer": "캄보디아",
       "aliases": [],
       "choices": [
-        { "id": "a", "text": "캄보디아", "isCorrect": true, "rationale": "대륙 동남아 5개국 중 하나다." },
-        { "id": "b", "text": "말레이시아", "isCorrect": false, "rationale": "도서 동남아 6개국에 속한다." },
-        { "id": "c", "text": "인도네시아", "isCorrect": false, "rationale": "도서 동남아 6개국에 속한다." },
-        { "id": "d", "text": "필리핀", "isCorrect": false, "rationale": "도서 동남아 6개국에 속한다." }
+        {
+          "id": "a",
+          "text": "캄보디아",
+          "isCorrect": true,
+          "rationale": "대륙 동남아 5개국 중 하나다."
+        },
+        {
+          "id": "b",
+          "text": "말레이시아",
+          "isCorrect": false,
+          "rationale": "도서 동남아 6개국에 속한다."
+        },
+        {
+          "id": "c",
+          "text": "인도네시아",
+          "isCorrect": false,
+          "rationale": "도서 동남아 6개국에 속한다."
+        },
+        {
+          "id": "d",
+          "text": "필리핀",
+          "isCorrect": false,
+          "rationale": "도서 동남아 6개국에 속한다."
+        }
       ],
       "explanation": "Slide 3 필기('대륙동남아 5개 쓰기') 및 녹음에서 출제를 예고했습니다.",
       "sourceHint": "동남아 Slide 3, 5 필기",
@@ -1157,10 +2444,30 @@
       "answer": "미얀마",
       "aliases": [],
       "choices": [
-        { "id": "a", "text": "미얀마", "isCorrect": true, "rationale": "미얀마는 불교·농업 중심의 대륙 동남아 국가다." },
-        { "id": "b", "text": "말레이시아", "isCorrect": false, "rationale": "도서 동남아 국가다." },
-        { "id": "c", "text": "싱가포르", "isCorrect": false, "rationale": "도서 동남아 국가다." },
-        { "id": "d", "text": "브루나이", "isCorrect": false, "rationale": "도서 동남아 국가다." }
+        {
+          "id": "a",
+          "text": "미얀마",
+          "isCorrect": true,
+          "rationale": "미얀마는 불교·농업 중심의 대륙 동남아 국가다."
+        },
+        {
+          "id": "b",
+          "text": "말레이시아",
+          "isCorrect": false,
+          "rationale": "도서 동남아 국가다."
+        },
+        {
+          "id": "c",
+          "text": "싱가포르",
+          "isCorrect": false,
+          "rationale": "도서 동남아 국가다."
+        },
+        {
+          "id": "d",
+          "text": "브루나이",
+          "isCorrect": false,
+          "rationale": "도서 동남아 국가다."
+        }
       ],
       "explanation": "Slide 3 필기('성격 다른 하나')에서 예고된 대륙 vs 도서 동남아 구분 문제입니다.",
       "sourceHint": "동남아 Slide 3, 5 필기",
@@ -1171,12 +2478,34 @@
       "chapterId": "ch-sea",
       "prompt": "동남아시아는 지중해-인도양-남중국해-태평양을 잇는 연결 통로이며, 세계 해상무역의 1/3이 통과하는 ____이(가) 위치한 지정학적 요충지이다.",
       "answer": "말라카 해협",
-      "aliases": ["말라카해협"],
+      "aliases": [
+        "말라카해협"
+      ],
       "choices": [
-        { "id": "a", "text": "말라카 해협", "isCorrect": true, "rationale": "세계 해상무역의 1/3이 지나는 핵심 해협이다." },
-        { "id": "b", "text": "호르무즈 해협", "isCorrect": false, "rationale": "중동 페르시아만 입구의 해협이다." },
-        { "id": "c", "text": "수에즈 운하", "isCorrect": false, "rationale": "지중해와 홍해를 잇는 이집트 운하다." },
-        { "id": "d", "text": "제1도련선", "isCorrect": false, "rationale": "서태평양의 해양 방위선이다." }
+        {
+          "id": "a",
+          "text": "말라카 해협",
+          "isCorrect": true,
+          "rationale": "세계 해상무역의 1/3이 지나는 핵심 해협이다."
+        },
+        {
+          "id": "b",
+          "text": "호르무즈 해협",
+          "isCorrect": false,
+          "rationale": "중동 페르시아만 입구의 해협이다."
+        },
+        {
+          "id": "c",
+          "text": "수에즈 운하",
+          "isCorrect": false,
+          "rationale": "지중해와 홍해를 잇는 이집트 운하다."
+        },
+        {
+          "id": "d",
+          "text": "제1도련선",
+          "isCorrect": false,
+          "rationale": "서태평양의 해양 방위선이다."
+        }
       ],
       "explanation": "Slide 6~7 및 녹음에서 동남아가 지정학적 요충지인 핵심 근거로 강조되었습니다.",
       "sourceHint": "동남아 Slide 6, 7 / 녹음",
@@ -1187,76 +2516,113 @@
       "chapterId": "ch-sea",
       "prompt": "동남아시아에서 베트남, 인도네시아, 필리핀은 거대한 인구와 성장 잠재력을 바탕으로 중국을 대체할 ‘____’로 주목받고 있다.",
       "answer": "넥스트 차이나",
-      "aliases": ["Next China", "넥스트차이나"],
+      "aliases": [
+        "Next China",
+        "넥스트차이나"
+      ],
       "choices": [
-        { "id": "a", "text": "넥스트 차이나", "isCorrect": true, "rationale": "Slide 6에서 빨간 동그라미로 강조된 핵심 키워드다." },
-        { "id": "b", "text": "일대일로", "isCorrect": false, "rationale": "중국의 대외 인프라 전략이다." },
-        { "id": "c", "text": "중국몽", "isCorrect": false, "rationale": "시진핑의 국가 비전이다." },
-        { "id": "d", "text": "블랙 아프리카", "isCorrect": false, "rationale": "사하라 이남 아프리카를 가리킨다." }
+        {
+          "id": "a",
+          "text": "넥스트 차이나",
+          "isCorrect": true,
+          "rationale": "Slide 6에서 빨간 동그라미로 강조된 핵심 키워드다."
+        },
+        {
+          "id": "b",
+          "text": "일대일로",
+          "isCorrect": false,
+          "rationale": "중국의 대외 인프라 전략이다."
+        },
+        {
+          "id": "c",
+          "text": "중국몽",
+          "isCorrect": false,
+          "rationale": "시진핑의 국가 비전이다."
+        },
+        {
+          "id": "d",
+          "text": "블랙 아프리카",
+          "isCorrect": false,
+          "rationale": "사하라 이남 아프리카를 가리킨다."
+        }
       ],
       "explanation": "Slide 6 빨간 필기 동그라미 및 서술형 핵심 키워드입니다.",
       "sourceHint": "동남아 Slide 6 필기",
       "priority": "high"
     },
     {
-      "id": "b-sa-08",
-      "chapterId": "ch-sea",
-      "prompt": "동남아시아 국가 중 약 300년간 포르투갈의 식민지였으며, 인도네시아의 지배를 거쳐 동남아시아에서 가장 최근에 독립한 나라는 ____이다.",
-      "answer": "동티모르",
-      "aliases": [],
-      "choices": [
-        { "id": "a", "text": "동티모르", "isCorrect": true, "rationale": "포르투갈 식민지와 인도네시아 지배를 거쳐 최후에 독립했다." },
-        { "id": "b", "text": "브루나이", "isCorrect": false, "rationale": "지하자원 수익을 분배하는 이슬람 왕국이다." },
-        { "id": "c", "text": "싱가포르", "isCorrect": false, "rationale": "말레이시아와 함께 독립 후 분리되었다." },
-        { "id": "d", "text": "라오스", "isCorrect": false, "rationale": "대륙 동남아의 내륙국이다." }
-      ],
-      "explanation": "동남아 녹음에서 도서 동남아 6개국 배경 설명 시 강조된 국가입니다.",
-      "sourceHint": "동남아 녹음 [08:50~11:50]",
-      "priority": "normal"
-    },
-    {
       "id": "b-vd-01",
       "chapterId": "ch-video",
       "prompt": "기원전 701년 아시리아 군대의 침략에 대비해 성 밖 기혼 샘의 물을 성 안 실로암 못까지 끌어오기 위해 512m 암반을 뚫어 만든 수로는 ____이다.",
       "answer": "히스기야 터널",
-      "aliases": ["히스기야터널", "실로암 터널"],
+      "aliases": [
+        "히스기야터널",
+        "실로암 터널"
+      ],
       "choices": [
-        { "id": "a", "text": "히스기야 터널", "isCorrect": true, "rationale": "히스기야 왕과 유대인들이 청동제 도끼로 512m 암반을 뚫어 완성했다." },
-        { "id": "b", "text": "카르도 도로", "isCorrect": false, "rationale": "로마 점령기 예루살렘에 건설된 남북 대로다." },
-        { "id": "c", "text": "통곡의 벽", "isCorrect": false, "rationale": "유대교 성지인 성전 서쪽 외벽이다." },
-        { "id": "d", "text": "감람산 수로", "isCorrect": false, "rationale": "존재하지 않는 명칭이다." }
+        {
+          "id": "a",
+          "text": "히스기야 터널",
+          "isCorrect": true,
+          "rationale": "히스기야 왕과 유대인들이 청동제 도끼로 512m 암반을 뚫어 완성했다."
+        },
+        {
+          "id": "b",
+          "text": "카르도 도로",
+          "isCorrect": false,
+          "rationale": "로마 점령기 예루살렘에 건설된 남북 대로다."
+        },
+        {
+          "id": "c",
+          "text": "통곡의 벽",
+          "isCorrect": false,
+          "rationale": "유대교 성지인 성전 서쪽 외벽이다."
+        },
+        {
+          "id": "d",
+          "text": "감람산 수로",
+          "isCorrect": false,
+          "rationale": "존재하지 않는 명칭이다."
+        }
       ],
       "explanation": "11/12 온라인 동영상 시험 범위(06:17 이후) 첫 핵심 주제로 등장한 유적입니다.",
       "sourceHint": "온라인 동영상 [06:46~08:20]",
       "priority": "high"
     },
     {
-      "id": "b-vd-02",
-      "chapterId": "ch-video",
-      "prompt": "예수가 십자가에 못 박혀 묻힌 골고다 언덕 위에 세워진 기독교 최고의 성지는 ____이며, 콘스탄티누스 황제의 어머니 헬레나가 발굴을 주도해 건립되었다.",
-      "answer": "성 분묘 교회",
-      "aliases": ["성분묘교회", "성묘교회", "성묘 교회"],
-      "choices": [
-        { "id": "a", "text": "성 분묘 교회", "isCorrect": true, "rationale": "예루살렘 골고다 언덕 위에 세워진 기독교 최고 성지다." },
-        { "id": "b", "text": "만국 교회", "isCorrect": false, "rationale": "예수가 체포 전 기도한 곳으로 16개국 헌금으로 복원되었다." },
-        { "id": "c", "text": "마가의 다락방", "isCorrect": false, "rationale": "최후의 만찬이 이루어진 장소다." },
-        { "id": "d", "text": "황금 사원", "isCorrect": false, "rationale": "무함마드 승천을 기념한 이슬람 사원이다." }
-      ],
-      "explanation": "온라인 동영상에서 성지 순례와 함께 상세히 다뤄진 기독교 성지입니다.",
-      "sourceHint": "온라인 동영상 [09:55~13:40]",
-      "priority": "normal"
-    },
-    {
       "id": "b-vd-03",
       "chapterId": "ch-video",
       "prompt": "예루살렘 성 서쪽 벽을 가리키는 ____은(는) 서기 70년 로마가 성전을 파괴한 뒤 승리를 기념해 남겨둔 외벽의 일부로, 유대인들은 이곳에 기원의 쪽지를 꽂는다.",
       "answer": "통곡의 벽",
-      "aliases": ["통곡의벽", "서쪽 벽"],
+      "aliases": [
+        "통곡의벽",
+        "서쪽 벽"
+      ],
       "choices": [
-        { "id": "a", "text": "통곡의 벽", "isCorrect": true, "rationale": "로마가 파괴 후 남긴 성전 서쪽 외벽 일부로 유대교 신앙의 상징이다." },
-        { "id": "b", "text": "황금 사원", "isCorrect": false, "rationale": "성전 산 위의 이슬람 성지다." },
-        { "id": "c", "text": "히스기야 터널", "isCorrect": false, "rationale": "기원전 701년 건설된 지하 수로다." },
-        { "id": "d", "text": "성 분묘 교회", "isCorrect": false, "rationale": "기독교 성지다." }
+        {
+          "id": "a",
+          "text": "통곡의 벽",
+          "isCorrect": true,
+          "rationale": "로마가 파괴 후 남긴 성전 서쪽 외벽 일부로 유대교 신앙의 상징이다."
+        },
+        {
+          "id": "b",
+          "text": "황금 사원",
+          "isCorrect": false,
+          "rationale": "성전 산 위의 이슬람 성지다."
+        },
+        {
+          "id": "c",
+          "text": "히스기야 터널",
+          "isCorrect": false,
+          "rationale": "기원전 701년 건설된 지하 수로다."
+        },
+        {
+          "id": "d",
+          "text": "성 분묘 교회",
+          "isCorrect": false,
+          "rationale": "기독교 성지다."
+        }
       ],
       "explanation": "온라인 동영상 [15:10~19:48]에서 유대교 성지로 집중 소개되었습니다.",
       "sourceHint": "온라인 동영상 [15:10~19:48]",
@@ -1269,7 +2635,15 @@
       "chapterId": "ch-china",
       "prompt": "중국 현대사에서 마오쩌둥과 덩샤오핑의 경제·사회 정책 및 대외 외교 노선의 차이를 구체적 개념을 포함해 서술하시오.",
       "modelAnswer": "마오쩌둥은 1949년 중화인민공화국 수립 이후 사회주의 계획경제와 이념을 중시하며 대약진 운동과 문화대혁명을 추진했으나 경제적 실패와 사회적 혼란을 겪었고, 대외적으로는 '죽의 장막'이라 불리는 폐쇄적 외교 노선을 취했다.\n반면 덩샤오핑은 1978년 집권 후 개혁·개방 정책을 추진하여 '흑묘백묘론'에 따라 자본주의 시장경제 요소를 도입(민간기업 부활)하고, '선부론'을 바탕으로 선전(심천) 등 경제특구를 지정해 고도성장의 기틀을 마련했으며, 대외적으로는 '도광양회' 노선으로 힘을 감추고 실력을 기르는 실용주의를 추구했다.",
-      "keywords": ["대약진", "문화대혁명", "개혁개방", "흑묘백묘론", "선부론", "죽의 장막", "도광양회"],
+      "keywords": [
+        "대약진",
+        "문화대혁명",
+        "개혁개방",
+        "흑묘백묘론",
+        "선부론",
+        "죽의 장막",
+        "도광양회"
+      ],
       "explanation": "중국 Slide 8에 직접 '마오-덩샤오핑의 차이 서술형'이라고 필기된 최우선 서술형 주제입니다. Slide 4 판서(죽의 장막 vs 도광양회)와 Slide 10(흑묘백묘론, 선부론)을 함께 연결해야 고득점을 받을 수 있습니다.",
       "sourceHint": "중국 Slide 4 판서, Slide 8, Slide 10",
       "priority": "high"
@@ -1279,7 +2653,14 @@
       "chapterId": "ch-china",
       "prompt": "시진핑의 핵심 외교·국가 전략인 '중국몽'과 '일대일로'의 목표, 내용 및 한계를 약술하시오.",
       "modelAnswer": "시진핑의 핵심 전략은 '중국몽'과 '일대일로'로 요약된다.\n'중국몽'은 중화민족의 위대한 부흥을 목표로 경제·군사·과학기술 강국 건설과 통일된 중국을 지향하는 국가 비전이다.\n이를 실현하기 위한 '일대일로(BRI)'는 육상 실크로드와 해상 실크로드를 연결해 인프라 건설과 무역을 확대하고 중국의 영향력을 넓히려는 전략이나, 일부 참여 국가들이 막대한 부채 문제에 직면하는 한계와 미국의 쿼드(Quad) 견제를 받고 있다.",
-      "keywords": ["중국몽", "중화민족의 위대한 부흥", "일대일로", "육상 실크로드", "해상 실크로드", "부채"],
+      "keywords": [
+        "중국몽",
+        "중화민족의 위대한 부흥",
+        "일대일로",
+        "육상 실크로드",
+        "해상 실크로드",
+        "부채"
+      ],
       "explanation": "중국 Slide 29('약술형도')와 Slide 37('시진핑 외교전략 3줄 약술형')에서 직접 출제가 예고되었습니다.",
       "sourceHint": "중국 Slide 29, Slide 37",
       "priority": "high"
@@ -1289,7 +2670,14 @@
       "chapterId": "ch-china",
       "prompt": "중국 공산당 1당 체제에서 공산당이 국가와 군대를 어떻게 지도·통제하는지 입법부·행정부·군대와의 관계를 중심으로 설명하시오.",
       "modelAnswer": "중국은 공산당이 국가를 지도하는 1당 체제로, 국가보다 당이 우위에 있으며 공산당 총서기가 실질적인 최고 지도자이다.\n공산당은 입법부인 전국인민대표대회(전인대)의 후보를 지명·선출하고 행정부인 국무원의 인사를 추천·임명하며, 군대인 인민해방군 역시 국가의 군대가 아니라 공산당이 직접 통제한다.",
-      "keywords": ["1당 체제", "당이 국가 지도", "총서기", "전국인민대표대회", "국무원", "인민해방군"],
+      "keywords": [
+        "1당 체제",
+        "당이 국가 지도",
+        "총서기",
+        "전국인민대표대회",
+        "국무원",
+        "인민해방군"
+      ],
       "explanation": "중국 Slide 33 필기('공산당 1당체제, 당이 국가 지도 1줄로 설명, 입법부·사법부·행정부')와 Slide 30('당 → 국가, 군대')을 종합한 문항입니다.",
       "sourceHint": "중국 Slide 30, Slide 33 / 음성 002~003",
       "priority": "high"
@@ -1299,39 +2687,17 @@
       "chapterId": "ch-mena",
       "prompt": "이슬람교는 어떤 종교인지(어원·의미, 신관, 창시자, 경전, 주요 의무를 포함하여) 서술하시오.",
       "modelAnswer": "이슬람교는 아랍어로 '복종'을 뜻하는 이슬람에서 유래한 종교로, 유일신 '알라'에 절대적으로 복종하여 진정한 평화를 얻는 종교이다(※ '알라신'으로 표기하면 감점).\n창시자 무함마드가 예루살렘 승천 후 알라의 계시를 받아 창시하였으며, 경전은 제3대 칼리파 오트만 때 결집된 '꾸란'이다. 신자들은 신앙고백, 하루 5번 기도, 라마단 금식, 구제, 메카 성지순례(하즈)의 5대 의무를 실천한다.",
-      "keywords": ["복종", "유일신", "알라", "무함마드", "꾸란", "오트만", "5대 의무"],
+      "keywords": [
+        "복종",
+        "유일신",
+        "알라",
+        "무함마드",
+        "꾸란",
+        "오트만",
+        "5대 의무"
+      ],
       "explanation": "Slide 8(별표 2개)과 Slide 17 필기('이슬람 어떤 종교냐? - 서술형') 및 음성 003에서 교수님이 직접 서술형 출제를 예고한 최우선 문제입니다.",
       "sourceHint": "중동·북아프리카 Slide 8, 17 / 음성 003",
-      "priority": "high"
-    },
-    {
-      "id": "e-me-02",
-      "chapterId": "ch-mena",
-      "prompt": "이슬람 건축에서 사람이나 동물의 얼굴 대신 '아라베스크 무늬'가 등장하게 된 배경과 그 특징을 서술하시오.",
-      "modelAnswer": "무함마드가 메카 입성 후 \"나는 너희와 같은 인간이다\"(꾸란 18장 110절)라고 말하며 자신에 대한 제자들의 신격화를 반대했다.\n그 결과 무함마드의 얼굴을 그리지 않게 되었고, 나아가 우상 숭배를 금지하여 사람과 동물의 형상 자체를 배제하면서 아라베스크 무늬가 등장했다. 아라베스크 무늬는 기하학적 문양, 식물 덩굴, 아랍 글자 등을 형상화한 것이 특징이다.",
-      "keywords": ["나는 너희와 같은 인간이다", "신격화 반대", "우상", "아라베스크 무늬", "기하학적 문양", "식물 덩굴"],
-      "explanation": "Slide 22에서 별표와 밑줄로 강조된 이슬람 건축·예술의 핵심 인과관계입니다.",
-      "sourceHint": "중동·북아프리카 Slide 22 / 음성 007~008",
-      "priority": "high"
-    },
-    {
-      "id": "e-me-03",
-      "chapterId": "ch-mena",
-      "prompt": "이슬람교가 수니파와 시아파로 분열된 배경과 두 분파의 주요 차이점을 서술하시오.",
-      "modelAnswer": "무함마드 사후 후계자 계승 과정에서 무함마드의 사위이자 사촌인 '알리'만 후계자로 지지할 것인지, 다른 후계자들과 함께 '알리도' 지지할 것인지에 따라 분열되었다.\n다수파인 수니파(80~85%)는 혈통이 아닌 후계자(아부 바크르·우마르·오트만 등)와 꾸란 주석서를 인정하며 후계자를 '칼리파'라고 부른다. 반면 소수파인 시아파는 알리와 그 후손들만 후계자로 인정하고 꾸란 주석서를 허용하지 않으며, 후계자를 '이맘'이라고 부른다.",
-      "keywords": ["알리", "혈통", "수니파", "시아파", "칼리파", "이맘"],
-      "explanation": "Slide 34에서 '수니파, 시아파 이 두 개만' 집중 비교하라고 강조한 핵심 주제입니다.",
-      "sourceHint": "중동·북아프리카 Slide 34 / 음성 008",
-      "priority": "high"
-    },
-    {
-      "id": "e-me-04",
-      "chapterId": "ch-mena",
-      "prompt": "이슬람 사회의 결혼 풍속인 사촌혼과 마흐르(지참금)가 형성·유지된 사회·경제적 배경을 서술하시오.",
-      "modelAnswer": "사촌혼은 이슬람 전파 이전부터 유목민들의 적응 양식으로, 타 부족과의 혼인을 피해 부족 내 결속과 전투력을 높이고, 여성의 상속재산이 타 부족으로 흩어지지 않게 하기 위해 유지되었다.\n또한 남성 중심 사회에서 남성에게만 일방적 이혼 통고(탈라크) 권한이 있었기 때문에, 이혼당한 여성이 생계를 유지할 수 있도록 보호하기 위해 결혼 시 신부에게 지참금인 마흐르를 지급하도록 하였다.",
-      "keywords": ["사촌혼", "결속", "전투력", "상속재산", "마흐르", "탈라크"],
-      "explanation": "Slide 35 필기('결속, 전투력 증가' 추가)와 Slide 36의 마흐르·탈라크 설명을 결합한 문항입니다.",
-      "sourceHint": "중동·북아프리카 Slide 35~36 / 음성 008",
       "priority": "high"
     },
     {
@@ -1339,19 +2705,15 @@
       "chapterId": "ch-sea",
       "prompt": "우리가 동남아시아에 주목해야 하는 이유 3가지와 각 항목의 핵심 내용을 서술하시오.",
       "modelAnswer": "첫째, 지정학적 요충지이다. 지중해-인도양-남중국해-태평양을 연결하는 통로이며, 세계 해상무역의 1/3이 통과하는 말라카 해협이 위치해 미·중·인·일에게 전략적으로 중요하다.\n둘째, 경제 성장 가능성이다. 6억 5천만 명 이상의 거대 소비 시장과 풍부한 노동력을 바탕으로 제조업·관광·디지털 산업이 성장 중이며, 특히 베트남·인도네시아·필리핀은 '넥스트 차이나'로 주목받는다.\n셋째, 문화적 다양성으로 인해 인류학적으로 중요한 연구 대상이다.",
-      "keywords": ["지정학적 요충지", "말라카 해협", "경제 성장 가능성", "넥스트 차이나", "문화적 다양성"],
+      "keywords": [
+        "지정학적 요충지",
+        "말라카 해협",
+        "경제 성장 가능성",
+        "넥스트 차이나",
+        "문화적 다양성"
+      ],
       "explanation": "동남아 Slide 6 빨간 필기 '서술형' 및 녹음 [23:02~23:29]에서 교수님이 직접 서술형으로 출제한다고 예고한 문항입니다.",
       "sourceHint": "동남아 Slide 6~7 필기 / 녹음",
-      "priority": "high"
-    },
-    {
-      "id": "e-sa-02",
-      "chapterId": "ch-sea",
-      "prompt": "대륙 동남아시아 5개국과 도서 동남아시아 6개국을 구분하고, 두 지역의 문화·경제·정치적 특징 차이를 서술하시오.",
-      "modelAnswer": "대륙 동남아시아 5개국은 미얀마, 타일랜드(태국), 라오스, 베트남, 캄보디아로, 주로 불교 문화권이며 농업 기반의 중앙집권적 특징을 보인다.\n도서 동남아시아 6개국은 말레이시아, 싱가포르, 브루나이, 동티모르, 인도네시아, 필리핀으로, 해상 교역 기반의 지방 분권적 특징을 보이며 이슬람교(필리핀·동티모르 등 예외 제외)의 영향이 강하다.",
-      "keywords": ["미얀마", "타일랜드", "라오스", "베트남", "캄보디아", "불교", "이슬람교", "해상 교역"],
-      "explanation": "동남아 Slide 3 필기('대륙동남아 5개 쓰기, 성격 다른 하나') 및 Slide 5 비교표에서 직접 예고된 문항입니다.",
-      "sourceHint": "동남아 Slide 3, 5 필기 / 녹음",
       "priority": "high"
     }
   ]
