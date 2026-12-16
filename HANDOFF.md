@@ -2,22 +2,22 @@
 # HANDOFF
 
 ## 1. 목표 및 현재 상태
-- 2026 실제 위성항법 기말고사 20문항 기반 전면 개편 완료: 5대 출제 테마 · 0단계 6장 초압축 · 1단계 기출 80선지 O/X(주제 명시·고오답/고정답률 필터) · `⚡ 패턴 스피드 찍기`(37선지) 구현 및 `npm run check` 통과
+- 기존 위성항법 시험 정보(과목 데이터, 강의 스크립트, 강의 음성 MP3) 일괄 삭제 완료
+- `public/data/subjects.json`을 빈 과목 목록(`[]`)으로 초기화하고 `npm run check` 통과
 
 ## 2. 핵심 결정 사항
-- 외부 배포 앱(`pages.yml`) 보호를 위해 `main` 직푸시 금지(`feat/lecture-audio-revamp` 브랜치 유지)
-- 기존 도표 뷰어·SVG 이미지 제거 후 `⚡ 패턴 스피드 찍기` 탭 신설(진한 핵심 특징 보고 O/X 판별 → 채점 시 파랑=참/빨강=거짓 점등)
-- `"항상"`은 참/거짓 혼재로 오답 패턴에서 제외하고 `"실제 거리보다 짧은"`·`"실제보다 짧게"`만 거짓 특징으로 유지
-- 서비스 워커 캐시 `v16` 갱신(`public/sw.js`)
+- `public/sw.js` 프리캐시 목록에서 삭제된 `satellite-nav.json` 제거 및 캐시 버전 `v17` 갱신
+- `public/lecture.html`에서 `satellite-nav.json` 하드코딩을 제거하고 `subjects.json` 기반으로 로드(과목 부재 시 안내)
+- `tests/check-legacy.mjs`를 범용화하여 과목이 비어 있을 때도 내장 샘플 fixture로 엔진·포맷터·마이그레이션 검증 통과, 과목 추가 시 자동 무결성 검증
 
 ## 3. 변경된 파일
-- `public/data/satellite-nav.json`, `public/data/subjects.json`
-- `public/index.html`, `public/js/app.js`, `public/js/quizEngine.js`, `public/js/studyFormatter.js`
-- `public/styles.css`, `public/sw.js`, `tests/check-legacy.mjs`, `HANDOFF.md`
+- 삭제: `public/data/satellite-nav.json`, `public/data/lecture-scripts.json`, `public/audio/lecture/*.mp3`
+- 수정: `public/data/subjects.json`, `public/sw.js`, `public/lecture.html`, `tests/check-legacy.mjs`, `HANDOFF.md`
 
 ## 4. 막힌 문제 / 주의사항
-- 외부 배포 앱 보호 원칙에 따라 `main` 브랜치에는 미반영 상태 (사용자 확인 및 병합 승인 대기)
+- 현재 등록된 과목이 0개이므로 앱 실행 시 "등록된 과목이 없습니다" 안내가 표시됨 (정상 동작)
+- `main` 브랜치에는 미반영 상태 (`feat/lecture-audio-revamp` 브랜치 유지)
 
 ## 5. 다음 할 일 (우선순위 순)
-1. `앱실행.bat`으로 0·1·2단계 및 `⚡ 패턴 스피드 찍기` 화면·채점 동작 최종 확인
-2. 사용자 승인 후 `feat/lecture-audio-revamp` → `main` PR 병합 및 GitHub Pages 배포
+1. 새 시험 과목 JSON 데이터 파일 생성 및 `public/data/subjects.json`에 등록
+2. `npm run check` 및 `앱실행.bat`으로 새 과목 로드·퀴즈 동작 확인

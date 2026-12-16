@@ -1,16 +1,4 @@
 {
   "schemaVersion": 1,
-  "subjects": [
-    {
-      "id": "satellite-nav-2026",
-      "title": "위성항법 2026 기말 5대 테마 초압축",
-      "description": "실제 출제 5대 테마 6장 요약 · 기출 80선지 O/X · 패턴 스피드 찍기 · 실전 20문항",
-      "dataPath": "./data/satellite-nav.json",
-      "examConfig": {
-        "totalQuestions": 20,
-        "multiCorrectRatio": 0.55,
-        "singleNegativeRatio": 0.45
-      }
-    }
-  ]
+  "subjects": []
 }

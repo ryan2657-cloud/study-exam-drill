@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-  <title>위성항법 핵심 개념 + 암기 드릴 AI 인강</title>
+  <title>핵심 개념 + 암기 드릴 AI 인강</title>
   <style>
     :root {
       --studio-bg: #0b1220;
@@ -863,7 +863,7 @@
     <header class="topbar">
       <div class="brand">
         <span class="brand-badge">0+1단계 AI 인강</span>
-        <h1 class="brand-title" id="lectureTitle">위성항법 핵심 개념 · 암기 드릴 인강</h1>
+        <h1 class="brand-title" id="lectureTitle">핵심 개념 · 암기 드릴 인강</h1>
       </div>
       <div class="topbar-right">
         <span class="pill-stat" id="slideCounter">로딩 중...</span>
@@ -1334,12 +1334,20 @@
       /* ---------------- Data Loading & Interleaved Stage 0 + Stage 1 Playlist ---------------- */
 
       async function loadAllData() {
+        const indexRes = await fetch('./data/subjects.json', { cache: 'no-store' });
+        if (!indexRes.ok) throw new Error(`HTTP ${indexRes.status} (./data/subjects.json)`);
+        const indexData = await indexRes.json();
+        const firstSubject = Array.isArray(indexData.subjects) ? indexData.subjects[0] : null;
+        if (!firstSubject || !firstSubject.dataPath) {
+          throw new Error('등록된 과목이 없습니다. public/data/subjects.json에 새 과목을 추가하세요.');
+        }
+
         const [dataRes, scriptsRes] = await Promise.all([
-          fetch('./data/satellite-nav.json', { cache: 'no-store' }),
+          fetch(firstSubject.dataPath, { cache: 'no-store' }),
           fetch('./data/lecture-scripts.json', { cache: 'no-store' }).catch(() => null),
         ]);
 
-        if (!dataRes.ok) throw new Error(`HTTP ${dataRes.status} (./data/satellite-nav.json)`);
+        if (!dataRes.ok) throw new Error(`HTTP ${dataRes.status} (${firstSubject.dataPath})`);
         const data = await dataRes.json();
         const scripts = scriptsRes && scriptsRes.ok ? await scriptsRes.json() : null;
 
@@ -1354,8 +1362,8 @@
         state.scriptMap = new Map(Object.entries((scripts && scripts.slides) || {}));
 
         if (scripts && scripts.voiceLabel) el.voiceMetaTag.textContent = scripts.voiceLabel;
-        el.lectureTitle.textContent = `${data.title || '위성항법'} · 0+1단계 AI 인강`;
-        document.title = `${data.title || '위성항법'} — 0+1단계 AI 인강`;
+        el.lectureTitle.textContent = `${data.title || firstSubject.title || '시험 대비'} · 0+1단계 AI 인강`;
+        document.title = `${data.title || firstSubject.title || '시험 대비'} — 0+1단계 AI 인강`;
 
         state.selectedChapterIds =
           state.readyChapters.size > 0
