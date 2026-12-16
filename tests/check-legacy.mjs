@@ -10,8 +10,10 @@ import {
 import {
   buildExamPaper,
   filterQuestionsByChapters,
+  gradeBlankInput,
   gradeExamPaper,
   gradeQuestion,
+  normalizeBlankAnswer,
   shuffleArray,
 } from '../public/js/quizEngine.js';
 import {
@@ -84,38 +86,88 @@ function testLegacyStorageMigration() {
   }
 }
 
-function testDataLoadersAndQuizEngine() {
-  const subjectsRaw = JSON.parse(
-    fs.readFileSync(path.join(ROOT_DIR, 'public', 'data', 'subjects.json'), 'utf8')
-  );
-  const subjectsIndex = normalizeSubjectsIndex(subjectsRaw);
-  assert.equal(subjectsIndex.subjects.length >= 1, true);
-  assert.equal(subjectsIndex.subjects[0].id, 'satellite-nav-2026');
-  assert.equal(subjectsIndex.subjects[0].examConfig.totalQuestions, 20);
-
-  const subjectRaw = JSON.parse(
-    fs.readFileSync(path.join(ROOT_DIR, 'public', 'data', 'satellite-nav.json'), 'utf8')
-  );
-  const subjectData = normalizeSubjectData(subjectRaw);
-  assert.equal(subjectData.chapters.length, 5);
-  assert.equal(subjectData.diagrams.length, 0);
-  assert.equal(subjectData.studyNotes.length, 6);
-  assert.equal(subjectData.conceptQuestions.length, 80);
-  assert.equal(subjectData.examQuestions.length, 20);
-
-  // studyNotes 미포함 타 과목 JSON 폴백 방어 검증
-  const withoutNotes = normalizeSubjectData({
+function createSampleSubjectFixture() {
+  return {
     schemaVersion: 1,
-    subjectId: 'other-subject',
-    title: '타 과목 샘플',
-    chapters: [{ id: 'c1', title: '1장' }],
+    subjectId: 'sample-subject',
+    title: '샘플 과목',
+    description: '테스트용 샘플 과목',
+    chapters: [
+      { id: 'ch1', code: '1장', title: '1장 기초' },
+      { id: 'ch2', code: '2장', title: '2장 응용' },
+    ],
     diagrams: [],
-    conceptQuestions: [],
-    examQuestions: [],
-  });
-  assert.deepEqual(withoutNotes.studyNotes, []);
+    studyNotes: [
+      {
+        id: 'note-1',
+        chapterId: 'ch1',
+        title: '핵심 원리',
+        summary: '기초 원리 요약',
+        keyFacts: ['공기저항 무시 고도: 약 160 km 이상'],
+        comparisonTable: null,
+        examTraps: ["탈출속력은 제1우주속도의 '2배'가 아니라 '√2배(약 11.2 km/s)'이다."],
+        diagramId: null,
+      },
+    ],
+    conceptQuestions: [
+      {
+        id: 'c-1',
+        chapterId: 'ch1',
+        type: 'ox',
+        prompt: '샘플 O/X 문항',
+        answer: 'O',
+        explanation: '해설',
+        keyPoint: '핵심',
+        noteId: 'note-1',
+        diagramId: null,
+      },
+    ],
+    examQuestions: [
+      {
+        id: 'e-1',
+        chapterId: 'ch1',
+        type: 'multi_correct',
+        prompt: '샘플 복수정답 문항',
+        noteId: 'note-1',
+        diagramId: null,
+        choices: [
+          {
+            id: 'a',
+            text: '전송 데이터 용량을 최소화하기 위해 반송파 위상 정보를 제외하도록 개편되었다.',
+            isCorrect: false,
+            rationale: '오답',
+            patternSignal: 'likely_false',
+          },
+          {
+            id: 'b',
+            text: '측위뿐만 아니라 GNSS 전파 교란 시 정밀 시각 동기 백업 시스템으로도 활용된다.',
+            isCorrect: true,
+            rationale: '정답',
+            patternSignal: 'likely_true',
+          },
+          { id: 'c', text: '옳은 선지 2', isCorrect: true, rationale: '정답' },
+          { id: 'd', text: '틀린 선지 2', isCorrect: false, rationale: '오답' },
+        ],
+      },
+      {
+        id: 'e-2',
+        chapterId: 'ch2',
+        type: 'single_negative',
+        prompt: '샘플 단일부정 문항',
+        noteId: 'note-1',
+        diagramId: null,
+        choices: [
+          { id: 'a', text: '옳은 설명 1', isCorrect: false, rationale: '참' },
+          { id: 'b', text: '틀린 설명 (정답)', isCorrect: true, rationale: '거짓' },
+          { id: 'c', text: '옳은 설명 2', isCorrect: false, rationale: '참' },
+          { id: 'd', text: '옳은 설명 3', isCorrect: false, rationale: '참' },
+        ],
+      },
+    ],
+  };
+}
 
-  // 참조 무결성 검증 (chapterId, diagramId, 고유 ID, CAS 용어 통일)
+function validateSubjectIntegrity(subjectData) {
   const chapterIdSet = new Set(subjectData.chapters.map((c) => c.id));
   const diagramIdSet = new Set(subjectData.diagrams.map((d) => d.id));
 
@@ -163,75 +215,74 @@ function testDataLoadersAndQuizEngine() {
     }
   }
 
-  // 모든 개념 드릴 및 실전 문항에 유효한 핵심 개념(noteId)이 1:1 연결되어 있는지 검증
-  for (const cq of subjectData.conceptQuestions) {
-    assert.ok(noteIds.has(cq.noteId), `Missing valid noteId for concept question: ${cq.id}`);
-  }
-  for (const eq of subjectData.examQuestions) {
-    assert.ok(noteIds.has(eq.noteId), `Missing valid noteId for exam question: ${eq.id}`);
-  }
-
-  // 1단계 O/X 전용 80선지 + 고오답/고정답률 태깅 + 0단계 6장 초압축 구조 검증
-  assert.equal(
-    subjectData.conceptQuestions.every((q) => q.type === 'ox'),
-    true,
-    'All stage-1 conceptQuestions must be O/X'
-  );
-  const priorityConceptQuestions = subjectData.conceptQuestions.filter(
-    (q) => q.priorityTag === 'high_miss' || q.priorityTag === 'high_hit'
-  );
-  assert.ok(priorityConceptQuestions.length >= 40, 'Expected priority O/X subset');
-
-  // 2026 실제 기말고사 20문항 비율(복수정답 11 / 단일부정 9, 복수정답은 모두 정답 2개) 검증
-  const multiExamQuestions = subjectData.examQuestions.filter((q) => q.type === 'multi_correct');
-  const singleNegExamQuestions = subjectData.examQuestions.filter((q) => q.type === 'single_negative');
-  assert.equal(multiExamQuestions.length, 11);
-  assert.equal(singleNegExamQuestions.length, 9);
-  for (const mq of multiExamQuestions) {
-    assert.equal(mq.choices.filter((c) => c.isCorrect).length, 2, `Expected 2 correct choices for ${mq.id}`);
+  for (const bq of subjectData.blankQuestions ?? []) {
+    assert.ok(!questionIds.has(bq.id), `Duplicate blankQuestion id: ${bq.id}`);
+    questionIds.add(bq.id);
+    assert.ok(chapterIdSet.has(bq.chapterId), `Invalid blankQuestion chapterId: ${bq.id}`);
+    assert.ok(typeof bq.answer === 'string' && bq.answer.trim().length > 0, `blankQuestion missing answer: ${bq.id}`);
+    if (Array.isArray(bq.choices) && bq.choices.length > 0) {
+      const correctCount = bq.choices.filter((c) => c.isCorrect === true).length;
+      assert.equal(correctCount, 1, `Expected 1 correct choice for blankQuestion ${bq.id}, got ${correctCount}`);
+    }
   }
 
-  const midtermSingleNeg = subjectData.examQuestions.filter(
-    (q) => q.chapterId === 'theme-midterm' && q.type === 'single_negative'
+  for (const eq of subjectData.essayQuestions ?? []) {
+    assert.ok(!questionIds.has(eq.id), `Duplicate essayQuestion id: ${eq.id}`);
+    questionIds.add(eq.id);
+    assert.ok(chapterIdSet.has(eq.chapterId), `Invalid essayQuestion chapterId: ${eq.id}`);
+    assert.ok(typeof eq.modelAnswer === 'string' && eq.modelAnswer.trim().length > 0, `essayQuestion missing modelAnswer: ${eq.id}`);
+  }
+}
+
+function testDataLoadersAndQuizEngine() {
+  const subjectsRaw = JSON.parse(
+    fs.readFileSync(path.join(ROOT_DIR, 'public', 'data', 'subjects.json'), 'utf8')
   );
-  assert.ok(midtermSingleNeg.length >= 1, 'Expected at least 1 single_negative question in theme-midterm');
+  const subjectsIndex = normalizeSubjectsIndex(subjectsRaw);
+  assert.ok(Array.isArray(subjectsIndex.subjects), 'subjects.json must normalize subjects array');
 
-  const rawJsonString = JSON.stringify(subjectRaw);
-  assert.equal(rawJsonString.includes('상업 인증'), false, 'Legacy term "상업 인증" must be unified to "상업용 초정밀 서비스(CAS)"');
+  // 등록된 과목이 있으면 각 과목 파일 무결성 검증
+  for (const subjectMeta of subjectsIndex.subjects) {
+    const relPath = subjectMeta.dataPath.replace(/^\.\//, '');
+    const fullPath = path.join(ROOT_DIR, 'public', relPath);
+    const raw = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+    const normalized = normalizeSubjectData(raw);
+    validateSubjectIntegrity(normalized);
+  }
 
-  // 단원 필터링 검증 (테마 1 + 테마 2 = 10문항)
-  const gpsAndGnss = filterQuestionsByChapters(subjectData.examQuestions, ['theme-gps', 'theme-gnss']);
-  assert.equal(gpsAndGnss.length, 10);
+  // studyNotes 미포함 타 과목 JSON 폴백 방어 검증
+  const withoutNotes = normalizeSubjectData({
+    schemaVersion: 1,
+    subjectId: 'other-subject',
+    title: '타 과목 샘플',
+    chapters: [{ id: 'c1', title: '1장' }],
+    diagrams: [],
+    conceptQuestions: [],
+    examQuestions: [],
+  });
+  assert.deepEqual(withoutNotes.studyNotes, []);
 
-  // 셔플 불변성 검증
-  const originalIds = subjectData.chapters.map((c) => c.id);
+  // 엔진/포맷터 검증 (등록 과목 유무와 무관하게 샘플 fixture로 항상 실행)
+  const sampleData = normalizeSubjectData(createSampleSubjectFixture());
+  validateSubjectIntegrity(sampleData);
+
+  const ch1Questions = filterQuestionsByChapters(sampleData.examQuestions, ['ch1']);
+  assert.equal(ch1Questions.length, 1);
+
+  const originalIds = sampleData.chapters.map((c) => c.id);
   const shuffledIds = shuffleArray(originalIds, createDeterministicRng(7));
-  assert.deepEqual(originalIds, ['theme-gps', 'theme-gnss', 'theme-dgnss', 'theme-sonar', 'theme-midterm']);
+  assert.deepEqual(originalIds, ['ch1', 'ch2']);
   assert.deepEqual([...shuffledIds].sort(), [...originalIds].sort());
 
-  // 55/45 비율 출제 검증 (20문항 미만 풀 → 가능한 최대치 근사 추출)
-  const smallPool = subjectData.examQuestions.slice(0, 6);
-  const smallPaper = buildExamPaper(
-    smallPool,
-    subjectsIndex.subjects[0].examConfig,
+  const paper = buildExamPaper(
+    sampleData.examQuestions,
+    { totalQuestions: 20, multiCorrectRatio: 0.55, singleNegativeRatio: 0.45 },
     createDeterministicRng(11)
   );
-  assert.equal(smallPaper.length, smallPool.length);
+  assert.equal(paper.length, sampleData.examQuestions.length);
 
-  // 20문항 전체 풀에서 정확히 11 multi_correct + 9 single_negative 추출 검증
-  const fullPaper = buildExamPaper(
-    subjectData.examQuestions,
-    subjectsIndex.subjects[0].examConfig,
-    createDeterministicRng(99)
-  );
-  assert.equal(fullPaper.length, 20);
-  assert.equal(fullPaper.filter((q) => q.type === 'multi_correct').length, 11);
-  assert.equal(fullPaper.filter((q) => q.type === 'single_negative').length, 9);
-
-  // 채점 규칙 검증: multi_correct (정답 2개형 부분 점수 없음) 및 patternSignal 전달 검증
-  const multiQ = subjectData.examQuestions.find(
-    (q) => q.type === 'multi_correct' && q.choices.filter((c) => c.isCorrect).length === 2
-  );
+  // 채점 규칙 검증: multi_correct 및 patternSignal 전달 검증
+  const multiQ = sampleData.examQuestions.find((q) => q.type === 'multi_correct');
   const multiCorrectIds = multiQ.choices.filter((c) => c.isCorrect).map((c) => c.id);
   const multiWrongId = multiQ.choices.find((c) => !c.isCorrect).id;
   assert.equal(multiCorrectIds.length, 2);
@@ -242,7 +293,7 @@ function testDataLoadersAndQuizEngine() {
   assert.ok(multiGraded.choiceReviews.some((c) => c.patternSignal === 'likely_false' || c.patternSignal === 'likely_true'));
 
   // 출제 패턴 토큰화 무손실 및 자동 감지 검증
-  for (const eq of subjectData.examQuestions) {
+  for (const eq of sampleData.examQuestions) {
     for (const ch of eq.choices) {
       assert.equal(tokenizePatternText(ch.text).map((t) => t.value).join(''), ch.text);
     }
@@ -251,7 +302,7 @@ function testDataLoadersAndQuizEngine() {
   assert.equal(detectPatternSignal('측위뿐만 아니라 GNSS 전파 교란 시 정밀 시각 동기 백업 시스템으로도 활용된다.').signal, 'likely_true');
 
   // 채점 규칙 검증: single_negative 단일 정답
-  const singleQ = subjectData.examQuestions.find((q) => q.type === 'single_negative');
+  const singleQ = sampleData.examQuestions.find((q) => q.type === 'single_negative');
   const singleCorrectId = singleQ.choices.find((c) => c.isCorrect).id;
   const singleWrongId = singleQ.choices.find((c) => !c.isCorrect).id;
   assert.equal(gradeQuestion(singleQ, [singleCorrectId]).isCorrect, true);
@@ -259,13 +310,29 @@ function testDataLoadersAndQuizEngine() {
   assert.equal(gradeQuestion(singleQ, [singleCorrectId, singleWrongId]).isCorrect, false);
 
   // 채점 규칙 검증: ox
-  const oxQ = subjectData.conceptQuestions.find((q) => q.type === 'ox');
+  const oxQ = sampleData.conceptQuestions.find((q) => q.type === 'ox');
   const oxWrong = oxQ.answer === 'O' ? 'X' : 'O';
   assert.equal(gradeQuestion(oxQ, oxQ.answer).isCorrect, true);
   assert.equal(gradeQuestion(oxQ, oxWrong).isCorrect, false);
 
+  // 채점 규칙 검증: blank_input (공백·대소문자 무시 및 aliases 매칭)
+  const sampleBlank = {
+    id: 'b-test-1',
+    chapterId: 'ch1',
+    type: 'blank_input',
+    prompt: '마오쩌둥의 농촌 중심 혁명 이후 ____이 개혁개방을 추진했다.',
+    answer: '덩샤오핑',
+    aliases: ['등소평', 'Deng Xiaoping'],
+  };
+  assert.equal(normalizeBlankAnswer(' Deng  Xiaoping '), 'dengxiaoping');
+  assert.equal(gradeBlankInput(sampleBlank, '덩 샤오핑').isCorrect, true);
+  assert.equal(gradeBlankInput(sampleBlank, '등소평').isCorrect, true);
+  assert.equal(gradeBlankInput(sampleBlank, 'deng xiaoping').isCorrect, true);
+  assert.equal(gradeBlankInput(sampleBlank, '마오쩌둥').isCorrect, false);
+  assert.equal(gradeQuestion(sampleBlank, '덩샤오핑').isCorrect, true);
+
   // studyFormatter 무손실 토큰화(summary/fact/table/trap) 및 오답 키워드 단독 강조 검증
-  for (const note of subjectData.studyNotes) {
+  for (const note of sampleData.studyNotes) {
     const summaryRound = tokenizeStudyText(note.summary, 'summary').map((t) => t.value).join('');
     assert.equal(summaryRound, note.summary, `summary round-trip mismatch in ${note.id}`);
     for (const fact of note.keyFacts) {

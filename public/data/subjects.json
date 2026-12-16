@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "subjects": [
     {
-      "id": "satellite-nav-2026",
-      "title": "위성항법 2026 기말 5대 테마 초압축",
-      "description": "실제 출제 5대 테마 6장 요약 · 기출 80선지 O/X · 패턴 스피드 찍기 · 실전 20문항",
-      "dataPath": "./data/satellite-nav.json",
+      "id": "world-culture-2026",
+      "title": "공학도를 위한 세계문화 기말고사",
+      "description": "중국 · 중동/북아프리카 · 동남아(4~7) · 온라인 동영상 | 빈칸 68문항 · 서술형 5문항",
+      "dataPath": "./data/world-culture-2026.json",
       "examConfig": {
         "totalQuestions": 20,
-        "multiCorrectRatio": 0.55,
-        "singleNegativeRatio": 0.45
+        "multiCorrectRatio": 0.6,
+        "singleNegativeRatio": 0.4
       }
     }
   ]
