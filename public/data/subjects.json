@@ -1,4 +1,16 @@
 {
   "schemaVersion": 1,
-  "subjects": []
+  "subjects": [
+    {
+      "id": "world-culture-2026",
+      "title": "공학도를 위한 세계문화 기말고사",
+      "description": "중국 · 중동/북아프리카 · 동남아(4~7) · 온라인 동영상 | 빈칸 77문항 · 서술형 9문항",
+      "dataPath": "./data/world-culture-2026.json",
+      "examConfig": {
+        "totalQuestions": 20,
+        "multiCorrectRatio": 0.6,
+        "singleNegativeRatio": 0.4
+      }
+    }
+  ]
 }

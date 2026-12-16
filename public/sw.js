@@ -1,4 +1,4 @@
-const CACHE_NAME = 'exam-drill-cache-v18';
+const CACHE_NAME = 'exam-drill-cache-v19';
 const ASSETS = [
   './',
   './index.html',
@@ -11,6 +11,7 @@ const ASSETS = [
   './js/storage.js?v=20261217-01',
   './js/studyFormatter.js?v=20261217-01',
   './data/subjects.json',
+  './data/world-culture-2026.json',
 ];
 
 self.addEventListener('install', (event) => {
