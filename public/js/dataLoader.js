@@ -105,6 +105,43 @@ export function normalizeSubjectData(raw) {
         }))
     : [];
 
+  const blankQuestions = Array.isArray(raw.blankQuestions)
+    ? raw.blankQuestions
+        .filter((q) => isPlainObject(q) && typeof q.id === 'string' && q.id.trim())
+        .map((q) => ({
+          ...q,
+          id: q.id.trim(),
+          chapterId: typeof q.chapterId === 'string' ? q.chapterId.trim() : '',
+          prompt: typeof q.prompt === 'string' ? q.prompt.trim() : '',
+          answer: typeof q.answer === 'string' ? q.answer.trim() : '',
+          aliases: Array.isArray(q.aliases)
+            ? q.aliases.filter((a) => typeof a === 'string' && a.trim()).map((a) => a.trim())
+            : [],
+          choices: Array.isArray(q.choices) ? q.choices.filter(isPlainObject) : [],
+          explanation: typeof q.explanation === 'string' ? q.explanation.trim() : '',
+          sourceHint: typeof q.sourceHint === 'string' ? q.sourceHint.trim() : '',
+          priority: q.priority === 'high' ? 'high' : 'normal',
+        }))
+    : [];
+
+  const essayQuestions = Array.isArray(raw.essayQuestions)
+    ? raw.essayQuestions
+        .filter((q) => isPlainObject(q) && typeof q.id === 'string' && q.id.trim())
+        .map((q) => ({
+          ...q,
+          id: q.id.trim(),
+          chapterId: typeof q.chapterId === 'string' ? q.chapterId.trim() : '',
+          prompt: typeof q.prompt === 'string' ? q.prompt.trim() : '',
+          modelAnswer: typeof q.modelAnswer === 'string' ? q.modelAnswer.trim() : '',
+          keywords: Array.isArray(q.keywords)
+            ? q.keywords.filter((k) => typeof k === 'string' && k.trim()).map((k) => k.trim())
+            : [],
+          explanation: typeof q.explanation === 'string' ? q.explanation.trim() : '',
+          sourceHint: typeof q.sourceHint === 'string' ? q.sourceHint.trim() : '',
+          priority: q.priority === 'high' ? 'high' : 'normal',
+        }))
+    : [];
+
   return {
     schemaVersion: typeof raw.schemaVersion === 'number' ? raw.schemaVersion : 1,
     subjectId: typeof raw.subjectId === 'string' ? raw.subjectId.trim() : '',
@@ -114,6 +151,8 @@ export function normalizeSubjectData(raw) {
     studyNotes,
     conceptQuestions: Array.isArray(raw.conceptQuestions) ? raw.conceptQuestions.filter(isPlainObject) : [],
     examQuestions: Array.isArray(raw.examQuestions) ? raw.examQuestions.filter(isPlainObject) : [],
+    blankQuestions,
+    essayQuestions,
   };
 }
 

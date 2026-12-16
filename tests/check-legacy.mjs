@@ -10,8 +10,10 @@ import {
 import {
   buildExamPaper,
   filterQuestionsByChapters,
+  gradeBlankInput,
   gradeExamPaper,
   gradeQuestion,
+  normalizeBlankAnswer,
   shuffleArray,
 } from '../public/js/quizEngine.js';
 import {
@@ -212,6 +214,24 @@ function validateSubjectIntegrity(subjectData) {
       assert.ok(noteIds.has(q.noteId), `Invalid noteId reference: ${q.id} -> ${q.noteId}`);
     }
   }
+
+  for (const bq of subjectData.blankQuestions ?? []) {
+    assert.ok(!questionIds.has(bq.id), `Duplicate blankQuestion id: ${bq.id}`);
+    questionIds.add(bq.id);
+    assert.ok(chapterIdSet.has(bq.chapterId), `Invalid blankQuestion chapterId: ${bq.id}`);
+    assert.ok(typeof bq.answer === 'string' && bq.answer.trim().length > 0, `blankQuestion missing answer: ${bq.id}`);
+    if (Array.isArray(bq.choices) && bq.choices.length > 0) {
+      const correctCount = bq.choices.filter((c) => c.isCorrect === true).length;
+      assert.equal(correctCount, 1, `Expected 1 correct choice for blankQuestion ${bq.id}, got ${correctCount}`);
+    }
+  }
+
+  for (const eq of subjectData.essayQuestions ?? []) {
+    assert.ok(!questionIds.has(eq.id), `Duplicate essayQuestion id: ${eq.id}`);
+    questionIds.add(eq.id);
+    assert.ok(chapterIdSet.has(eq.chapterId), `Invalid essayQuestion chapterId: ${eq.id}`);
+    assert.ok(typeof eq.modelAnswer === 'string' && eq.modelAnswer.trim().length > 0, `essayQuestion missing modelAnswer: ${eq.id}`);
+  }
 }
 
 function testDataLoadersAndQuizEngine() {
@@ -294,6 +314,22 @@ function testDataLoadersAndQuizEngine() {
   const oxWrong = oxQ.answer === 'O' ? 'X' : 'O';
   assert.equal(gradeQuestion(oxQ, oxQ.answer).isCorrect, true);
   assert.equal(gradeQuestion(oxQ, oxWrong).isCorrect, false);
+
+  // 채점 규칙 검증: blank_input (공백·대소문자 무시 및 aliases 매칭)
+  const sampleBlank = {
+    id: 'b-test-1',
+    chapterId: 'ch1',
+    type: 'blank_input',
+    prompt: '마오쩌둥의 농촌 중심 혁명 이후 ____이 개혁개방을 추진했다.',
+    answer: '덩샤오핑',
+    aliases: ['등소평', 'Deng Xiaoping'],
+  };
+  assert.equal(normalizeBlankAnswer(' Deng  Xiaoping '), 'dengxiaoping');
+  assert.equal(gradeBlankInput(sampleBlank, '덩 샤오핑').isCorrect, true);
+  assert.equal(gradeBlankInput(sampleBlank, '등소평').isCorrect, true);
+  assert.equal(gradeBlankInput(sampleBlank, 'deng xiaoping').isCorrect, true);
+  assert.equal(gradeBlankInput(sampleBlank, '마오쩌둥').isCorrect, false);
+  assert.equal(gradeQuestion(sampleBlank, '덩샤오핑').isCorrect, true);
 
   // studyFormatter 무손실 토큰화(summary/fact/table/trap) 및 오답 키워드 단독 강조 검증
   for (const note of sampleData.studyNotes) {

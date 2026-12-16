@@ -113,14 +113,60 @@ function normalizeSelectionArray(selected) {
 }
 
 /**
+ * 빈칸 직접 입력 채점을 위한 문자열 정규화 (소문자화 + 공백·괄호·구두점 제거).
+ */
+export function normalizeBlankAnswer(value) {
+  return String(value ?? '')
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[\s()[\]{}<>·ㆍ\-_.,'"`~!?/\\:;]+/g, '')
+    .trim();
+}
+
+/**
+ * 빈칸 직접 입력 문항 채점 순수 함수.
+ */
+export function gradeBlankInput(question, userInput) {
+  if (!question || typeof question !== 'object') {
+    throw new Error('Invalid question object.');
+  }
+  const rawInput = String(Array.isArray(userInput) ? userInput[0] ?? '' : userInput ?? '').trim();
+  const normalizedInput = normalizeBlankAnswer(rawInput);
+  const candidates = [question.answer, ...(Array.isArray(question.aliases) ? question.aliases : [])]
+    .filter((item) => typeof item === 'string' && item.trim())
+    .map((item) => item.trim());
+
+  const isCorrect =
+    Boolean(normalizedInput) &&
+    candidates.some((candidate) => normalizeBlankAnswer(candidate) === normalizedInput);
+
+  return {
+    questionId: question.id ?? '',
+    type: 'blank_input',
+    isCorrect,
+    userInput: rawInput,
+    expectedAnswer: typeof question.answer === 'string' ? question.answer.trim() : '',
+    acceptedAnswers: candidates,
+    selectedChoiceIds: rawInput ? [rawInput] : [],
+    correctChoiceIds: candidates.slice(0, 1),
+    choiceReviews: [],
+  };
+}
+
+/**
  * 단일 문항 채점 순수 함수.
  * - multi_correct: 모든 정답 선지를 정확히 일치하게 선택해야 정답 (부분 점수 없음)
- * - single_negative / single_choice: 정답 선지 1개를 정확히 선택해야 정답
+ * - single_negative / single_choice / blank_choice: 정답 선지 1개를 정확히 선택해야 정답
+ * - blank_input: answer 및 aliases 기준 정규화 일치 여부 채점
  * - ox: 'O' 또는 'X' 일치 여부 채점
  */
 export function gradeQuestion(question, selectedInput) {
   if (!question || typeof question !== 'object') {
     throw new Error('Invalid question object.');
+  }
+
+  if (question.type === 'blank_input') {
+    return gradeBlankInput(question, selectedInput);
   }
 
   if (question.type === 'ox') {

@@ -6,16 +6,16 @@
     <meta name="theme-color" content="#2563eb" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <title>다과목 시험 대비 개념·실전 드릴</title>
+    <title>공학도를 위한 세계문화 · 빈칸·서술형 드릴</title>
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css?v=20261206-10" />
+    <link rel="stylesheet" href="./styles.css?v=20261217-01" />
   </head>
   <body>
     <header class="app-header">
       <div class="container header-inner">
         <div class="brand">
-          <h1>시험 대비 개념 · 실전 드릴</h1>
+          <h1 id="app-title">공학도를 위한 세계문화 · 빈칸·서술형 드릴</h1>
           <p id="subject-description" class="subject-desc">과목 데이터를 불러오는 중...</p>
         </div>
         <div class="header-controls">
@@ -46,8 +46,8 @@
             type="search"
             id="global-search-input"
             class="search-input"
-            placeholder="키워드 빠른 검색 (예: DARC, DO-246, SOFAR, M 코드, eLoran, 38 μs)"
-            aria-label="개념 및 문항 키워드 검색"
+            placeholder="키워드 빠른 검색 (예: 마오쩌둥, 덩샤오핑, 이슬람, 할랄, 히스기야, 아세안)"
+            aria-label="빈칸 및 서술형 문항 키워드 검색"
           />
           <button type="button" id="global-search-clear-btn" class="btn btn-ghost" hidden>
             검색 지우기
@@ -60,7 +60,7 @@
         <div class="card-header">
           <div>
             <h2 id="chapter-filter-heading">단원별 학습 범위 필터</h2>
-            <p class="muted">원하는 단원만 체크하여 핵심 개념 정리, 개념 드릴, 실전 모의고사 범위를 지정하세요.</p>
+            <p class="muted">원하는 단원만 체크하여 빈칸 선택, 빈칸 직접 채우기, 서술형 학습 범위를 지정하세요.</p>
           </div>
           <div class="filter-actions">
             <button type="button" id="select-all-btn" class="btn btn-secondary">전체 선택</button>
@@ -81,48 +81,47 @@
             <dd id="stat-chapters">0 / 0</dd>
           </div>
           <div class="stat-item">
-            <dt>개념 드릴 문항</dt>
-            <dd id="stat-concepts">0문항</dd>
+            <dt>빈칸 문제</dt>
+            <dd id="stat-blanks">0문항</dd>
           </div>
           <div class="stat-item">
-            <dt>실전 모의고사 풀</dt>
-            <dd id="stat-exams">0문항</dd>
+            <dt>서술형 문제</dt>
+            <dd id="stat-essays">0문항</dd>
           </div>
           <div class="stat-item">
-            <dt>저장된 오답 · 북마크 · 힌트</dt>
-            <dd id="stat-saved">오답 0 · 북마크 0 · 힌트 0</dd>
+            <dt>오답 · 북마크</dt>
+            <dd id="stat-saved">오답 0 · 북마크 0</dd>
           </div>
         </dl>
-        <p id="exam-config-note" class="muted exam-note"></p>
       </section>
 
-      <nav class="mode-tabs" role="tablist" aria-label="학습 단계 선택">
+      <nav class="mode-tabs" role="tablist" aria-label="학습 모드 선택">
         <button
           type="button"
           class="mode-tab is-active"
           role="tab"
           aria-selected="true"
-          data-mode="notes"
+          data-mode="blank-choice"
         >
-          0단계 · 핵심 개념 정리
+          1. 빈칸 선택
         </button>
         <button
           type="button"
           class="mode-tab"
           role="tab"
           aria-selected="false"
-          data-mode="concept"
+          data-mode="blank-input"
         >
-          1단계 · 개념 암기 드릴
+          2. 빈칸 직접 채우기
         </button>
         <button
           type="button"
           class="mode-tab"
           role="tab"
           aria-selected="false"
-          data-mode="exam"
+          data-mode="essay"
         >
-          2단계 · 실전 변형 풀이
+          3. 서술형 답안·설명
         </button>
         <button
           type="button"
@@ -131,105 +130,76 @@
           aria-selected="false"
           data-mode="review"
         >
-          3단계 · 오답 · 북마크 · 힌트
+          4. 오답노트
           <span id="review-badge" class="tab-badge">0</span>
-        </button>
-        <button
-          type="button"
-          class="mode-tab"
-          role="tab"
-          aria-selected="false"
-          data-mode="pattern"
-        >
-          ⚡ 패턴 스피드 찍기
         </button>
       </nav>
 
-      <!-- 0단계: 핵심 개념 정리 -->
-      <section id="stage-notes" class="card stage-panel" aria-labelledby="notes-heading">
+      <!-- 1. 빈칸 선택 -->
+      <section id="stage-blank-choice" class="card stage-panel" aria-labelledby="blank-choice-heading">
         <div class="card-header">
           <div>
-            <h2 id="notes-heading">0단계 · 핵심 개념 정리</h2>
-            <p class="muted">문제 풀이 전 단원별 핵심 흐름, 비교표, 시험 단골 함정 포인트를 먼저 익히고 암기 체크하세요.</p>
+            <h2 id="blank-choice-heading">1. 빈칸 선택</h2>
+            <p class="muted">문장의 빈칸에 들어갈 알맞은 용어를 보기에서 골라 즉시 채점·해설을 확인하세요.</p>
           </div>
-          <div class="exam-toolbar">
-            <div class="sub-filter-group" role="group" aria-label="개념 보기 모드">
-              <button type="button" class="chip-btn is-active" data-notes-view="full">전체 개념</button>
-              <button type="button" class="chip-btn" data-notes-view="traps">
-                ⚠ 함정 포인트만 모아보기
-              </button>
-            </div>
-            <div class="filter-actions">
-              <button type="button" id="notes-expand-all-btn" class="btn btn-secondary">모두 펼치기</button>
-              <button type="button" id="notes-collapse-all-btn" class="btn btn-ghost">모두 접기</button>
-            </div>
-          </div>
-        </div>
-        <div id="notes-body"></div>
-      </section>
-
-      <!-- 1단계: 기출 80선지 O/X 드릴 -->
-      <section id="stage-concept" class="card stage-panel" aria-labelledby="concept-heading" hidden>
-        <div class="card-header">
-          <div>
-            <h2 id="concept-heading">1단계 · 기출 80선지 O/X 드릴</h2>
-            <p class="muted">실제 시험에 나온 80개 선지를 O/X로 빠르게 판별합니다. 채점 즉시 고정답(파랑)·고오답(빨강) 핵심 구문이 강조됩니다.</p>
-          </div>
-          <div class="sub-filter-group" role="group" aria-label="기출 선지 필터">
-            <button type="button" class="chip-btn is-active" data-concept-filter="all">전체 80선지 O/X</button>
-            <button type="button" class="chip-btn" data-concept-filter="priority">★ 고오답·고정답률 핵심만</button>
-            <button
-              type="button"
-              id="concept-unmastered-btn"
-              class="chip-btn"
-              aria-pressed="false"
-            >
+          <div class="sub-filter-group" role="group" aria-label="빈칸 선택 필터">
+            <button type="button" class="chip-btn is-active" data-bc-filter="all">전체</button>
+            <button type="button" class="chip-btn" data-bc-filter="high">★ 핵심 강조만</button>
+            <button type="button" id="bc-unmastered-btn" class="chip-btn" aria-pressed="false">
               미완료만 보기
             </button>
-            <button type="button" id="concept-shuffle-btn" class="btn btn-secondary">순서 섞기</button>
+            <button type="button" id="bc-shuffle-btn" class="btn btn-secondary">순서 섞기</button>
           </div>
         </div>
-        <div id="concept-body"></div>
+        <div id="blank-choice-body"></div>
       </section>
 
-      <!-- 2단계: 실전 변형 풀이 -->
-      <section id="stage-exam" class="card stage-panel" aria-labelledby="exam-heading" hidden>
+      <!-- 2. 빈칸 직접 채우기 -->
+      <section id="stage-blank-input" class="card stage-panel" aria-labelledby="blank-input-heading" hidden>
         <div class="card-header">
           <div>
-            <h2 id="exam-heading">2단계 · 실전 변형 문제풀이</h2>
-            <p class="muted">한 문제씩 풀고 바로 채점·해설을 확인하거나, 20문항 일괄 모의고사로 점검하세요. 막힐 때 힌트를 누르면 해당 개념이 열리고 3단계 힌트 복습에 저장됩니다.</p>
+            <h2 id="blank-input-heading">2. 빈칸 직접 채우기</h2>
+            <p class="muted">정답 용어를 직접 입력해 암기력을 점검하세요. 오타나 표기 차이는 자가 판정 버튼으로 바로 보정할 수 있습니다.</p>
+          </div>
+          <div class="sub-filter-group" role="group" aria-label="빈칸 직접 채우기 필터">
+            <button type="button" class="chip-btn is-active" data-bi-filter="all">전체</button>
+            <button type="button" class="chip-btn" data-bi-filter="high">★ 핵심 강조만</button>
+            <button type="button" id="bi-unmastered-btn" class="chip-btn" aria-pressed="false">
+              미완료만 보기
+            </button>
+            <button type="button" id="bi-shuffle-btn" class="btn btn-secondary">순서 섞기</button>
+          </div>
+        </div>
+        <div id="blank-input-body"></div>
+      </section>
+
+      <!-- 3. 서술형 답안·설명 -->
+      <section id="stage-essay" class="card stage-panel" aria-labelledby="essay-heading" hidden>
+        <div class="card-header">
+          <div>
+            <h2 id="essay-heading">3. 서술형 답안·설명</h2>
+            <p class="muted">서술형 예상 문제의 모범답안과 채점 핵심 키워드를 펼쳐 암기하고, 헷갈리는 문제는 오답노트에 담으세요.</p>
           </div>
           <div class="exam-toolbar">
-            <div class="sub-filter-group" role="group" aria-label="실전 풀이 방식 선택">
-              <button type="button" class="chip-btn is-active" data-exam-mode="instant">
-                한 문제씩 바로 채점
-              </button>
-              <button type="button" class="chip-btn" data-exam-mode="batch">
-                일괄 모의고사 (20문항)
-              </button>
+            <div class="sub-filter-group" role="group" aria-label="서술형 필터">
+              <button type="button" class="chip-btn is-active" data-essay-filter="all">전체</button>
+              <button type="button" class="chip-btn" data-essay-filter="unmastered">미완료만 보기</button>
             </div>
             <div class="filter-actions">
-              <button
-                type="button"
-                id="toggle-multi-count-btn"
-                class="btn btn-ghost"
-                aria-pressed="false"
-              >
-                정답 개수 표시: OFF
-              </button>
-              <button type="button" id="new-exam-btn" class="btn btn-secondary">새 문제 세트</button>
+              <button type="button" id="essay-expand-all-btn" class="btn btn-secondary">모두 펼치기</button>
+              <button type="button" id="essay-collapse-all-btn" class="btn btn-ghost">모두 접기</button>
             </div>
           </div>
         </div>
-        <div id="exam-body"></div>
+        <div id="essay-body"></div>
       </section>
 
-      <!-- 3단계: 오답 · 북마크 · 힌트 집중 복습 -->
+      <!-- 4. 오답노트 -->
       <section id="stage-review" class="card stage-panel" aria-labelledby="review-heading" hidden>
         <div class="card-header">
           <div>
-            <h2 id="review-heading">3단계 · 오답 · 북마크 · 힌트 집중 복습</h2>
-            <p class="muted">틀린 문항이나 힌트를 본 문항을 한 문제씩 또는 전체로 다시 풀고, 필요 없는 항목은 바로 삭제할 수 있습니다.</p>
+            <h2 id="review-heading">4. 오답노트</h2>
+            <p class="muted">틀린 빈칸 문항과 직접 담은 서술형 문제를 집중 복습하고, 완전히 외운 항목은 정리하세요.</p>
           </div>
           <div class="sub-filter-group" role="group" aria-label="복습 대상 필터">
             <button type="button" class="chip-btn is-active" data-review-filter="wrong">
@@ -237,9 +207,6 @@
             </button>
             <button type="button" class="chip-btn" data-review-filter="bookmark">
               북마크 (<span id="review-bookmark-count">0</span>)
-            </button>
-            <button type="button" class="chip-btn" data-review-filter="hint">
-              힌트 (<span id="review-hint-count">0</span>)
             </button>
           </div>
         </div>
@@ -259,36 +226,9 @@
         </div>
         <div id="review-body"></div>
       </section>
-
-      <!-- ⚡ 패턴 스피드 찍기 -->
-      <section id="stage-pattern" class="card stage-panel" aria-labelledby="pattern-heading" hidden>
-        <div class="card-header">
-          <div>
-            <h2 id="pattern-heading">⚡ 패턴 스피드 찍기 (특징 보고 O/X)</h2>
-            <p class="muted">선지 안의 <strong>진하게 강조된 핵심 특징</strong>만 보고 빠르게 O(참) / X(거짓)를 고르세요. 채점 즉시 파랑(참)·빨강(거짓)으로 점등됩니다.</p>
-          </div>
-          <div class="sub-filter-group" role="group" aria-label="패턴 문제 필터">
-            <button type="button" class="chip-btn is-active" data-pattern-filter="all">전체 패턴</button>
-            <button type="button" class="chip-btn" data-pattern-filter="likely_false">🔴 거짓 패턴만</button>
-            <button type="button" class="chip-btn" data-pattern-filter="likely_true">🔵 참 패턴만</button>
-            <button type="button" id="pattern-shuffle-btn" class="btn btn-secondary">순서 섞기</button>
-            <button type="button" id="pattern-reset-btn" class="btn btn-ghost">처음부터</button>
-          </div>
-        </div>
-        <div id="pattern-body"></div>
-      </section>
     </main>
 
-    <!-- 문항 내 관련 개념 빠른 열람 모달 -->
-    <dialog id="note-modal" class="diagram-modal note-modal" aria-labelledby="note-modal-title">
-      <div class="modal-header">
-        <h3 id="note-modal-title">관련 핵심 개념</h3>
-        <button type="button" id="note-modal-close" class="btn btn-ghost" aria-label="닫기">닫기</button>
-      </div>
-      <div id="note-modal-body" class="modal-body"></div>
-    </dialog>
-
-    <script type="module" src="./js/app.js?v=20261206-10"></script>
+    <script type="module" src="./js/app.js?v=20261217-01"></script>
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
