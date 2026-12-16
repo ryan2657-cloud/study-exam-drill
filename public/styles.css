@@ -1809,3 +1809,205 @@ body {
   padding: 5px 10px;
   font-size: 0.84rem;
 }
+
+/* === 레이아웃 정렬 및 선택창 디자인 개선 === */
+.chapter-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-alt);
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.chapter-chip:hover {
+  border-color: var(--primary);
+}
+
+.chapter-chip:has(input:checked) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.chapter-chip input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.chapter-chip-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.chapter-chip-text strong {
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.question-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.meta-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.meta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge-chapter {
+  background: var(--summary-bg);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+}
+
+.btn-icon.is-bookmarked {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+  color: var(--warning-text);
+}
+
+.question-prompt {
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.75;
+  margin: 6px 0 18px;
+  color: var(--text);
+  word-break: keep-all;
+}
+
+.choice-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.choice-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+
+.choice-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+}
+
+.choice-btn.is-correct {
+  border-color: var(--success);
+  background: var(--success-bg);
+  color: var(--success);
+  font-weight: 700;
+}
+
+.choice-btn.is-wrong {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.choice-btn:disabled {
+  cursor: default;
+}
+
+.choice-num {
+  flex-shrink: 0;
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1.05rem;
+}
+
+.choice-btn.is-correct .choice-num {
+  color: var(--success);
+}
+
+.choice-btn.is-wrong .choice-num {
+  color: var(--danger);
+}
+
+.choice-text {
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.question-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.search-hit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.search-hit-item:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.search-hit-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.search-hit-text strong {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .choice-list {
+    grid-template-columns: 1fr;
+  }
+}
