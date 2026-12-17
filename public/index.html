@@ -9,7 +9,7 @@
     <title>계측공학실험 · 핵심 빈칸·서술형 드릴</title>
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css?v=20261218-01" />
+    <link rel="stylesheet" href="./styles.css?v=20261218-02" />
   </head>
   <body>
     <header class="app-header">
@@ -101,6 +101,15 @@
           class="mode-tab is-active"
           role="tab"
           aria-selected="true"
+          data-mode="cheat-sheet"
+        >
+          0. 5분 직관 치트시트
+        </button>
+        <button
+          type="button"
+          class="mode-tab"
+          role="tab"
+          aria-selected="false"
           data-mode="blank-choice"
         >
           1. 빈칸 선택
@@ -135,8 +144,24 @@
         </button>
       </nav>
 
+      <!-- 0. 5분 직관 치트시트 -->
+      <section id="stage-cheat-sheet" class="card stage-panel" aria-labelledby="cheat-sheet-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="cheat-sheet-heading">0. 5분 직관 치트시트 (3칸 만능 틀)</h2>
+            <p class="muted">먼저 5분 만에 원리·공식·비유를 이해한 뒤 1~2단계 빈칸을 돌리면 3단계 서술형이 자동으로 써집니다.</p>
+          </div>
+          <div class="filter-actions">
+            <button type="button" id="go-blank-choice-btn" class="btn btn-primary">
+              1단계 빈칸 선택 시작 →
+            </button>
+          </div>
+        </div>
+        <div id="cheat-sheet-body"></div>
+      </section>
+
       <!-- 1. 빈칸 선택 -->
-      <section id="stage-blank-choice" class="card stage-panel" aria-labelledby="blank-choice-heading">
+      <section id="stage-blank-choice" class="card stage-panel" aria-labelledby="blank-choice-heading" hidden>
         <div class="card-header">
           <div>
             <h2 id="blank-choice-heading">1. 빈칸 선택</h2>
@@ -228,7 +253,7 @@
       </section>
     </main>
 
-    <script type="module" src="./js/app.js?v=20261218-01"></script>
+    <script type="module" src="./js/app.js?v=20261218-02"></script>
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {

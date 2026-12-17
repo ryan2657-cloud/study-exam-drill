@@ -3,8 +3,8 @@
   "subjects": [
     {
       "id": "eem-2026",
-      "title": "계측공학실험 기말고사",
-      "description": "C07 차원해석·무차원수 · 2D 외삽법 · Exp1~5 핵심 | 빈칸 40문항 · 서술/계산 13문항",
+      "title": "계측공학실험 기말고사 · 초압축 서술형 대비",
+      "description": "기출 100% 직결 7대 핵심 + 필수 용어 | 5분 치트시트 8장 · 문장조립 빈칸 24문항 · 서술형 8문항",
       "dataPath": "./data/eem-2026.json",
       "examConfig": {
         "totalQuestions": 20,

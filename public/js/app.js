@@ -1,17 +1,17 @@
-import { loadSubjectData, loadSubjects } from './dataLoader.js?v=20261218-01';
+import { loadSubjectData, loadSubjects } from './dataLoader.js?v=20261218-02';
 import {
   filterQuestionsByChapters,
   gradeBlankInput,
   gradeQuestion,
   shuffleArray,
   shuffleQuestionChoices,
-} from './quizEngine.js?v=20261218-01';
+} from './quizEngine.js?v=20261218-02';
 import {
   getSubjectProgress,
   loadAppState,
   saveAppState,
   updateSubjectProgress,
-} from './storage.js?v=20261218-01';
+} from './storage.js?v=20261218-02';
 
 const THEME_STORAGE_KEY = 'exam-drill-app:theme';
 
@@ -34,11 +34,14 @@ const ui = {
   modeTabs: Array.from(document.querySelectorAll('.mode-tab')),
   reviewBadge: document.getElementById('review-badge'),
   stagePanels: {
+    'cheat-sheet': document.getElementById('stage-cheat-sheet'),
     'blank-choice': document.getElementById('stage-blank-choice'),
     'blank-input': document.getElementById('stage-blank-input'),
     essay: document.getElementById('stage-essay'),
     review: document.getElementById('stage-review'),
   },
+  cheatSheetBody: document.getElementById('cheat-sheet-body'),
+  goBlankChoiceBtn: document.getElementById('go-blank-choice-btn'),
   bcFilterBtns: Array.from(document.querySelectorAll('[data-bc-filter]')),
   bcUnmasteredBtn: document.getElementById('bc-unmastered-btn'),
   bcShuffleBtn: document.getElementById('bc-shuffle-btn'),
@@ -66,7 +69,8 @@ let currentSubjectMeta = null;
 let currentSubjectData = null;
 
 // UI 세션 상태
-let activeMode = 'blank-choice';
+let activeMode = 'cheat-sheet';
+let checkedEssayKeywords = new Set();
 
 // 1. 빈칸 선택 상태
 let bcFilter = 'all'; // 'all' | 'high'
@@ -754,9 +758,22 @@ function renderEssayStage() {
       const box = createEl('div', 'essay-answer-box');
       if (Array.isArray(eq.keywords) && eq.keywords.length > 0) {
         const kwWrap = createEl('div', 'essay-keywords');
-        kwWrap.appendChild(createEl('span', 'kw-label', '핵심 키워드:'));
+        kwWrap.appendChild(createEl('span', 'kw-label', '자가 체크 키워드 (클릭):'));
         for (const kw of eq.keywords) {
-          kwWrap.appendChild(createEl('span', 'keyword-chip', kw));
+          const kwKey = `${eq.id}::${kw}`;
+          const isChecked = checkedEssayKeywords.has(kwKey);
+          const chip = createEl(
+            'button',
+            `keyword-chip keyword-check-btn ${isChecked ? 'is-checked' : ''}`,
+            isChecked ? `✓ ${kw}` : kw
+          );
+          chip.type = 'button';
+          chip.addEventListener('click', () => {
+            if (checkedEssayKeywords.has(kwKey)) checkedEssayKeywords.delete(kwKey);
+            else checkedEssayKeywords.add(kwKey);
+            renderEssayStage();
+          });
+          kwWrap.appendChild(chip);
         }
         box.appendChild(kwWrap);
       }
@@ -990,8 +1007,91 @@ function renderReviewStage() {
   ui.reviewBody.appendChild(card);
 }
 
+function renderCheatSheetStage() {
+  if (!ui.cheatSheetBody) return;
+  ui.cheatSheetBody.textContent = '';
+  if (!currentSubjectData) {
+    ui.cheatSheetBody.appendChild(createEl('p', 'muted', '등록된 과목이 없습니다.'));
+    return;
+  }
+
+  const selectedIds = getSelectedChapterIds();
+  const notes = filterQuestionsByChapters(currentSubjectData.studyNotes ?? [], selectedIds);
+  if (notes.length === 0) {
+    ui.cheatSheetBody.appendChild(
+      createEl('p', 'muted', '선택된 단원에 치트시트 카드가 없습니다. 상단에서 단원을 선택하세요.')
+    );
+    return;
+  }
+
+  const list = createEl('div', 'note-chapter-list');
+  for (const note of notes) {
+    const card = createEl('article', 'note-card');
+    card.dataset.noteId = note.id;
+
+    const top = createEl('div', 'note-card-top');
+    top.appendChild(createEl('h3', 'note-title', note.title));
+    top.appendChild(createEl('span', 'badge badge-chapter', getChapterTitle(note.chapterId)));
+    card.appendChild(top);
+
+    if (note.summary) {
+      card.appendChild(createEl('p', 'note-summary', note.summary));
+    }
+
+    if (Array.isArray(note.keyFacts) && note.keyFacts.length > 0) {
+      const ul = createEl('ul', 'note-facts');
+      for (const fact of note.keyFacts) {
+        const li = createEl('li', 'fact-row');
+        const colonIdx = fact.indexOf(':');
+        if (colonIdx > 0 && colonIdx < 24) {
+          li.appendChild(createEl('span', 'fact-subhead', `${fact.slice(0, colonIdx + 1)} `));
+          li.appendChild(document.createTextNode(fact.slice(colonIdx + 1).trim()));
+        } else {
+          li.textContent = fact;
+        }
+        ul.appendChild(li);
+      }
+      card.appendChild(ul);
+    }
+
+    if (note.comparisonTable && Array.isArray(note.comparisonTable.headers)) {
+      const tableWrap = createEl('div', 'cheat-table-wrap');
+      const table = createEl('table', 'cheat-table');
+      const thead = document.createElement('thead');
+      const hRow = document.createElement('tr');
+      for (const h of note.comparisonTable.headers) {
+        hRow.appendChild(createEl('th', '', h));
+      }
+      thead.appendChild(hRow);
+      table.appendChild(thead);
+
+      const tbody = document.createElement('tbody');
+      for (const row of note.comparisonTable.rows ?? []) {
+        const tr = document.createElement('tr');
+        for (const cell of row) {
+          tr.appendChild(createEl('td', '', cell));
+        }
+        tbody.appendChild(tr);
+      }
+      table.appendChild(tbody);
+      tableWrap.appendChild(table);
+      card.appendChild(tableWrap);
+    }
+
+    if (Array.isArray(note.examTraps) && note.examTraps.length > 0) {
+      for (const trap of note.examTraps) {
+        card.appendChild(createEl('p', 'cheat-trap-tip', `⚠ 주의: ${trap}`));
+      }
+    }
+
+    list.appendChild(card);
+  }
+  ui.cheatSheetBody.appendChild(list);
+}
+
 function renderActiveStage() {
-  if (activeMode === 'blank-choice') renderBlankChoiceStage();
+  if (activeMode === 'cheat-sheet') renderCheatSheetStage();
+  else if (activeMode === 'blank-choice') renderBlankChoiceStage();
   else if (activeMode === 'blank-input') renderBlankInputStage();
   else if (activeMode === 'essay') renderEssayStage();
   else if (activeMode === 'review') renderReviewStage();
@@ -1136,6 +1236,10 @@ function bindEvents() {
 
   for (const tab of ui.modeTabs) {
     tab.addEventListener('click', () => setActiveMode(tab.dataset.mode));
+  }
+
+  if (ui.goBlankChoiceBtn) {
+    ui.goBlankChoiceBtn.addEventListener('click', () => setActiveMode('blank-choice'));
   }
 
   // 1. 빈칸 선택 컨트롤

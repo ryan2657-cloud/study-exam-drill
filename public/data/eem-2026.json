@@ -1,816 +1,646 @@
 {
   "schemaVersion": 1,
   "subjectId": "eem-2026",
-  "title": "계측공학실험 기말고사",
-  "description": "C07 차원해석·무차원수 · 2D 외삽법 · Exp1~5 핵심 | 빈칸 40문항 · 서술/계산 13문항",
+  "title": "계측공학실험 기말고사 · 초압축 서술형 대비",
+  "description": "기출 100% 직결 7대 핵심 + 필수 용어 | 5분 치트시트 8장 · 문장조립 빈칸 24문항 · 서술형 8문항",
   "chapters": [
     {
       "id": "ch-nondim",
-      "code": "C07·무차원수",
-      "title": "[C07] 무차원수 · 차원해석 · 상사법칙"
+      "code": "필수 1",
+      "title": "[필수 1] 4대 무차원수 (Re · Fr · σ · St)"
     },
     {
-      "id": "ch-extrap",
-      "code": "C07·Exp5",
-      "title": "[C07·Exp5] 2차원 외삽법 · 저항계측 (ITTC 1957)"
+      "id": "ch-formula",
+      "code": "필수 2",
+      "title": "[필수 2] 베르누이 · 푸리에 변환 · 2차원 외삽법"
     },
     {
-      "id": "ch-exp1",
-      "code": "Exp1",
-      "title": "[Exp1] 유동관측 (Reynolds) 실험"
-    },
-    {
-      "id": "ch-exp2",
-      "code": "Exp2",
-      "title": "[Exp2] 유속계측실험 (베르누이 · 피토관)"
-    },
-    {
-      "id": "ch-exp3",
-      "code": "Exp3",
-      "title": "[Exp3] 수중소음계측실험 (푸리에 변환 · FFT)"
-    },
-    {
-      "id": "ch-exp4",
-      "code": "Exp4",
-      "title": "[Exp4] Load Cell 교정실험 (스트레인 게이지)"
+      "id": "ch-terms",
+      "code": "필수 3",
+      "title": "[필수 3] 핵심 용어 (차원동질성 · 상사법칙 · 교정)"
     }
   ],
   "diagrams": [],
-  "studyNotes": [],
+  "studyNotes": [
+    {
+      "id": "note-re",
+      "chapterId": "ch-nondim",
+      "title": "1. 레이놀즈 수 (Reynolds number, Re)",
+      "summary": "직관 비유: 유체가 앞으로 밀고 나가는 힘(관성) vs 끈적하게 붙잡는 힘(점성)의 싸움!",
+      "keyFacts": [
+        "① 수식: Re = ρVL / μ = VL / ν (ρ: 밀도, V: 유속, L: 특성길이/관경 D, μ: 점성계수, ν: 동점성계수)",
+        "② 힘의 비: 관성력 / 점성력 (F_I / F_V)",
+        "③ 물리적 의미·적용: 유동이 층류인지 난류인지 판별. 원관 기준 Re < 2,300 층류(점성 우세·안정), 2,300~4,000 천이, Re > 4,000 난류(관성 우세·혼합)"
+      ],
+      "comparisonTable": null,
+      "examTraps": [
+        "분자·분모 뒤집기 주의: 관성력이 분자, 점성력이 분모! 점성이 클수록 Re가 작아져 층류가 된다."
+      ],
+      "diagramId": null
+    },
+    {
+      "id": "note-fr",
+      "chapterId": "ch-nondim",
+      "title": "2. 프루드 수 (Froude number, Fr)",
+      "summary": "직관 비유: 배가 물을 밀어 파도를 만들 때, 유체 관성 vs 파도를 끌어내리는 중력의 싸움!",
+      "keyFacts": [
+        "① 수식: Fr = V / √(gL) (V: 유속, g: 중력가속도, L: 선박 길이 등 특성길이)",
+        "② 힘의 비: √(관성력 / 중력) = √(F_I / F_G)",
+        "③ 물리적 의미·적용: 수면파가 생기는 자유수면 유동과 선박 조파저항의 지배 무차원수. 모형시험에서 Fr_M = Fr_S 로 맞추면 실선 속도 V_S = V_M · √λ (λ = L_S/L_M)"
+      ],
+      "comparisonTable": null,
+      "examTraps": [
+        "제곱근(√) 누락 주의: V/(gL)이 아니라 반드시 V / √(gL) 이다."
+      ],
+      "diagramId": null
+    },
+    {
+      "id": "note-cav",
+      "chapterId": "ch-nondim",
+      "title": "3. 캐비테이션 수 (Cavitation number, σ)",
+      "summary": "직관 비유: 물이 끓어 기포가 생기기까지 남은 압력 여유(P - P_v) ÷ 속도 에너지(동압)!",
+      "keyFacts": [
+        "① 수식: σ = (P - P_v) / (½ρV²) (P: 주위 정압, P_v: 포화증기압, ½ρV²: 동압)",
+        "② 물리량 비: (주위 압력 - 증기압) / 동압",
+        "③ 물리적 의미·적용: 공동현상(캐비테이션) 발생 가능성 지표. 유속이 빨라지거나 압력이 낮아져 σ가 작아질수록 국소 압력이 증기압 이하로 떨어져 기포가 쉽게 발생(소음·진동·침식 유발)"
+      ],
+      "comparisonTable": null,
+      "examTraps": [
+        "방향 주의: σ가 '클수록'이 아니라 '작을수록' 캐비테이션이 잘 발생한다! 분자는 P - P_∞(압력계수)가 아니라 P - P_v(증기압)이다."
+      ],
+      "diagramId": null
+    },
+    {
+      "id": "note-st",
+      "chapterId": "ch-nondim",
+      "title": "4. 스트로홀 수 (Strouhal number, St) & 4대 무차원수 한눈에 비교",
+      "summary": "직관 비유: 물체 뒤에서 소용돌이(와류)가 얼마나 자주 팡팡 떨어져 나오는지를 무차원 숫자로 바꾼 값!",
+      "keyFacts": [
+        "① 수식: St = fL / V (f: 와류방출·진동 주파수, L: 특성길이, V: 유속)",
+        "② 물리량 비: 특성 유동 시간(L/V) / 진동 주기(1/f)",
+        "③ 물리적 의미·적용: 비정상(Unsteady) 주기적 유동(칼만 와류방출 등)의 진동 주파수 특성을 표현하며, 구조물 공진·유동소음 예측에 사용"
+      ],
+      "comparisonTable": {
+        "headers": ["무차원수", "수식", "힘/물리량 비", "핵심 키워드(1줄)"],
+        "rows": [
+          ["레이놀즈수 (Re)", "ρVL / μ = VL / ν", "관성력 / 점성력", "층류(<2300)·천이·난류(>4000)"],
+          ["프루드수 (Fr)", "V / √(gL)", "√(관성력 / 중력)", "자유수면 · 선박 조파저항 상사"],
+          ["캐비테이션수 (σ)", "(P - P_v) / (½ρV²)", "(정압 - 증기압) / 동압", "σ 작을수록 기포(공동현상) 발생"],
+          ["스트로홀수 (St)", "fL / V", "특성시간 / 진동주기", "비정상 유동 · 와류방출 주파수"]
+        ]
+      },
+      "examTraps": [
+        "시험장에서 4개가 한꺼번에 나오면 위 비교표 4줄(수식 + 비 + 키워드)을 3칸 틀로 그대로 풀어 쓰면 만점!"
+      ],
+      "diagramId": null
+    },
+    {
+      "id": "note-bern",
+      "chapterId": "ch-formula",
+      "title": "5. 베르누이 방정식 & 피토관 유속 계측",
+      "summary": "직관 비유: 물이 빨리 흐르면(동압↑) 옆을 누르는 힘(정압↓)이 줄어든다 — 에너지 총합은 일정!",
+      "keyFacts": [
+        "① 수식: P + ½ρV² + ρgz = Constant (정압 + 동압 + 위치압 = 일정, 모든 항이 압력 차원 [m/(t²L)]으로 차원동질성 만족)",
+        "② 피토관 원리: 흐름을 정지시킨 전압(P_total)과 정압(P_static)의 차이를 차압계로 재면 동압 ΔP = ½ρV² 만 남는다",
+        "③ 유속 산출: ΔP = ½ρV² → V = √(2ΔP / ρ). 캘리브레이션은 튜브 수두차 ΔP = ρg(h₁ - h₂)와 출력전압(mV/V)의 직선식 도출"
+      ],
+      "comparisonTable": null,
+      "examTraps": [
+        "유속 공식에서 2의 위치 주의: V = √(2ΔP/ρ) 이며, √(ΔP/2ρ)가 아니다."
+      ],
+      "diagramId": null
+    },
+    {
+      "id": "note-fft",
+      "chapterId": "ch-formula",
+      "title": "6. 푸리에 변환 식 & FFT 수중소음 분석",
+      "summary": "직관 비유: 시간 축에 뒤섞인 파도(시계열 신호)를 주파수별 막대그래프(스펙트럼)로 깔끔하게 쪼개는 수학 도구!",
+      "keyFacts": [
+        "① 연속 푸리에 변환 식(CFT): F(ω) = ∫_{-∞}^{∞} f(t) · e^(-iωt) dt",
+        "② 이산 푸리에 변환 식(DFT/FFT 기반): X[k] = Σ_{n=0}^{N-1} x[n] · e^(-i2πkn/N)",
+        "③ 물리적 의미·실험 적용: 시간 영역 신호 f(t)를 주파수 영역 스펙트럼 F(ω)로 변환. Exp3에서 하이드로폰 시계열 압력[Pa]을 FFT하면 발생 신호 주파수(예: 9,000 Hz)에서 뚜렷한 피크가 나타남"
+      ],
+      "comparisonTable": null,
+      "examTraps": [
+        "지수 부호 주의: 정변환(시간→주파수)은 마이너스 지수 e^(-iωt) 이다."
+      ],
+      "diagramId": null
+    },
+    {
+      "id": "note-2d",
+      "chapterId": "ch-formula",
+      "title": "7. 2차원 외삽법 (ITTC 1957) — 5단계 사슬 & 암산 예시",
+      "summary": "직관 비유: 모형과 실선은 Re·Fr를 동시에 못 맞추니, Fr만 맞춰 실험하고 마찰저항(C_F)만 공식으로 갈아끼우는 방법!",
+      "keyFacts": [
+        "왜 필요한가: Re와 Fr를 동시에 맞추려면 ν_m/ν_p = (L_m/L_p)^(3/2) 가 필요해 현실적으로 완전상사가 불가능",
+        "① 모형 전저항계수: C_TM = R_TM / (½ρV_M²S_M)  [Fr 상사 속도 V_M = V_S / √λ 로 계측]",
+        "② 모형 마찰저항계수(ITTC 1957): C_FM = 0.075 / (log₁₀Re_M - 2)²",
+        "③ 잉여저항 분리 & 실선 전이(2D 핵심!): C_RM = C_TM - C_FM  →  C_RS = C_RM",
+        "④ 실선 마찰저항계수: C_FS = 0.075 / (log₁₀Re_S - 2)²",
+        "⑤ 실선 전저항계수 & 전저항: C_TS = C_RS + C_FS + C_AS  →  R_TS = C_TS · (½ρV_S²S_S)",
+        "초간단 암산 흐름 예시: C_TM=0.005, C_FM=0.003 → C_RM=C_RS=0.002 → 실선 C_FS=0.002, C_AS=0이면 C_TS = 0.002 + 0.002 = 0.004!"
+      ],
+      "comparisonTable": {
+        "headers": ["단계", "무엇을 구하나", "핵심 공식"],
+        "rows": [
+          ["1단계", "모형 전저항계수", "C_TM = R_TM / (½ρV_M²S_M)"],
+          ["2단계", "모형 마찰저항계수", "C_FM = 0.075 / (log₁₀Re_M - 2)²"],
+          ["3단계", "잉여저항 넘기기 (핵심)", "C_RM = C_TM - C_FM → C_RS = C_RM"],
+          ["4단계", "실선 마찰저항계수", "C_FS = 0.075 / (log₁₀Re_S - 2)²"],
+          ["5단계", "실선 전저항 복원", "C_TS = C_RS + C_FS + C_AS, R_TS = C_TS·½ρV_S²S_S"]
+        ]
+      },
+      "examTraps": [
+        "2D 외삽법은 'C_RS = C_RM'(잉여저항계수 동일), 3D 외삽법은 형상계수 (1+k)를 넣어 'C_WS = C_WM'(조파저항계수 동일)을 쓴다."
+      ],
+      "diagramId": null
+    },
+    {
+      "id": "note-terms",
+      "chapterId": "ch-terms",
+      "title": "8. 필수 핵심 용어 4종 (1장·기초 용어 설명 대비)",
+      "summary": "직관 비유: 시험에 '용어 설명하기'가 나오면 아래 4개 정의를 1~2줄씩 정확히 쓰면 방어 완료!",
+      "keyFacts": [
+        "차원동질성(Dimensional Homogeneity): 방정식에서 덧셈·뺄셈으로 연결된 모든 항은 반드시 동일한 차원을 가져야 한다는 원리",
+        "3대 상사법칙: ① 기하학적 상사(형상·치수 비 동일), ② 운동학적 상사(속도 비례), ③ 역학적 상사(힘의 비 일정) — 셋 다 만족 시 완전상사",
+        "버킹엄 파이(Π) 정리: 물리변수 n개, 기본차원 j개(m, L, t 등)일 때 독립 무차원수 개수는 k = n - j 개",
+        "선형성(Linearity) & 이력현상(Hysteresis): 선형성은 입출력 관계가 이상적 직선에 가까운 정도, 이력현상은 하중 증가(Ascending)와 감소(Descending) 시 동일 하중에서 출력이 다른 현상"
+      ],
+      "comparisonTable": null,
+      "examTraps": [
+        "선형성(직선과의 일치도)과 이력현상(올릴 때 vs 내릴 때 경로 차이)을 서로 바꿔 쓰지 않도록 주의!"
+      ],
+      "diagramId": null
+    }
+  ],
   "conceptQuestions": [],
   "examQuestions": [],
   "blankQuestions": [
     {
-      "id": "b-nd-01",
+      "id": "b-re-01",
       "chapterId": "ch-nondim",
-      "prompt": "유체 유동에서 관성력과 점성력의 비로 정의되며, 층류·천이·난류를 판별하는 무차원수는 ____이다.",
-      "answer": "레이놀즈수",
-      "aliases": ["레이놀즈 수", "Reynolds number", "Re"],
+      "prompt": "[레이놀즈수 ①수식] 레이놀즈 수(Re)를 밀도 ρ, 유속 V, 특성길이 L, 점성계수 μ로 나타내면 Re = ____ (= VL/ν) 이다.",
+      "answer": "ρVL/μ",
+      "aliases": ["VL/ν", "rhoVL/mu", "ρVLμ"],
       "choices": [
-        { "id": "a", "text": "레이놀즈수 (Re)", "isCorrect": true, "rationale": "관성력/점성력 = ρVL/μ = VL/ν 로 정의된다." },
-        { "id": "b", "text": "프루드수 (Fr)", "isCorrect": false, "rationale": "관성력/중력의 비로, 자유수면 유동과 조파저항에 지배적이다." },
-        { "id": "c", "text": "캐비테이션수 (σ)", "isCorrect": false, "rationale": "(P - P_v) / (½ρV²) 로 공동현상 발생 여부를 판별한다." },
-        { "id": "d", "text": "스트로홀수 (St)", "isCorrect": false, "rationale": "fL/V 로 비정상 진동·와류방출 주기를 나타낸다." }
+        { "id": "a", "text": "ρVL / μ (= VL / ν)", "isCorrect": true, "rationale": "관성력(ρV²L²) / 점성력(μVL) = ρVL/μ." },
+        { "id": "b", "text": "V / √(gL)", "isCorrect": false, "rationale": "프루드 수(Fr)의 수식이다." },
+        { "id": "c", "text": "fL / V", "isCorrect": false, "rationale": "스트로홀 수(St)의 수식이다." },
+        { "id": "d", "text": "(P - P_v) / (½ρV²)", "isCorrect": false, "rationale": "캐비테이션 수(σ)의 수식이다." }
       ],
-      "explanation": "C07 p.8 및 Exp1 핵심 개념: Re = 관성력 / 점성력 = ρVL/μ = VL/ν.",
-      "sourceHint": "C07 p.8, Exp1",
+      "explanation": "서술형 ①칸: Re = ρVL/μ = VL/ν 를 제일 먼저 쓰세요.",
+      "sourceHint": "치트시트 1 · 기출 1순위",
       "priority": "high"
     },
     {
-      "id": "b-nd-02",
+      "id": "b-re-02",
       "chapterId": "ch-nondim",
-      "prompt": "레이놀즈수(Re)의 수식 정의에서 분자는 관성력(ρV²L²), 분모는 ____(μVL)이므로 정리하면 ρVL/μ (= VL/ν)가 된다.",
+      "prompt": "[레이놀즈수 ②힘의 비] 레이놀즈 수는 유체 유동에서 관성력(F_I)과 ____(F_V)의 비로 정의되는 무차원수이다.",
       "answer": "점성력",
-      "aliases": ["viscous force", "점성 저항력"],
+      "aliases": ["점성 저항력", "viscous force"],
       "choices": [
-        { "id": "a", "text": "점성력", "isCorrect": true, "rationale": "F_I / F_V = ρV²L² / (μVL) = ρVL/μ 이다." },
-        { "id": "b", "text": "중력", "isCorrect": false, "rationale": "관성력/중력의 비는 프루드수(Fr)와 관련된다." },
-        { "id": "c", "text": "표면장력", "isCorrect": false, "rationale": "관성력/표면장력의 비는 웨버수(We)이다." },
-        { "id": "d", "text": "탄성력", "isCorrect": false, "rationale": "관성력/탄성력의 비는 마하수(M)와 관련된다." }
+        { "id": "a", "text": "점성력", "isCorrect": true, "rationale": "Re = 관성력 / 점성력." },
+        { "id": "b", "text": "중력", "isCorrect": false, "rationale": "관성력/중력은 프루드 수(Fr)이다." },
+        { "id": "c", "text": "표면장력", "isCorrect": false, "rationale": "관성력/표면장력은 웨버 수(We)이다." },
+        { "id": "d", "text": "탄성력", "isCorrect": false, "rationale": "관성력/탄성력은 마하 수(M)이다." }
       ],
-      "explanation": "Re = F_I / F_V = ρVL/μ. 점성력이 클수록 Re가 작아져 층류가 되기 쉽다.",
-      "sourceHint": "C07 p.7~8",
+      "explanation": "서술형 ②칸: '관성력과 점성력의 비' 한 줄이 핵심 채점 키워드입니다.",
+      "sourceHint": "치트시트 1 · 기출 1순위",
       "priority": "high"
     },
     {
-      "id": "b-nd-03",
+      "id": "b-re-03",
       "chapterId": "ch-nondim",
-      "prompt": "관성력과 중력의 비(√(F_I/F_G))로 정의되며, 수면파가 발생하는 자유수면 유동과 선박의 조파저항 상사에 핵심인 무차원수는 ____이다.",
-      "answer": "프루드수",
-      "aliases": ["프루드 수", "Froude number", "Fr"],
+      "prompt": "[레이놀즈수 ③의미] 원관 내 유동에서 Re < ____ 이면 점성력이 지배해 안정적인 층류, Re > 4,000 이면 난류로 구분한다.",
+      "answer": "2300",
+      "aliases": ["2,300", "2100"],
       "choices": [
-        { "id": "a", "text": "프루드수 (Fr)", "isCorrect": true, "rationale": "Fr = V / √(gL) 로 자유수면 파동과 조파저항의 지배 무차원수이다." },
-        { "id": "b", "text": "레이놀즈수 (Re)", "isCorrect": false, "rationale": "Re는 관성력과 점성력의 비로 마찰저항과 관련된다." },
-        { "id": "c", "text": "오일러수 (Eu)", "isCorrect": false, "rationale": "Eu = P / (ρV²) 로 압력력과 관성력의 비이다." },
-        { "id": "d", "text": "마하수 (M)", "isCorrect": false, "rationale": "M = V / a 로 압축성 유동의 음속 대비 속도 비이다." }
+        { "id": "a", "text": "2,300", "isCorrect": true, "rationale": "Re < 2,300 층류, 2,300~4,000 천이, Re > 4,000 난류." },
+        { "id": "b", "text": "4,000", "isCorrect": false, "rationale": "4,000은 난류 기준이다." },
+        { "id": "c", "text": "500", "isCorrect": false, "rationale": "층류 기준은 약 2,300이다." },
+        { "id": "d", "text": "10,000", "isCorrect": false, "rationale": "층류 기준은 약 2,300이다." }
       ],
-      "explanation": "C07 p.8, 18~20: Fr = V / √(gL). 자유수면 유동에서 Fr가 같아야 조파저항계수가 일치한다.",
-      "sourceHint": "C07 p.8, 18~20",
+      "explanation": "서술형 ③칸: 층류(<2,300), 천이(2,300~4,000), 난류(>4,000) 판별 기준을 쓰세요.",
+      "sourceHint": "치트시트 1 · Exp1 S7",
       "priority": "high"
     },
     {
-      "id": "b-nd-04",
+      "id": "b-fr-01",
       "chapterId": "ch-nondim",
-      "prompt": "프루드수(Fr)를 유속 V, 중력가속도 g, 특성길이 L로 나타내면 V / ____ 이다.",
-      "answer": "√(gL)",
-      "aliases": ["sqrt(gL)", "√gL", "루트gL"],
+      "prompt": "[프루드수 ①수식] 프루드 수(Fr)를 유속 V, 중력가속도 g, 특성길이 L로 나타내면 Fr = ____ 이다.",
+      "answer": "V/√(gL)",
+      "aliases": ["V/sqrt(gL)", "V/√gL", "V/루트gL"],
       "choices": [
-        { "id": "a", "text": "√(gL)", "isCorrect": true, "rationale": "F_I/F_G = V²/(gL) 의 제곱근을 취해 Fr = V/√(gL) 로 정의한다." },
-        { "id": "b", "text": "gL", "isCorrect": false, "rationale": "V²/(gL) 이 무차원이며 제곱근을 취한 것이 Fr이다." },
-        { "id": "c", "text": "√(μL)", "isCorrect": false, "rationale": "점성계수 μ는 레이놀즈수에 들어간다." },
-        { "id": "d", "text": "√(ρL)", "isCorrect": false, "rationale": "밀도 ρ는 Fr 식에서 소거된다." }
+        { "id": "a", "text": "V / √(gL)", "isCorrect": true, "rationale": "√(F_I/F_G) = √(V²/gL) = V / √(gL)." },
+        { "id": "b", "text": "V / (gL)", "isCorrect": false, "rationale": "분모에 제곱근 √ 가 반드시 필요하다." },
+        { "id": "c", "text": "ρVL / μ", "isCorrect": false, "rationale": "레이놀즈 수 수식이다." },
+        { "id": "d", "text": "fL / V", "isCorrect": false, "rationale": "스트로홀 수 수식이다." }
       ],
-      "explanation": "Fr = V / √(gL). 따라서 Fr 상사 시 실선 속도는 모형 속도의 √λ배(V_p = V_m√λ)가 된다.",
-      "sourceHint": "C07 p.8, 19~20",
+      "explanation": "서술형 ①칸: Fr = V / √(gL) (제곱근 누락 주의!).",
+      "sourceHint": "치트시트 2 · 기출 1순위",
       "priority": "high"
     },
     {
-      "id": "b-nd-05",
+      "id": "b-fr-02",
       "chapterId": "ch-nondim",
-      "prompt": "주위 압력과 증기압의 차이(P - P_v)를 동압(½ρV²)으로 나눈 값으로, 수중익·프로펠러 등의 공동현상 발생 조건을 나타내는 무차원수는 ____이다.",
-      "answer": "캐비테이션수",
-      "aliases": ["캐비테이션 수", "캐비테이션 넘버", "Cavitation number", "σ"],
+      "prompt": "[프루드수 ②힘의 비] 프루드 수는 유체 유동에서 관성력(F_I)과 ____(F_G)의 비의 제곱근으로 정의된다.",
+      "answer": "중력",
+      "aliases": ["gravitational force"],
       "choices": [
-        { "id": "a", "text": "캐비테이션수 (σ)", "isCorrect": true, "rationale": "σ = (P - P_v) / (½ρV²) 로 값이 작을수록 캐비테이션이 발생하기 쉽다." },
-        { "id": "b", "text": "압력계수 (Cp)", "isCorrect": false, "rationale": "Cp = (P - P_∞) / (½ρV²) 로 증기압 P_v가 아닌 자유류 정압 P_∞가 들어간다." },
-        { "id": "c", "text": "스트로홀수 (St)", "isCorrect": false, "rationale": "St = fL/V 로 비정상 와류방출 주파수를 나타낸다." },
-        { "id": "d", "text": "웨버수 (We)", "isCorrect": false, "rationale": "We = ρV²L/σ_s 로 표면장력 효과를 나타낸다." }
+        { "id": "a", "text": "중력", "isCorrect": true, "rationale": "Fr = √(관성력 / 중력)." },
+        { "id": "b", "text": "점성력", "isCorrect": false, "rationale": "관성력/점성력은 레이놀즈 수이다." },
+        { "id": "c", "text": "압력력", "isCorrect": false, "rationale": "압력력/관성력은 오일러 수이다." },
+        { "id": "d", "text": "표면장력", "isCorrect": false, "rationale": "관성력/표면장력은 웨버 수이다." }
       ],
-      "explanation": "C07 p.9: 캐비테이션수 σ = (P - P_v) / (½ρV²). 국소 압력이 증기압 P_v 이하로 떨어지면 기포가 발생한다.",
-      "sourceHint": "C07 p.9",
+      "explanation": "서술형 ②칸: '관성력과 중력의 비의 제곱근'이 핵심 키워드입니다.",
+      "sourceHint": "치트시트 2 · 기출 1순위",
       "priority": "high"
     },
     {
-      "id": "b-nd-06",
+      "id": "b-fr-03",
       "chapterId": "ch-nondim",
-      "prompt": "캐비테이션수 σ = (P - ____) / (½ρV²) 에서 분자의 차감 항목은 해당 온도에서 물이 기화하는 압력인 증기압이다.",
-      "answer": "Pv",
-      "aliases": ["P_v", "증기압", "vapor pressure"],
+      "prompt": "[프루드수 ③의미] 프루드 수는 수면파가 생기는 자유수면 유동과 선박의 ____ 상사에 핵심이며, Fr 상사 시 실선 속도는 V_S = V_M · √λ 가 된다.",
+      "answer": "조파저항",
+      "aliases": ["조파 저항", "파도저항", "wave resistance"],
       "choices": [
-        { "id": "a", "text": "P_v (증기압)", "isCorrect": true, "rationale": "주위 압력 P가 포화증기압 P_v에 가까워질수록 σ가 작아져 캐비테이션이 발생한다." },
-        { "id": "b", "text": "P_∞ (자유류 정압)", "isCorrect": false, "rationale": "P - P_∞ 는 압력계수 Cp의 분자이다." },
-        { "id": "c", "text": "P_0 (전압)", "isCorrect": false, "rationale": "전압은 정압과 동압의 합이다." },
-        { "id": "d", "text": "P_atm (대기압)", "isCorrect": false, "rationale": "캐비테이션 기준 압력은 대기압이 아니라 증기압 P_v이다." }
+        { "id": "a", "text": "조파저항", "isCorrect": true, "rationale": "선박이 파도를 만들며 생기는 조파저항은 중력 지배이므로 Fr를 일치시켜 상사한다." },
+        { "id": "b", "text": "마찰저항", "isCorrect": false, "rationale": "마찰저항은 점성 지배(Re)이며 ITTC 1957 식으로 보정한다." },
+        { "id": "c", "text": "캐비테이션", "isCorrect": false, "rationale": "캐비테이션은 σ가 지배한다." },
+        { "id": "d", "text": "와류방출", "isCorrect": false, "rationale": "와류방출 주기는 St가 지배한다." }
       ],
-      "explanation": "C07 p.9: σ = (Pressure - Vapor Pressure) / Dynamic pressure = (P - P_v) / (½ρV²).",
-      "sourceHint": "C07 p.9",
+      "explanation": "서술형 ③칸: '자유수면 유동·조파저항 상사'를 꼭 적으세요.",
+      "sourceHint": "치트시트 2 · C07 p.18~20",
       "priority": "high"
     },
     {
-      "id": "b-nd-07",
+      "id": "b-cav-01",
       "chapterId": "ch-nondim",
-      "prompt": "유동 내 진동·와류방출 주파수 f, 특성길이 L, 유속 V를 이용해 St = fL/V 로 정의되며, 비정상 유동의 주기적 특성을 나타내는 무차원수는 ____이다.",
-      "answer": "스트로홀수",
-      "aliases": ["스트로홀 수", "스트로할수", "Strouhal number", "St", "S"],
+      "prompt": "[캐비테이션수 ①수식] 캐비테이션 수(σ)는 주위 압력 P, 증기압 P_v, 동압 ½ρV²을 이용해 σ = ____ 로 정의한다.",
+      "answer": "(P-Pv)/(½ρV²)",
+      "aliases": ["(P-P_v)/(1/2ρV²)", "(P-Pv)/(0.5ρV²)", "(P-P_v)/(½ρV²)"],
       "choices": [
-        { "id": "a", "text": "스트로홀수 (St)", "isCorrect": true, "rationale": "St = fL/V = (특성 유동 시간)/(진동 주기) 로 와류방출 등 비정상 유동에 쓰인다." },
-        { "id": "b", "text": "오일러수 (Eu)", "isCorrect": false, "rationale": "Eu는 압력력과 관성력의 비이다." },
-        { "id": "c", "text": "프루드수 (Fr)", "isCorrect": false, "rationale": "Fr는 관성력과 중력의 비이다." },
-        { "id": "d", "text": "마하수 (M)", "isCorrect": false, "rationale": "M은 유속과 음속의 비이다." }
+        { "id": "a", "text": "(P - P_v) / (½ρV²)", "isCorrect": true, "rationale": "분자는 주위 압력과 증기압의 차, 분모는 동압 ½ρV² 이다." },
+        { "id": "b", "text": "(P - P_∞) / (½ρV²)", "isCorrect": false, "rationale": "자유류 정압 P_∞ 를 빼는 것은 압력계수 Cp이다." },
+        { "id": "c", "text": "½ρV² / (P - P_v)", "isCorrect": false, "rationale": "분자와 분모가 뒤집혀 있다." },
+        { "id": "d", "text": "fL / V", "isCorrect": false, "rationale": "스트로홀 수이다." }
       ],
-      "explanation": "C07 p.9: St = fL/V. 원주 후류의 칼만 와류방출 주파수 등을 무차원화할 때 사용한다.",
-      "sourceHint": "C07 p.9",
+      "explanation": "서술형 ①칸: σ = (P - P_v) / (½ρV²).",
+      "sourceHint": "치트시트 3 · 기출 1순위",
       "priority": "high"
     },
     {
-      "id": "b-nd-08",
+      "id": "b-cav-02",
       "chapterId": "ch-nondim",
-      "prompt": "물리 방정식에서 덧셈·뺄셈으로 연결된 모든 항은 반드시 동일한 차원을 가져야 한다는 원리를 ____(Dimensional Homogeneity)이라 한다.",
-      "answer": "차원동질성",
-      "aliases": ["차원 동질성", "Dimensional Homogeneity", "차원의 동질성"],
+      "prompt": "[캐비테이션수 ②물리량 비] 캐비테이션 수는 (주위 정압 - ____)을 유동의 동압(½ρV²)으로 나눈 무차원수이다.",
+      "answer": "증기압",
+      "aliases": ["포화증기압", "P_v", "Pv", "vapor pressure"],
       "choices": [
-        { "id": "a", "text": "차원동질성", "isCorrect": true, "rationale": "예: 베르누이 식 P + ½ρV² + ρgz = C 의 모든 항은 [m/(t²L)] 압력 차원을 갖는다." },
-        { "id": "b", "text": "기하학적 상사", "isCorrect": false, "rationale": "모형과 원형의 형상 비율이 같음을 뜻한다." },
-        { "id": "c", "text": "버킹엄 파이 정리", "isCorrect": false, "rationale": "독립 무차원수 개수를 k = n - j 로 구하는 정리이다." },
-        { "id": "d", "text": "이력현상", "isCorrect": false, "rationale": "하중 증가/감소 시 센서 출력 경로가 다른 현상이다." }
+        { "id": "a", "text": "증기압 (P_v)", "isCorrect": true, "rationale": "액체가 기화해 기포가 생기는 기준 압력이 포화증기압 P_v이다." },
+        { "id": "b", "text": "대기압", "isCorrect": false, "rationale": "증기압 P_v가 기준이다." },
+        { "id": "c", "text": "전압", "isCorrect": false, "rationale": "증기압 P_v가 기준이다." },
+        { "id": "d", "text": "중력", "isCorrect": false, "rationale": "압력 항이 들어간다." }
       ],
-      "explanation": "C07 p.5: 사과와 오렌지를 더할 수 없듯, 방정식의 모든 가산 항은 차원이 같아야 한다.",
-      "sourceHint": "C07 p.5",
+      "explanation": "서술형 ②칸: '(주위 압력 - 증기압) / 동압'으로 깔끔히 서술하세요.",
+      "sourceHint": "치트시트 3 · C07 p.9",
       "priority": "high"
     },
     {
-      "id": "b-nd-09",
+      "id": "b-cav-03",
       "chapterId": "ch-nondim",
-      "prompt": "모형시험의 3대 상사법칙은 형상 비율이 같은 기하학적 상사, 속도 분포 비율이 같은 ____ 상사, 힘의 비율이 같은 역학적 상사이다.",
-      "answer": "운동학적",
-      "aliases": ["운동학적 상사", "Kinematic", "Kinematic similarity"],
+      "prompt": "[캐비테이션수 ③의미] 유속이 빨라지거나 주위 압력이 낮아져 캐비테이션 수(σ)가 ____수록 액체 내부에 기포가 생기는 공동현상이 쉽게 발생한다.",
+      "answer": "작을",
+      "aliases": ["작아질", "낮을", "낮아질"],
       "choices": [
-        { "id": "a", "text": "운동학적 (Kinematic)", "isCorrect": true, "rationale": "기하학적(형상) → 운동학적(속도·유선) → 역학적(힘) 상사가 모두 충족되면 완전상사다." },
-        { "id": "b", "text": "열역학적 (Thermodynamic)", "isCorrect": false, "rationale": "3대 유체 상사법칙에 포함되지 않는다." },
-        { "id": "c", "text": "정역학적 (Hydrostatic)", "isCorrect": false, "rationale": "정지 유체 압력 평형 개념이다." },
-        { "id": "d", "text": "전기적 (Electrical)", "isCorrect": false, "rationale": "유체 모형시험의 상사 조건이 아니다." }
+        { "id": "a", "text": "작을수록 (낮아질수록)", "isCorrect": true, "rationale": "P가 P_v에 가까워지거나 V가 커지면 σ가 작아지고 캐비테이션이 발생한다." },
+        { "id": "b", "text": "클수록 (높아질수록)", "isCorrect": false, "rationale": "σ가 크면 압력 여유가 충분해 캐비테이션이 억제된다." },
+        { "id": "c", "text": "1에 가까울수록", "isCorrect": false, "rationale": "임계값 이하로 작아질수록 발생한다." },
+        { "id": "d", "text": "무한대에 가까울수록", "isCorrect": false, "rationale": "발생하지 않는다." }
       ],
-      "explanation": "C07 p.6: Geometric(형상) + Kinematic(속도 비례) + Dynamic(힘 비례) = Complete Similarity.",
-      "sourceHint": "C07 p.6",
+      "explanation": "서술형 ③칸: 'σ가 작아질수록 캐비테이션 발생 → 소음·진동·침식 유발'을 꼭 적으세요.",
+      "sourceHint": "치트시트 3 · 기출 1순위",
       "priority": "high"
     },
     {
-      "id": "b-nd-10",
+      "id": "b-st-01",
       "chapterId": "ch-nondim",
-      "prompt": "버킹엄 파이(Π) 정리에 따르면, 관련 물리변수의 개수가 n개이고 기본차원의 개수가 j개일 때 생성되는 독립 무차원수 Π의 개수는 k = ____ 이다.",
-      "answer": "n-j",
-      "aliases": ["n - j", "n−j"],
+      "prompt": "[스트로홀수 ①수식] 스트로홀 수(St)는 진동·와류방출 주파수 f, 특성길이 L, 유속 V를 이용해 St = ____ 로 정의한다.",
+      "answer": "fL/V",
+      "aliases": ["f*L/V", "f·L/V"],
       "choices": [
-        { "id": "a", "text": "n - j", "isCorrect": true, "rationale": "예: 자동차 항력 문제에서 n=5 (F_D, V, L, ρ, μ), j=3 (m, L, t) 이므로 k = 2개(C_D, Re)가 된다." },
-        { "id": "b", "text": "n + j", "isCorrect": false, "rationale": "기본차원 수만큼 독립 변수가 소거되므로 뺄셈이다." },
-        { "id": "c", "text": "n × j", "isCorrect": false, "rationale": "곱셈이 아니다." },
-        { "id": "d", "text": "j - n", "isCorrect": false, "rationale": "항상 변수 수 n이 기본차원 수 j보다 크거나 같다." }
+        { "id": "a", "text": "fL / V", "isCorrect": true, "rationale": "특성 유동 시간(L/V) ÷ 진동 주기(1/f) = fL/V." },
+        { "id": "b", "text": "V / (fL)", "isCorrect": false, "rationale": "분자·분모가 뒤집혀 있다." },
+        { "id": "c", "text": "V / √(gL)", "isCorrect": false, "rationale": "프루드 수 수식이다." },
+        { "id": "d", "text": "ρVL / μ", "isCorrect": false, "rationale": "레이놀즈 수 수식이다." }
       ],
-      "explanation": "C07 p.12: k = n - j. 역학 문제에서는 주로 질량(m), 길이(L), 시간(t)의 3가지 기본차원을 사용한다.",
-      "sourceHint": "C07 p.12~13",
+      "explanation": "서술형 ①칸: St = fL / V.",
+      "sourceHint": "치트시트 4 · 기출 1순위",
       "priority": "high"
     },
     {
-      "id": "b-nd-11",
+      "id": "b-st-02",
       "chapterId": "ch-nondim",
-      "prompt": "유체역학 차원해석에서 반복변수(Repeating parameters)로 가장 널리 선택되는 3가지 변수는 유속 V, 특성길이 L, 그리고 ____이다.",
-      "answer": "밀도",
-      "aliases": ["유체 밀도", "ρ", "rho"],
+      "prompt": "[스트로홀수 ②물리량 비] 스트로홀 수는 유체의 특성 유동 시간(L/V)을 진동 ____(1/f)로 나눈 무차원수이다.",
+      "answer": "주기",
+      "aliases": ["진동 주기", "진동주기", "period"],
       "choices": [
-        { "id": "a", "text": "밀도 (ρ)", "isCorrect": true, "rationale": "V[Lt⁻¹], L[L], ρ[mL⁻³] 조합은 m, L, t를 모두 포함하며 무차원 조합이 되지 않아 이상적이다." },
-        { "id": "b", "text": "점성계수 (μ)", "isCorrect": false, "rationale": "μ는 비반복변수로 두어 레이놀즈수 Π를 도출하는 데 주로 쓴다." },
-        { "id": "c", "text": "중력가속도 (g)", "isCorrect": false, "rationale": "g는 비반복변수로 두어 프루드수를 도출하는 데 주로 쓴다." },
-        { "id": "d", "text": "항력 (F_D)", "isCorrect": false, "rationale": "종속변수인 F_D는 반복변수로 선택하지 않는다." }
+        { "id": "a", "text": "주기 (1/f)", "isCorrect": true, "rationale": "(L/V) / (1/f) = fL/V." },
+        { "id": "b", "text": "주파수 (f)", "isCorrect": false, "rationale": "주파수로 나누면 L/(fV)가 되어 차원이 맞지 않는다." },
+        { "id": "c", "text": "진폭", "isCorrect": false, "rationale": "시간 비이므로 주기가 들어간다." },
+        { "id": "d", "text": "점성력", "isCorrect": false, "rationale": "힘의 비가 아니라 시간의 비이다." }
       ],
-      "explanation": "C07 p.13: V, L, ρ는 유체 흐름 문제에서 가장 현명한 반복변수 조합이다.",
-      "sourceHint": "C07 p.13",
+      "explanation": "서술형 ②칸: '특성 유동 시간 / 진동 주기'가 슬라이드 원문 표현입니다.",
+      "sourceHint": "치트시트 4 · C07 p.9",
+      "priority": "high"
+    },
+    {
+      "id": "b-st-03",
+      "chapterId": "ch-nondim",
+      "prompt": "[스트로홀수 ③의미] 스트로홀 수는 물체 후류에서 주기적으로 떨어져 나오는 ____(Vortex shedding) 같은 비정상 진동 유동의 주파수 특성을 나타낸다.",
+      "answer": "와류방출",
+      "aliases": ["와류 방출", "와류", "칼만 와류", "vortex shedding"],
+      "choices": [
+        { "id": "a", "text": "와류방출 (칼만 와류)", "isCorrect": true, "rationale": "주기적 와류방출 주파수 f를 무차원화해 구조물 공진·소음 예측에 사용한다." },
+        { "id": "b", "text": "층류 경계층", "isCorrect": false, "rationale": "정상 점성 유동 개념이다." },
+        { "id": "c", "text": "조파저항", "isCorrect": false, "rationale": "프루드 수와 관련된 개념이다." },
+        { "id": "d", "text": "열전도", "isCorrect": false, "rationale": "유동 진동과 무관하다." }
+      ],
+      "explanation": "서술형 ③칸: '비정상 유동 · 주기적 와류방출 주파수 무차원화'를 적으세요.",
+      "sourceHint": "치트시트 4 · 기출 1순위",
+      "priority": "high"
+    },
+    {
+      "id": "b-bn-01",
+      "chapterId": "ch-formula",
+      "prompt": "[베르누이 ①수식] 비압축성·비점성 정상 유선 위에서 정압 P, 동압 ____, 위치압 ρgz 의 합은 일정하다(P + ½ρV² + ρgz = C).",
+      "answer": "½ρV²",
+      "aliases": ["1/2ρV²", "0.5ρV²", "1/2*ρ*V^2"],
+      "choices": [
+        { "id": "a", "text": "½ρV²", "isCorrect": true, "rationale": "P + ½ρV² + ρgz = C. 모든 항이 압력 차원 [m/(t²L)]을 갖는다." },
+        { "id": "b", "text": "ρV", "isCorrect": false, "rationale": "속도의 제곱과 1/2이 필요하다." },
+        { "id": "c", "text": "μV/L", "isCorrect": false, "rationale": "점성 전단응력 항이다." },
+        { "id": "d", "text": "ρgV²", "isCorrect": false, "rationale": "동압에는 g가 들어가지 않는다." }
+      ],
+      "explanation": "서술형 ①칸: P + ½ρV² + ρgz = C (모든 항 압력 차원 [m/(t²L)]).",
+      "sourceHint": "치트시트 5 · C07 p.5",
+      "priority": "high"
+    },
+    {
+      "id": "b-bn-02",
+      "chapterId": "ch-formula",
+      "prompt": "[베르누이 ②피토관 원리] 피토관은 흐름이 정지한 전압(P_total)과 정압(P_static)의 차이인 동압 ΔP = ½ρV² 를 재어 유속 V = ____ 를 구한다.",
+      "answer": "√(2ΔP/ρ)",
+      "aliases": ["sqrt(2ΔP/ρ)", "루트(2ΔP/ρ)", "√(2*ΔP/ρ)"],
+      "choices": [
+        { "id": "a", "text": "√(2ΔP / ρ)", "isCorrect": true, "rationale": "ΔP = ½ρV² 를 V에 대해 풀면 V = √(2ΔP/ρ) 이다." },
+        { "id": "b", "text": "√(ΔP / 2ρ)", "isCorrect": false, "rationale": "2가 분자에 곱해져야 한다." },
+        { "id": "c", "text": "2ΔP / ρ", "isCorrect": false, "rationale": "제곱근(√)이 빠졌다." },
+        { "id": "d", "text": "ρg(h₁ - h₂)", "isCorrect": false, "rationale": "이것은 캘리브레이션 수두차 압력 ΔP 식이다." }
+      ],
+      "explanation": "서술형 ②·③칸: ΔP = ½ρV² → V = √(2ΔP/ρ) 연결이 핵심입니다.",
+      "sourceHint": "치트시트 5 · Exp2 p.2, 6",
+      "priority": "high"
+    },
+    {
+      "id": "b-bn-03",
+      "chapterId": "ch-formula",
+      "prompt": "[베르누이 ③캘리브레이션] Exp2 차압계 캘리브레이션에서는 튜브 물 높이 차로부터 기준 압력차 ΔP = ____(h₁ - h₂) 를 계산해 출력전압(mV/V)과 직선식을 구한다.",
+      "answer": "ρg",
+      "aliases": ["rho*g", "ρ·g"],
+      "choices": [
+        { "id": "a", "text": "ρg", "isCorrect": true, "rationale": "정수압 수두차 공식 ΔP = ρg(h₁ - h₂)." },
+        { "id": "b", "text": "½ρ", "isCorrect": false, "rationale": "수두차 압력은 ρgh 이다." },
+        { "id": "c", "text": "μg", "isCorrect": false, "rationale": "밀도 ρ가 들어간다." },
+        { "id": "d", "text": "g/ρ", "isCorrect": false, "rationale": "차원이 맞지 않는다." }
+      ],
+      "explanation": "Exp2 p.5: ΔP = ρg(h₁ - h₂) 로 압력과 전압(mV/V)의 선형 교정식을 얻습니다.",
+      "sourceHint": "치트시트 5 · Exp2 p.5",
       "priority": "normal"
     },
     {
-      "id": "b-ex-01",
-      "chapterId": "ch-extrap",
-      "prompt": "자유수면 유동에서 모형의 레이놀즈수(Re)와 프루드수(Fr)를 동시에 일치시키려면 모형 유체의 동점성계수 비 ν_m / ν_p = (L_m / L_p)^____ 를 만족해야 하므로 현실적으로 완전상사가 불가능하다.",
-      "answer": "3/2",
-      "aliases": ["1.5", "(3/2)"],
+      "id": "b-ft-01",
+      "chapterId": "ch-formula",
+      "prompt": "[푸리에 ①수식] 연속 푸리에 변환 식 F(ω) = ∫_{-∞}^{∞} f(t) · ____ dt 에서 시간 신호를 각주파수 ω 성분으로 분해하는 복소지수 항은 e^(-iωt) 이다.",
+      "answer": "e^(-iωt)",
+      "aliases": ["exp(-iωt)", "e^(-jωt)", "e^-iωt", "e^(-i2πft)"],
       "choices": [
-        { "id": "a", "text": "3/2 (1.5)", "isCorrect": true, "rationale": "Re 상사에서 ν_m/ν_p = (V_m/V_p)(L_m/L_p), Fr 상사에서 V_m/V_p = (L_m/L_p)^(1/2) 이므로 곱하면 (L_m/L_p)^(3/2)가 된다." },
-        { "id": "b", "text": "1/2 (0.5)", "isCorrect": false, "rationale": "1/2 제곱은 속도 비 V_m/V_p 이다." },
-        { "id": "c", "text": "2", "isCorrect": false, "rationale": "지수는 3/2이다." },
-        { "id": "d", "text": "-1", "isCorrect": false, "rationale": "음의 지수가 아니다." }
+        { "id": "a", "text": "e^(-iωt)", "isCorrect": true, "rationale": "연속식 F(ω) = ∫ f(t)e^(-iωt)dt, 이산식 X[k] = Σ x[n]e^(-i2πkn/N)." },
+        { "id": "b", "text": "e^(ωt)", "isCorrect": false, "rationale": "허수 i와 마이너스 부호가 필요하다." },
+        { "id": "c", "text": "log₁₀(ωt)", "isCorrect": false, "rationale": "푸리에 커널이 아니다." },
+        { "id": "d", "text": "1 / (iωt)", "isCorrect": false, "rationale": "푸리에 커널이 아니다." }
       ],
-      "explanation": "C07 p.20: 축척비가 1/100이면 물보다 점성이 1/1000인 유체가 필요해 불가능하다.",
-      "sourceHint": "C07 p.20",
+      "explanation": "서술형 ①칸: F(ω) = ∫_{-∞}^{∞} f(t) e^(-iωt) dt 를 통째로 바로 쓸 수 있어야 합니다.",
+      "sourceHint": "치트시트 6 · 기출 1순위",
       "priority": "high"
     },
     {
-      "id": "b-ex-02",
-      "chapterId": "ch-extrap",
-      "prompt": "ITTC 1957 모형-실선 상관곡선에서 마찰저항계수 C_F 는 0.075 / (log₁₀Re - ____)² 로 계산한다.",
+      "id": "b-ft-02",
+      "chapterId": "ch-formula",
+      "prompt": "[푸리에 ②의미·FFT] Exp3에서 하이드로폰으로 계측한 시간-압력(시계열) 데이터를 ____(주파수 스펙트럼) 데이터로 변환해 발생 신호의 주파수 피크를 확인한다.",
+      "answer": "주파수 계열",
+      "aliases": ["주파수계열", "주파수 영역", "주파수영역", "주파수"],
+      "choices": [
+        { "id": "a", "text": "주파수 계열 (주파수 영역)", "isCorrect": true, "rationale": "FFT는 시계열 신호를 주파수 영역으로 변환해 지배 주파수 피크(예: 9,000 Hz)를 찾는다." },
+        { "id": "b", "text": "공간 좌표 계열", "isCorrect": false, "rationale": "시간→주파수 변환이다." },
+        { "id": "c", "text": "무차원 저항 계열", "isCorrect": false, "rationale": "저항계측과 무관하다." },
+        { "id": "d", "text": "하중-전압 직선식", "isCorrect": false, "rationale": "로드셀 캘리브레이션이다." }
+      ],
+      "explanation": "서술형 ②·③칸: '시계열(시간-압력) → FFT → 주파수 계열(피크 확인)' 흐름을 적으세요.",
+      "sourceHint": "치트시트 6 · Exp3 p.8~9",
+      "priority": "high"
+    },
+    {
+      "id": "b-2d-01",
+      "chapterId": "ch-formula",
+      "prompt": "[2D 외삽 ①이유] 선박 모형시험에서 Re와 Fr를 동시에 만족하려면 동점성계수 비 ν_m / ν_p = (L_m / L_p)^____ 가 필요해 현실적으로 완전상사가 불가능하다.",
+      "answer": "3/2",
+      "aliases": ["1.5", "(3/2)"],
+      "choices": [
+        { "id": "a", "text": "3/2 (1.5)", "isCorrect": true, "rationale": "Re 상사와 Fr 상사를 연립하면 ν_m/ν_p = (L_m/L_p)^(3/2) 가 되어 모형 유체 교체가 불가능하다." },
+        { "id": "b", "text": "1/2 (0.5)", "isCorrect": false, "rationale": "1/2은 속도 비 V_m/V_p 이다." },
+        { "id": "c", "text": "2", "isCorrect": false, "rationale": "지수는 3/2이다." },
+        { "id": "d", "text": "1", "isCorrect": false, "rationale": "지수는 3/2이다." }
+      ],
+      "explanation": "2D 외삽법 서술의 첫 문장: 왜 완전상사가 안 되는지 (L_m/L_p)^(3/2)로 설명합니다.",
+      "sourceHint": "치트시트 7 · C07 p.20",
+      "priority": "high"
+    },
+    {
+      "id": "b-2d-02",
+      "chapterId": "ch-formula",
+      "prompt": "[2D 외삽 ②마찰식] ITTC 1957 공식에서 모형과 실선의 마찰저항계수 C_F 는 0.075 / (log₁₀Re - ____)² 로 계산한다.",
       "answer": "2",
       "aliases": ["2.0"],
       "choices": [
-        { "id": "a", "text": "2", "isCorrect": true, "rationale": "ITTC 1957 공식: C_F = 0.075 / (log₁₀Re - 2)²." },
+        { "id": "a", "text": "2", "isCorrect": true, "rationale": "C_F = 0.075 / (log₁₀Re - 2)²." },
         { "id": "b", "text": "1", "isCorrect": false, "rationale": "상수항은 2이다." },
         { "id": "c", "text": "3", "isCorrect": false, "rationale": "상수항은 2이다." },
         { "id": "d", "text": "0.5", "isCorrect": false, "rationale": "상수항은 2이다." }
       ],
-      "explanation": "C07 p.21: C_FM = 0.075/(log₁₀Re_M - 2)², C_FS = 0.075/(log₁₀Re_S - 2)².",
-      "sourceHint": "C07 p.21",
+      "explanation": "5단계 사슬 2·4단계의 핵심 공식: C_F = 0.075 / (log₁₀Re - 2)².",
+      "sourceHint": "치트시트 7 · C07 p.21",
       "priority": "high"
     },
     {
-      "id": "b-ex-03",
-      "chapterId": "ch-extrap",
-      "prompt": "ITTC 2차원 외삽법(2D method)의 핵심 가정은 프루드수 상사 조건(Fr_M = Fr_S)에서 모형과 실선의 ____(C_R)가 같다고 놓는 것이다(C_RS = C_RM).",
+      "id": "b-2d-03",
+      "chapterId": "ch-formula",
+      "prompt": "[2D 외삽 ③핵심가정] 2차원 외삽법은 모형에서 C_RM = C_TM - C_FM 을 구한 뒤, 프루드 상사 조건에서 실선과 모형의 ____가 같다고 놓는다(C_RS = C_RM).",
       "answer": "잉여저항계수",
       "aliases": ["잉여저항 계수", "잔여저항계수", "C_R", "CR"],
       "choices": [
-        { "id": "a", "text": "잉여저항계수 (C_R)", "isCorrect": true, "rationale": "2D 외삽법은 전저항을 마찰저항(C_F)과 잉여저항(C_R)으로 나누고 C_RS = C_RM 을 적용한다." },
-        { "id": "b", "text": "마찰저항계수 (C_F)", "isCorrect": false, "rationale": "C_F는 Re가 다르므로 ITTC 1957 식으로 각각 계산해 보정한다." },
-        { "id": "c", "text": "전저항계수 (C_T)", "isCorrect": false, "rationale": "C_T는 마찰저항 차이 때문에 모형과 실선이 다르다." },
-        { "id": "d", "text": "모형선상관계수 (C_A)", "isCorrect": false, "rationale": "C_A는 실선 거칠기 등을 보정하는 추가 계수이다." }
+        { "id": "a", "text": "잉여저항계수 (C_R)", "isCorrect": true, "rationale": "2D 핵심 가정: C_RS = C_RM. (참고: 3D는 형상계수 1+k를 써서 C_WS = C_WM)" },
+        { "id": "b", "text": "마찰저항계수 (C_F)", "isCorrect": false, "rationale": "C_F는 Re가 달라지므로 실선용 C_FS를 새로 계산한다." },
+        { "id": "c", "text": "전저항계수 (C_T)", "isCorrect": false, "rationale": "C_T는 모형과 실선이 다르다." },
+        { "id": "d", "text": "모형선상관계수 (C_A)", "isCorrect": false, "rationale": "C_AS는 실선에 추가로 더하는 보정항이다." }
       ],
-      "explanation": "C07 p.21: C_RM = C_TM - C_FM, 이후 C_RS = C_RM 으로 실선에 적용한다.",
-      "sourceHint": "C07 p.21",
+      "explanation": "5단계 사슬 3단계(가장 중요!): C_RM = C_TM - C_FM → C_RS = C_RM.",
+      "sourceHint": "치트시트 7 · C07 p.21",
       "priority": "high"
     },
     {
-      "id": "b-ex-04",
-      "chapterId": "ch-extrap",
-      "prompt": "모형선 전저항 R_TM 을 무차원화한 전저항계수 C_TM = R_TM / (____ ρ V_M² S_M) 이다.",
-      "answer": "1/2",
-      "aliases": ["0.5", "½"],
+      "id": "b-2d-04",
+      "chapterId": "ch-formula",
+      "prompt": "[2D 외삽 ④최종복원] 실선 전저항계수 C_TS = C_RS + ____ + C_AS 를 구한 뒤, R_TS = C_TS · (½ρV_S²S_S) 로 실선 전저항을 최종 산출한다.",
+      "answer": "CFS",
+      "aliases": ["C_FS", "실선 마찰저항계수", "마찰저항계수"],
       "choices": [
-        { "id": "a", "text": "1/2 (0.5)", "isCorrect": true, "rationale": "동압 ½ρV² 과 침수표면적 S의 곱으로 전저항 R_T를 나눈다." },
-        { "id": "b", "text": "1", "isCorrect": false, "rationale": "동압 계수 1/2이 반드시 포함된다." },
-        { "id": "c", "text": "2", "isCorrect": false, "rationale": "1/2이 맞다." },
-        { "id": "d", "text": "1/4", "isCorrect": false, "rationale": "1/2이 맞다." }
+        { "id": "a", "text": "C_FS (실선 마찰저항계수)", "isCorrect": true, "rationale": "모형에서 넘긴 C_RS에 실선 Re_S로 계산한 C_FS와 C_AS를 더해 C_TS를 구한다." },
+        { "id": "b", "text": "C_FM (모형 마찰저항계수)", "isCorrect": false, "rationale": "모형 마찰은 이미 뺐고, 실선 마찰 C_FS를 더해야 한다." },
+        { "id": "c", "text": "C_TM (모형 전저항계수)", "isCorrect": false, "rationale": "C_TM은 1단계 출발값이다." },
+        { "id": "d", "text": "C_WM (모형 조파저항계수)", "isCorrect": false, "rationale": "3D 외삽법의 기호이다." }
       ],
-      "explanation": "C07 p.21: C_TM = R_TM / (½ρV_M²S_M), 역산 시 R_TS = C_TS × (½ρV_S²S_S).",
-      "sourceHint": "C07 p.21",
+      "explanation": "5단계 사슬 완성: C_TM → C_FM 빼기 → C_RM=C_RS → C_FS 더하기 → R_TS 복원!",
+      "sourceHint": "치트시트 7 · C07 p.21",
       "priority": "high"
     },
     {
-      "id": "b-ex-05",
-      "chapterId": "ch-extrap",
-      "prompt": "2차원 외삽법에서 실선의 전저항계수 C_TS 는 잉여저항계수 C_RS, 마찰저항계수 C_FS, 그리고 모형-실선 상관계수 ____ 의 합(C_RS + C_FS + C_AS)으로 구한다.",
-      "answer": "CAS",
-      "aliases": ["C_AS", "CA", "C_A", "모형선상관계수"],
+      "id": "b-tm-01",
+      "chapterId": "ch-terms",
+      "prompt": "[핵심 용어 ①] 물리 방정식에서 덧셈·뺄셈으로 연결된 모든 항은 반드시 동일한 차원을 가져야 한다는 원리를 ____(Dimensional Homogeneity)이라 한다.",
+      "answer": "차원동질성",
+      "aliases": ["차원 동질성", "Dimensional Homogeneity", "차원의 동질성"],
       "choices": [
-        { "id": "a", "text": "C_AS (모형선 상관계수)", "isCorrect": true, "rationale": "C_TS = C_RS + C_FS + C_AS (별도 주어지지 않으면 0으로 두기도 함)." },
-        { "id": "b", "text": "C_WM (조파저항계수)", "isCorrect": false, "rationale": "C_W는 3D 외삽법에서 형상저항을 분리할 때 사용한다." },
-        { "id": "c", "text": "C_FM (모형 마찰저항계수)", "isCorrect": false, "rationale": "실선에는 C_FS를 더한다." },
-        { "id": "d", "text": "1 + k (형상계수)", "isCorrect": false, "rationale": "형상계수 (1+k)는 3D 외삽법에 사용된다." }
+        { "id": "a", "text": "차원동질성", "isCorrect": true, "rationale": "예: 베르누이 식의 모든 항은 압력 차원 [m/(t²L)]으로 동일하다." },
+        { "id": "b", "text": "버킹엄 파이 정리", "isCorrect": false, "rationale": "독립 무차원수 개수 k = n - j 를 구하는 정리이다." },
+        { "id": "c", "text": "선형성", "isCorrect": false, "rationale": "센서 입출력 직선 일치도이다." },
+        { "id": "d", "text": "이력현상", "isCorrect": false, "rationale": "하중 증가·감소 시 출력 차이이다." }
       ],
-      "explanation": "C07 p.21: 2D method에서는 C_TS = C_RS + C_FS + C_AS 이다.",
-      "sourceHint": "C07 p.21",
+      "explanation": "용어 설명 1번: 차원동질성 = 가산되는 모든 항의 차원이 동일함.",
+      "sourceHint": "치트시트 8 · C07 p.5",
       "priority": "high"
     },
     {
-      "id": "b-ex-06",
-      "chapterId": "ch-extrap",
-      "prompt": "3차원 외삽법(3D method)은 모형의 잉여저항 대신 형상영향까지 포함한 점성저항 (1+k)C_FM 을 빼서 순수 ____(C_WM)만 실선과 같다고 가정한다.",
-      "answer": "조파저항계수",
-      "aliases": ["조파저항 계수", "C_W", "C_WM", "CW"],
+      "id": "b-tm-02",
+      "chapterId": "ch-terms",
+      "prompt": "[핵심 용어 ②] 모형시험의 3대 상사법칙은 형상 비가 같은 기하학적 상사, 속도 비가 같은 ____ 상사, 힘의 비가 같은 역학적 상사이다.",
+      "answer": "운동학적",
+      "aliases": ["운동학적 상사", "Kinematic"],
       "choices": [
-        { "id": "a", "text": "조파저항계수 (C_W)", "isCorrect": true, "rationale": "3D method: C_WM = C_TM - (1+k)C_FM, C_WS = C_WM, C_TS = C_WS + (1+k)C_FS + C_AS + C_AAS." },
-        { "id": "b", "text": "마찰저항계수 (C_F)", "isCorrect": false, "rationale": "마찰저항계수는 Re에 따라 달라진다." },
-        { "id": "c", "text": "잉여저항계수 (C_R)", "isCorrect": false, "rationale": "C_R = C_RM 을 쓰는 것은 2D 외삽법이다." },
-        { "id": "d", "text": "압력계수 (Cp)", "isCorrect": false, "rationale": "선박 저항 외삽 계수가 아니다." }
+        { "id": "a", "text": "운동학적 (Kinematic)", "isCorrect": true, "rationale": "기하학적(형상) + 운동학적(속도) + 역학적(힘) = 완전상사." },
+        { "id": "b", "text": "열역학적", "isCorrect": false, "rationale": "3대 유체 상사에 포함되지 않는다." },
+        { "id": "c", "text": "정역학적", "isCorrect": false, "rationale": "정지 유체 평형 개념이다." },
+        { "id": "d", "text": "전기적", "isCorrect": false, "rationale": "유체 상사 조건이 아니다." }
       ],
-      "explanation": "C07 p.21: 2D는 C_RS = C_RM, 3D는 형상계수 (1+k)를 도입해 C_WS = C_WM 을 가정한다.",
-      "sourceHint": "C07 p.21",
-      "priority": "normal"
-    },
-    {
-      "id": "b-ex-07",
-      "chapterId": "ch-extrap",
-      "prompt": "물체를 유선형화(Streamlining)하면 침수표면적이 늘어 마찰항력은 증가하지만, 유동 박리를 억제해 ____(압력항력)을 크게 줄여 전체 항력을 최소화한다.",
-      "answer": "형상항력",
-      "aliases": ["압력항력", "압력 항력", "pressure drag", "form drag"],
-      "choices": [
-        { "id": "a", "text": "압력항력 (형상항력)", "isCorrect": true, "rationale": "F_D = F_D(friction) + F_D(pressure). 유선형화는 박리를 막아 압력항력을 급감시킨다." },
-        { "id": "b", "text": "마찰항력 (표면마찰항력)", "isCorrect": false, "rationale": "유선형화 시 표면적이 증가해 마찰항력은 오히려 증가한다." },
-        { "id": "c", "text": "양력 (Lift)", "isCorrect": false, "rationale": "유동 방향과 수직인 성분이다." },
-        { "id": "d", "text": "유도항력", "isCorrect": false, "rationale": "3차원 날개 끝 와류에 의한 항력이다." }
-      ],
-      "explanation": "C07 p.26~27: 유선형화는 압력항력을 줄이는 대신 마찰항력이 증가하며, 총항력 최소화와 구조 음향(와류방출) 개선이 목표다.",
-      "sourceHint": "C07 p.26~27",
-      "priority": "normal"
-    },
-    {
-      "id": "b-ex-08",
-      "chapterId": "ch-extrap",
-      "prompt": "Exp5 잠수함 모형(1:100)은 수중 운항체라 조파저항이 없지만, 레이놀즈수 상사를 쓰면 모형 유속이 ____배가 되어야 해 현실적으로 불가능하므로 프루드수 기반으로 실선 속도를 상사한다.",
-      "answer": "100",
-      "aliases": ["100배"],
-      "choices": [
-        { "id": "a", "text": "100", "isCorrect": true, "rationale": "축척비가 1:100이면 Re 상사 시 V_M = 100 × V_S 가 되어 회류수조에서 구현 불가능하다." },
-        { "id": "b", "text": "10", "isCorrect": false, "rationale": "10은 프루드수 상사 시 속도비 √100 = 10 이다." },
-        { "id": "c", "text": "1000", "isCorrect": false, "rationale": "속도비는 길이 비의 역수인 100배이다." },
-        { "id": "d", "text": "1", "isCorrect": false, "rationale": "길이가 축소되므로 속도가 같을 수 없다." }
-      ],
-      "explanation": "Exp5 추가자료 p.1: 잠수함은 조파저항이 없으나 Re 상사 유속(100배)이 불가능해 Fr 상사 및 2D 외삽법을 적용한다.",
-      "sourceHint": "Exp5 추가자료 p.1",
+      "explanation": "용어 설명 2번: 기하·운동·역학적 상사가 모두 충족되면 완전상사(Complete Similarity).",
+      "sourceHint": "치트시트 8 · C07 p.6",
       "priority": "high"
     },
     {
-      "id": "b-ex-09",
-      "chapterId": "ch-extrap",
-      "prompt": "Exp5 잠수함 저항계측에서 출력전압 y(mV/V)와 저항 Force x(N) 사이의 교정식 y = ax + b 에서 기울기 a 값은 ____ 이다.",
-      "answer": "0.0116",
-      "aliases": ["0.0116 mV/V/N"],
-      "choices": [
-        { "id": "a", "text": "0.0116", "isCorrect": true, "rationale": "Exp5 추가자료에 명시된 cal factor: y = 0.0116x + b." },
-        { "id": "b", "text": "0.075", "isCorrect": false, "rationale": "0.075는 ITTC 1957 마찰저항계수 공식의 분자 상수이다." },
-        { "id": "c", "text": "9.81", "isCorrect": false, "rationale": "9.81은 중력가속도이다." },
-        { "id": "d", "text": "128", "isCorrect": false, "rationale": "128은 Exp4 HX711 증폭비이다." }
-      ],
-      "explanation": "Exp5 추가자료 p.1: cal factor y = ax + b (x: Force[N], y: Output voltage[mV/V], a = 0.0116, b: Offset).",
-      "sourceHint": "Exp5 추가자료 p.1",
-      "priority": "normal"
-    },
-    {
-      "id": "b-e1-01",
-      "chapterId": "ch-exp1",
-      "prompt": "원관 내 유동에서 레이놀즈수가 약 ____ 미만일 때 유체 입자가 층을 이루며 안정적으로 흐르는 층류(Laminar flow)가 된다.",
-      "answer": "2300",
-      "aliases": ["2,300", "2100"],
-      "choices": [
-        { "id": "a", "text": "2,300", "isCorrect": true, "rationale": "일반적으로 원관 유동에서 Re < 2,300 층류, 2,300~4,000 천이, Re > 4,000 난류로 구분한다." },
-        { "id": "b", "text": "4,000", "isCorrect": false, "rationale": "Re > 4,000 은 완전 난류 영역의 기준이다." },
-        { "id": "c", "text": "10,000", "isCorrect": false, "rationale": "관내 층류 한계는 약 2,300이다." },
-        { "id": "d", "text": "500", "isCorrect": false, "rationale": "너무 작은 값이다." }
-      ],
-      "explanation": "Exp1 S7 예시에서도 Re=1967.9(층류), Re=2392.8(천이), Re=4174.3(난류)으로 구분하고 있다.",
-      "sourceHint": "Exp1 S7",
-      "priority": "high"
-    },
-    {
-      "id": "b-e1-02",
-      "chapterId": "ch-exp1",
-      "prompt": "Exp1 Reynolds 실험에서 측정된 물의 부피 V와 시간 t로 체적유량 Q = V/t 를 구한 뒤, 관의 단면적 A로 나누어 평균 ____(v = Q/A)를 산출한다.",
-      "answer": "유속",
-      "aliases": ["속도", "평균 유속", "평균유속", "velocity"],
-      "choices": [
-        { "id": "a", "text": "유속 (v)", "isCorrect": true, "rationale": "연속방정식 Q = Av 로부터 v = Q/A 를 구해 Re = vD/ν 에 대입한다." },
-        { "id": "b", "text": "동압 (ΔP)", "isCorrect": false, "rationale": "동압은 유속을 구한 뒤 ½ρv² 으로 계산한다." },
-        { "id": "c", "text": "점성계수 (μ)", "isCorrect": false, "rationale": "물성치인 점성계수는 온도에 따라 정해진다." },
-        { "id": "d", "text": "전단응력 (τ)", "isCorrect": false, "rationale": "Q/A 의 차원은 속도 [m/s]이다." }
-      ],
-      "explanation": "Exp1 S4, S8: 부피(V), 시간(t) → 유량(Q = V/t) → 유속(v = Q/A) → Re 산출 순서로 데이터를 처리한다.",
-      "sourceHint": "Exp1 S4, S8",
-      "priority": "normal"
-    },
-    {
-      "id": "b-e1-03",
-      "chapterId": "ch-exp1",
-      "prompt": "Exp1 유동관측 실험 시 잉크를 너무 많이 주입하면 잉크 자체의 ____에 의한 영향이 발생해 실제 물 유동 특성이 왜곡될 수 있다.",
-      "answer": "점성",
-      "aliases": ["점성력", "viscosity"],
-      "choices": [
-        { "id": "a", "text": "점성 (Viscosity)", "isCorrect": true, "rationale": "잉크의 점성이 물의 유동 거동을 방해하므로 적절한 소량만 주입해야 한다." },
-        { "id": "b", "text": "증기압 (Vapor pressure)", "isCorrect": false, "rationale": "상압 저속 수조 실험에서 증기압 영향은 주원인이 아니다." },
-        { "id": "c", "text": "압축성 (Compressibility)", "isCorrect": false, "rationale": "물은 비압축성 유체로 취급한다." },
-        { "id": "d", "text": "부력 (Buoyancy)", "isCorrect": false, "rationale": "슬라이드 주의사항에 명시된 원인은 점성 영향이다." }
-      ],
-      "explanation": "Exp1 S4~S5: 너무 많은 잉크 주입 시 점성에 의한 영향이 발생하며, 실험 후 잉크가 남지 않도록 충분히 출수한다.",
-      "sourceHint": "Exp1 S4~S5",
-      "priority": "normal"
-    },
-    {
-      "id": "b-e1-04",
-      "chapterId": "ch-exp1",
-      "prompt": "Exp1 실험에서 수조의 수면 높이가 변하면 유속이 달라지므로 배수 시에도 물을 계속 공급해 ____ 수위를 일정하게 유지해야 한다.",
-      "answer": "오버플로우",
-      "aliases": ["수조", "일정", "overflow"],
-      "choices": [
-        { "id": "a", "text": "오버플로우 (일정 수위)", "isCorrect": true, "rationale": "수위(위치수두)가 일정해야 밸브 개도에 따른 정상상태 유속이 유지된다." },
-        { "id": "b", "text": "최저", "isCorrect": false, "rationale": "수위가 낮아지면 유속이 계속 감소한다." },
-        { "id": "c", "text": "진공", "isCorrect": false, "rationale": "개방 수조 실험이다." },
-        { "id": "d", "text": "난류", "isCorrect": false, "rationale": "수위를 뜻하는 용어가 아니다." }
-      ],
-      "explanation": "Exp1 S4~S5: 오버플로우 수위 유지 및 수력학적 입구 길이(완전 발달 유동 구간) 고려가 핵심이다.",
-      "sourceHint": "Exp1 S4~S6",
-      "priority": "normal"
-    },
-    {
-      "id": "b-e2-01",
-      "chapterId": "ch-exp2",
-      "prompt": "비압축성·비점성 정상 유선 위에서 정압 P, 동압 ½ρV², 위치압 ρgz 의 합이 일정하다는 ____ 방정식은 피토관 유속 계측의 기본 원리이다.",
-      "answer": "베르누이",
-      "aliases": ["베르누이 방정식", "Bernoulli", "Bernoulli equation"],
-      "choices": [
-        { "id": "a", "text": "베르누이 (Bernoulli)", "isCorrect": true, "rationale": "P + ½ρV² + ρgz = Constant. 정체점(V=0)과 정압공 사이의 압력차 ΔP = ½ρV² 을 이용한다." },
-        { "id": "b", "text": "나비에-스토크스", "isCorrect": false, "rationale": "점성 항이 포함된 일반 운동방정식이다." },
-        { "id": "c", "text": "푸리에", "isCorrect": false, "rationale": "시간-주파수 영역 변환식이다." },
-        { "id": "d", "text": "후크", "isCorrect": false, "rationale": "고체 탄성 변형 법칙이다." }
-      ],
-      "explanation": "C07 p.5 및 Exp2 p.2, 6: 피토관은 정압과 전압(동압+정압)의 차이 ΔP = ½ρV² 를 계측해 유속을 구한다.",
-      "sourceHint": "C07 p.5, Exp2 p.2, 6",
-      "priority": "high"
-    },
-    {
-      "id": "b-e2-02",
-      "chapterId": "ch-exp2",
-      "prompt": "피토관으로 계측한 동압-정압 차 ΔP 와 유체 밀도 ρ 가 주어졌을 때, 유속 V 를 구하는 공식은 V = ____ 이다.",
-      "answer": "√(2ΔP/ρ)",
-      "aliases": ["sqrt(2ΔP/ρ)", "√(2*ΔP/ρ)", "루트(2ΔP/ρ)"],
-      "choices": [
-        { "id": "a", "text": "√(2ΔP/ρ)", "isCorrect": true, "rationale": "ΔP = ½ρV² 을 V에 대해 정리하면 V = √(2ΔP/ρ) 가 된다." },
-        { "id": "b", "text": "√(ΔP/2ρ)", "isCorrect": false, "rationale": "분모가 아니라 분자에 2가 곱해져야 한다." },
-        { "id": "c", "text": "2ΔP/ρ", "isCorrect": false, "rationale": "제곱근(√)이 빠졌다." },
-        { "id": "d", "text": "½ρΔP²", "isCorrect": false, "rationale": "차원이 맞지 않는다." }
-      ],
-      "explanation": "Exp2 p.6: ΔP = ½ρV² → V = √(2ΔP/ρ).",
-      "sourceHint": "Exp2 p.6",
-      "priority": "high"
-    },
-    {
-      "id": "b-e2-03",
-      "chapterId": "ch-exp2",
-      "prompt": "Exp2 차압계 캘리브레이션에서 양쪽 튜브의 물 높이 차 (h₁ - h₂) 로부터 기준 압력차 ΔP = ____ (h₁ - h₂) 를 계산한다.",
-      "answer": "ρg",
-      "aliases": ["rho*g", "ρ·g"],
-      "choices": [
-        { "id": "a", "text": "ρg", "isCorrect": true, "rationale": "정수압 수두차 공식 ΔP = ρg(h₁ - h₂), ρ = 998.3 kg/m³, g = 9.81 m/s²." },
-        { "id": "b", "text": "½ρ", "isCorrect": false, "rationale": "수두차 압력은 ρgh 이다." },
-        { "id": "c", "text": "μg", "isCorrect": false, "rationale": "점성계수 μ가 아니라 밀도 ρ를 곱한다." },
-        { "id": "d", "text": "g/ρ", "isCorrect": false, "rationale": "차원이 맞지 않는다." }
-      ],
-      "explanation": "Exp2 p.5, 8: 수두차 ΔP = ρg(h₁ - h₂) 를 입력(Pa)으로 두고 출력(mV/V)과의 선형식 y = αx + β₁ 을 구한다.",
-      "sourceHint": "Exp2 p.5, 8",
-      "priority": "high"
-    },
-    {
-      "id": "b-e2-04",
-      "chapterId": "ch-exp2",
-      "prompt": "Exp2 차압계 캘리브레이션 시 입력 물리량은 압력차 ΔP(Pa)이고, 데이터 기록계(catman)로 계측하는 출력 단위는 ____ 이다.",
-      "answer": "mV/V",
-      "aliases": ["밀리볼트퍼볼트"],
-      "choices": [
-        { "id": "a", "text": "mV/V", "isCorrect": true, "rationale": "브리지형 차압 센서의 출력 단위는 인가전압 대비 출력전압인 mV/V 이다." },
-        { "id": "b", "text": "Hz", "isCorrect": false, "rationale": "주파수 단위이다." },
-        { "id": "c", "text": "N", "isCorrect": false, "rationale": "힘(저항)의 단위이다." },
-        { "id": "d", "text": "m³/s", "isCorrect": false, "rationale": "유량의 단위이다." }
-      ],
-      "explanation": "Exp2 p.5, 8: ΔP(Pa) ↔ Output(mV/V) 선형 캘리브레이션 후, 실험 시 전압을 ΔP로 역산하고 유속을 구한다.",
-      "sourceHint": "Exp2 p.5, 8",
-      "priority": "normal"
-    },
-    {
-      "id": "b-e2-05",
-      "chapterId": "ch-exp2",
-      "prompt": "베르누이 방정식 P + ½ρV² + ρgz = C 에서 각 항이 갖는 압력의 MKS 기본차원 조합은 ____ 이다.",
-      "answer": "m/(t²L)",
-      "aliases": ["mL⁻¹t⁻²", "m/(L·t²)", "kg/(m·s²)"],
-      "choices": [
-        { "id": "a", "text": "m / (t²L)  [= mL⁻¹t⁻²]", "isCorrect": true, "rationale": "힘[mLt⁻²] / 면적[L²] = m/(t²L) 이며, ½ρV² 과 ρgz 모두 같은 차원을 갖는다." },
-        { "id": "b", "text": "mL / t²", "isCorrect": false, "rationale": "mLt⁻² 은 힘(N)의 차원이다." },
-        { "id": "c", "text": "mL² / t²", "isCorrect": false, "rationale": "mL²t⁻² 은 에너지(J)의 차원이다." },
-        { "id": "d", "text": "L / t", "isCorrect": false, "rationale": "Lt⁻¹ 은 속도의 차원이다." }
-      ],
-      "explanation": "C07 p.5: 베르누이 방정식은 차원동질성 예시로 자주 출제되며 각 항의 차원은 [m/(t²L)]이다.",
-      "sourceHint": "C07 p.5",
-      "priority": "high"
-    },
-    {
-      "id": "b-e2-06",
-      "chapterId": "ch-exp2",
-      "prompt": "Exp2 주의사항에 따르면 튜브 내부 ____ 유입으로 인한 계측 오차를 막기 위해 물을 충분히 채워야 하며, 회류수조 임펠러 최대 회전수는 250 RPM을 넘지 않는다.",
-      "answer": "공기",
-      "aliases": ["기포", "공기 유입", "air"],
-      "choices": [
-        { "id": "a", "text": "공기 (기포)", "isCorrect": true, "rationale": "튜브 내 공기 방울이 있으면 압력 전달이 왜곡되어 수두차 및 차압 오차가 발생한다." },
-        { "id": "b", "text": "잉크", "isCorrect": false, "rationale": "잉크는 Exp1 Reynolds 실험에서 사용한다." },
-        { "id": "c", "text": "분동", "isCorrect": false, "rationale": "분동은 Exp4 Load Cell 교정에 사용한다." },
-        { "id": "d", "text": "소음", "isCorrect": false, "rationale": "소음은 Exp3 수중소음계측 주의사항이다." }
-      ],
-      "explanation": "Exp2 p.7: 튜브 시선 평행 측정, 공기 유입 방지, 진동 최소화, RPM 서서히 조절(최대 250 RPM).",
-      "sourceHint": "Exp2 p.7",
-      "priority": "normal"
-    },
-    {
-      "id": "b-e3-01",
-      "chapterId": "ch-exp3",
-      "prompt": "Exp3 수중소음계측실험에서 수중 음향 신호(압력 변동)를 전기 신호로 수신·발생시키는 핵심 센서는 ____(Hydrophone)이다.",
-      "answer": "하이드로폰",
-      "aliases": ["Hydrophone", "수중청음기"],
-      "choices": [
-        { "id": "a", "text": "하이드로폰 (Hydrophone)", "isCorrect": true, "rationale": "두 개의 하이드로폰을 신호발생장치와 신호연결장치(NI)에 각각 연결해 송·수신한다." },
-        { "id": "b", "text": "피토관 (Pitot tube)", "isCorrect": false, "rationale": "피토관은 유속 계측용 압력 센서이다." },
-        { "id": "c", "text": "로드셀 (Load cell)", "isCorrect": false, "rationale": "로드셀은 하중/힘 계측 센서이다." },
-        { "id": "d", "text": "스트레인 게이지", "isCorrect": false, "rationale": "변형률 측정 소자이다." }
-      ],
-      "explanation": "Exp3 p.2~3, 6: 하이드로폰 내부 선에 강한 힘이 가해지면 단선될 수 있으므로 꼬이거나 눌리지 않게 주의한다.",
-      "sourceHint": "Exp3 p.2~3, 7",
-      "priority": "high"
-    },
-    {
-      "id": "b-e3-02",
-      "chapterId": "ch-exp3",
-      "prompt": "하이드로폰으로 계측한 시간-압력(시계열) 데이터를 주파수-진폭(주파수 계열) 스펙트럼으로 변환하여 지배 주파수를 찾는 알고리즘은 ____(Fast Fourier Transform)이다.",
-      "answer": "FFT",
-      "aliases": ["고속 푸리에 변환", "고속푸리에변환", "Fast Fourier Transform", "푸리에 변환"],
-      "choices": [
-        { "id": "a", "text": "FFT (고속 푸리에 변환)", "isCorrect": true, "rationale": "FFT를 통해 시계열 신호를 주파수 영역으로 변환하면 9,000 Hz 등 특정 발생 주파수의 피크를 확인할 수 있다." },
-        { "id": "b", "text": "ITTC 1957", "isCorrect": false, "rationale": "선박 마찰저항계수 추정 공식이다." },
-        { "id": "c", "text": "Calibration", "isCorrect": false, "rationale": "센서 입출력 관계식 보정 절차이다." },
-        { "id": "d", "text": "Zero balance", "isCorrect": false, "rationale": "계측 전 영점 조절 작업이다." }
-      ],
-      "explanation": "Exp3 p.2, 8~9: 시계열 데이터(시간[s] vs 압력[Pa]) → FFT → 주파수 계열 데이터에서 피크값 확인.",
-      "sourceHint": "Exp3 p.8~9",
-      "priority": "high"
-    },
-    {
-      "id": "b-e3-03",
-      "chapterId": "ch-exp3",
-      "prompt": "연속 푸리에 변환(CFT) 정의식 F(ω) = ∫_{-∞}^{∞} f(t) · ____ dt 에서 시간 함수를 주파수 영역으로 사상하는 복소지수 커널은 e^(-iωt) 이다.",
-      "answer": "e^(-iωt)",
-      "aliases": ["exp(-iωt)", "e^(-jωt)", "e^-iωt", "exp(-j2πft)", "e^(-i2πft)"],
-      "choices": [
-        { "id": "a", "text": "e^(-iωt)", "isCorrect": true, "rationale": "오일러 공식 e^(-iωt) = cos(ωt) - i·sin(ωt) 로 신호를 각주파수 ω 성분으로 분해한다." },
-        { "id": "b", "text": "e^(ωt)", "isCorrect": false, "rationale": "실수 지수함수는 발산하며 주파수 분해가 되지 않는다." },
-        { "id": "c", "text": "log₁₀(ωt)", "isCorrect": false, "rationale": "로그 함수는 푸리에 변환 커널이 아니다." },
-        { "id": "d", "text": "1/(ωt)", "isCorrect": false, "rationale": "푸리에 변환 커널이 아니다." }
-      ],
-      "explanation": "기출 예시 '푸리에변환 식' 핵심: 연속식 F(ω) = ∫ f(t)e^(-iωt)dt, 이산식(DFT) X[k] = Σ x[n]e^(-i2πkn/N).",
-      "sourceHint": "기출 예시 + Exp3 p.8~9",
-      "priority": "high"
-    },
-    {
-      "id": "b-e3-04",
-      "chapterId": "ch-exp3",
-      "prompt": "Exp3 실험에서는 신호를 발생시키기 전에 먼저 신호를 주지 않은 상태에서 ____(Background noise)을 계측하여 기준 잡음 수준을 파악한다.",
-      "answer": "배경소음",
-      "aliases": ["배경 소음", "Background noise"],
-      "choices": [
-        { "id": "a", "text": "배경소음", "isCorrect": true, "rationale": "Case 1(배경소음)과 Case 2(특정 주파수 신호 발생)를 비교해야 순수 신호 피크를 분리할 수 있다." },
-        { "id": "b", "text": "캐비테이션 소음", "isCorrect": false, "rationale": "특수 조건 소음이며 기본 선행 계측 항목은 배경소음이다." },
-        { "id": "c", "text": "공진 주파수", "isCorrect": false, "rationale": "신호 발생 전 측정하는 것은 주변 환경의 배경소음이다." },
-        { "id": "d", "text": "이력현상", "isCorrect": false, "rationale": "하중 센서 특성이다." }
-      ],
-      "explanation": "Exp3 p.6, 9: Case 1 배경소음 계측 후 Case 2 정해진 주파수(예: 9,000 Hz) 신호를 발생시켜 FFT 비교.",
-      "sourceHint": "Exp3 p.6, 9",
-      "priority": "normal"
-    },
-    {
-      "id": "b-e3-05",
-      "chapterId": "ch-exp3",
-      "prompt": "Exp3 결과 예시에서 9,000 Hz 정현파 신호를 발생시키고 FFT를 수행하면 주파수 스펙트럼의 ____ Hz 부근에서 뚜렷한 피크값이 확인된다.",
-      "answer": "9000",
-      "aliases": ["9,000", "9000Hz", "9,000 Hz", "9kHz"],
-      "choices": [
-        { "id": "a", "text": "9,000 Hz", "isCorrect": true, "rationale": "발생시킨 신호 주파수와 일치하는 주파수 축 위치에서 피크가 나타난다." },
-        { "id": "b", "text": "0 Hz", "isCorrect": false, "rationale": "0 Hz는 직류(DC) 성분이다." },
-        { "id": "c", "text": "50,000 Hz", "isCorrect": false, "rationale": "50 kHz는 신호발생장치의 최대 설정 가능 주파수이다." },
-        { "id": "d", "text": "250 Hz", "isCorrect": false, "rationale": "해당 예시 주파수가 아니다." }
-      ],
-      "explanation": "Exp3 p.9: Case 2. 9,000 Hz 신호 발생 → FFT 변환 → 9,000 Hz 부근 피크값 확인.",
-      "sourceHint": "Exp3 p.9",
-      "priority": "normal"
-    },
-    {
-      "id": "b-e4-01",
-      "chapterId": "ch-exp4",
-      "prompt": "Exp4 로드셀(Load Cell)은 하중이 가해질 때 변형에 따른 전기저항 변화를 감지하는 ____(Strain gauge) 기반 센서이다.",
-      "answer": "스트레인 게이지",
-      "aliases": ["스트레인게이지", "Strain gauge", "Strain gage"],
-      "choices": [
-        { "id": "a", "text": "스트레인 게이지 (Strain gauge)", "isCorrect": true, "rationale": "휘트스톤 브리지 형태의 스트레인 게이지로 하중을 미세 전압(mV/V)으로 변환한다." },
-        { "id": "b", "text": "압전 하이드로폰", "isCorrect": false, "rationale": "수중 음압 계측 센서이다." },
-        { "id": "c", "text": "피토 정압관", "isCorrect": false, "rationale": "유속 계측 센서이다." },
-        { "id": "d", "text": "열전대 (Thermocouple)", "isCorrect": false, "rationale": "온도 계측 센서이다." }
-      ],
-      "explanation": "Exp4 p.2: Strain gauge 기반 로드셀의 작동원리와 하중→전기신호 변환 과정을 다룬다.",
-      "sourceHint": "Exp4 p.2",
-      "priority": "high"
-    },
-    {
-      "id": "b-e4-02",
-      "chapterId": "ch-exp4",
-      "prompt": "Exp4에서 HX711 모듈은 로드셀의 미세 전압을 ____배 내부 증폭한 뒤 24bit ADC를 거쳐 Arduino에 Raw ADC Count(C)를 전달한다.",
-      "answer": "128",
-      "aliases": ["128배"],
-      "choices": [
-        { "id": "a", "text": "128", "isCorrect": true, "rationale": "Exp4 p.9 관계식: (V_out / V_in)[mV/V] = C / (2²⁴ × 128) × 1000." },
-        { "id": "b", "text": "24", "isCorrect": false, "rationale": "24는 ADC 비트 분해능(2²⁴)이다." },
-        { "id": "c", "text": "100", "isCorrect": false, "rationale": "증폭비는 128이다." },
-        { "id": "d", "text": "1000", "isCorrect": false, "rationale": "1000은 V/V를 mV/V로 바꾸는 단위 환산 계수이다." }
-      ],
-      "explanation": "Exp4 p.9: Load → V_out → 128× 증폭 → 24bit ADC → Raw ADC Count(C).",
-      "sourceHint": "Exp4 p.9",
-      "priority": "high"
-    },
-    {
-      "id": "b-e4-03",
-      "chapterId": "ch-exp4",
-      "prompt": "교정된 센서에서 입력 하중과 출력 신호가 이상적인 직선(y = ax + b)에 얼마나 가깝게 일치하는지를 나타내는 센서 특성은 ____(Linearity)이다.",
-      "answer": "선형성",
-      "aliases": ["Linearity", "직선성"],
-      "choices": [
-        { "id": "a", "text": "선형성 (Linearity)", "isCorrect": true, "rationale": "Calibration 직선식과의 최대 편차를 통해 센서의 선형성을 평가한다." },
-        { "id": "b", "text": "이력현상 (Hysteresis)", "isCorrect": false, "rationale": "하중 증가(Ascending)와 감소(Descending) 시 출력 차이를 뜻한다." },
-        { "id": "c", "text": "분해능 (Resolution)", "isCorrect": false, "rationale": "감지할 수 있는 최소 입력 변화량이다." },
-        { "id": "d", "text": "상사성 (Similarity)", "isCorrect": false, "rationale": "모형시험의 무차원 일치 개념이다." }
-      ],
-      "explanation": "Exp4 p.2, 8: 로드셀 교정 시 선형성(Linearity)과 이력현상(Hysteresis)을 핵심 특성으로 평가한다.",
-      "sourceHint": "Exp4 p.2, 8",
-      "priority": "high"
-    },
-    {
-      "id": "b-e4-04",
-      "chapterId": "ch-exp4",
-      "prompt": "분동을 100 g씩 올릴 때(Ascending)와 내릴 때(Descending) 동일 하중에서 출력값이 서로 다르게 나타나는 센서 오차 특성을 ____(Hysteresis)이라 한다.",
+      "id": "b-tm-03",
+      "chapterId": "ch-terms",
+      "prompt": "[핵심 용어 ③] 센서 교정 시 하중을 증가시킬 때(Ascending)와 감소시킬 때(Descending) 동일 하중에서 출력값이 서로 다르게 나타나는 오차 특성을 ____(Hysteresis)이라 한다.",
       "answer": "이력현상",
       "aliases": ["이력 현상", "히스테리시스", "Hysteresis"],
       "choices": [
-        { "id": "a", "text": "이력현상 (Hysteresis)", "isCorrect": true, "rationale": "탄성체와 게이지 접착부의 내부 마찰/잔류 변형 등으로 부하 경로에 따라 출력 차이가 생긴다." },
-        { "id": "b", "text": "선형성 (Linearity)", "isCorrect": false, "rationale": "선형성은 직선 회귀식과의 일치 정도이다." },
-        { "id": "c", "text": "차원동질성", "isCorrect": false, "rationale": "방정식 항들의 차원 일치 원리이다." },
-        { "id": "d", "text": "캐비테이션", "isCorrect": false, "rationale": "액체 내 기포 발생 현상이다." }
+        { "id": "a", "text": "이력현상 (Hysteresis)", "isCorrect": true, "rationale": "올릴 때와 내릴 때 경로가 다른 현상이다. 직선 일치도는 선형성(Linearity)." },
+        { "id": "b", "text": "선형성 (Linearity)", "isCorrect": false, "rationale": "선형성은 이상적 직선식과의 일치 정도이다." },
+        { "id": "c", "text": "차원동질성", "isCorrect": false, "rationale": "방정식 항의 차원 일치 원리이다." },
+        { "id": "d", "text": "완전상사", "isCorrect": false, "rationale": "모형시험 3대 상사 충족 상태이다." }
       ],
-      "explanation": "Exp4 p.6: 최대하중까지 증가 측정 후 분동을 하나씩 제거하며 재측정해 Ascending/Descending 결과를 비교한다.",
-      "sourceHint": "Exp4 p.6, 8",
-      "priority": "high"
-    },
-    {
-      "id": "b-e4-05",
-      "chapterId": "ch-exp4",
-      "prompt": "Exp4 로드셀 계측 시 측정 전 무부하 상태에서 ____을 수행해야 하며, 분동은 편심하중과 충격하중이 생기지 않게 접시 중앙에 천천히 올려야 한다.",
-      "answer": "영점설정",
-      "aliases": ["영점 설정", "영점조절", "Zero balance", "Tare"],
-      "choices": [
-        { "id": "a", "text": "영점설정 (Zero balance)", "isCorrect": true, "rationale": "저울접시만 올린 무부하 상태를 0 기준으로 맞춘 뒤 장치 위치를 바꾸지 않고 계측한다." },
-        { "id": "b", "text": "FFT 변환", "isCorrect": false, "rationale": "주파수 분석 기법이다." },
-        { "id": "c", "text": "2D 외삽", "isCorrect": false, "rationale": "모형선 저항을 실선으로 추정하는 기법이다." },
-        { "id": "d", "text": "잉크 주입", "isCorrect": false, "rationale": "Exp1 유동 가시화 절차이다." }
-      ],
-      "explanation": "Exp4 p.6~7: 무부하 영점설정, 편심/충격하중 방지, 출력 안정 후 기록, 정격하중 초과 금지가 핵심 주의사항이다.",
-      "sourceHint": "Exp4 p.6~7",
+      "explanation": "용어 설명 4번: 선형성(직선 일치도) vs 이력현상(증가/감소 출력 차이) 세트로 암기하세요.",
+      "sourceHint": "치트시트 8 · Exp4 p.2, 6",
       "priority": "normal"
     }
   ],
   "essayQuestions": [
     {
-      "id": "e-nd-01",
+      "id": "e-01",
       "chapterId": "ch-nondim",
-      "prompt": "[기출 1순위] 레이놀즈 수(Reynolds number, Re)의 정의, 수식, 물리적 의미 및 관내 유동에서의 영역 구분을 설명하시오.",
-      "modelAnswer": "1. 정의 및 수식: 레이놀즈 수(Re)는 유체 유동에서 '관성력(F_I)'과 '점성력(F_V)'의 비로 정의되는 무차원수이다.\n   Re = F_I / F_V = (ρV²L²) / (μVL) = ρVL / μ = VL / ν\n   (ρ: 유체 밀도, V: 특성 유속, L: 특성 길이/관 직경 D, μ: 점성계수, ν: 동점성계수)\n2. 물리적 의미: 유동을 지속·가속시키려는 관성력 대비 유동의 흐트러짐을 억제하려는 점성력의 상대적 크기를 나타낸다. Re가 작으면 점성력이 지배해 유동이 안정적이고, Re가 크면 관성력이 지배해 교란이 증폭된다.\n3. 유동 영역 구분(원관 기준): Re < 2,300이면 층류(Laminar), 2,300 ≤ Re ≤ 4,000이면 천이(Transition), Re > 4,000이면 난류(Turbulent)로 구분한다.",
-      "keywords": ["관성력", "점성력", "ρVL/μ", "VL/ν", "층류", "천이", "난류", "2300", "4000"],
-      "explanation": "사진의 기출 예시 2곳 모두 최상단에 등장한 핵심 문제입니다. 힘의 비(관성력/점성력), 수식(ρVL/μ = VL/ν), 물리적 의미, 층류·천이·난류 기준을 빠짐없이 적어야 만점입니다.",
-      "sourceHint": "기출 예시 + C07 p.8 + Exp1 S7",
+      "prompt": "[기출 1순위] 레이놀즈 수(Reynolds number, Re)를 3칸 틀(①수식 · ②힘의 비 · ③물리적 의미)로 설명하시오.",
+      "modelAnswer": "① 수식: Re = ρVL / μ = VL / ν (ρ: 밀도, V: 유속, L: 특성길이/관경, μ: 점성계수, ν: 동점성계수)\n② 힘의 비: 유체 유동에서 '관성력(F_I) / 점성력(F_V)'의 비로 정의되는 무차원수이다.\n③ 물리적 의미·적용: 유동이 층류인지 난류인지 판별한다. Re가 작으면 점성력이 지배해 안정적인 층류(원관 기준 Re < 2,300), 중간은 천이(2,300~4,000), Re가 크면 관성력이 지배해 불규칙한 난류(Re > 4,000)가 된다.",
+      "keywords": ["ρVL/μ = VL/ν", "관성력/점성력", "층류(<2300)", "천이", "난류(>4000)"],
+      "explanation": "1·2단계 빈칸(b-re-01~03)을 그대로 이어 붙인 답안입니다. 3줄만 쓰면 만점!",
+      "sourceHint": "치트시트 1 · 기출 예시 2회 중복",
       "priority": "high"
     },
     {
-      "id": "e-nd-02",
+      "id": "e-02",
       "chapterId": "ch-nondim",
-      "prompt": "[기출 1순위] 프루드 수(Froude number, Fr)의 정의, 수식, 물리적 의미 및 모형시험(선박·자유수면 유동)에서의 역할을 설명하시오.",
-      "modelAnswer": "1. 정의 및 수식: 프루드 수(Fr)는 유체 유동에서 '관성력(F_I)'과 '중력(F_G)'의 비의 제곱근으로 정의되는 무차원수이다.\n   Fr = √(F_I / F_G) = √((ρV²L²) / (ρgL³)) = V / √(gL)\n   (V: 유속, g: 중력가속도, L: 특성길이)\n2. 물리적 의미: 중력에 의해 복원력이 작용하는 자유수면(수면파) 유동에서 유속과 중력파 전파 속도의 상대적 비를 나타낸다.\n3. 모형시험에서의 역할: 선박처럼 수면파(조파저항)가 발생하는 유동에서는 모형과 실선의 Fr를 일치(Fr_m = Fr_p)시켜야 파형과 조파저항계수가 상사된다. 이에 따라 실선 속도는 V_p = V_m√(L_p/L_m) 관계로 대응된다.",
-      "keywords": ["관성력", "중력", "V/√(gL)", "자유수면", "조파저항", "상사"],
-      "explanation": "사진 기출 예시에 매번 포함된 단골 문항입니다. Fr = V/√(gL)과 '자유수면/조파저항 지배' 키워드가 반드시 들어가야 합니다.",
-      "sourceHint": "기출 예시 + C07 p.8, 18~20",
+      "prompt": "[기출 1순위] 프루드 수(Froude number, Fr)를 3칸 틀(①수식 · ②힘의 비 · ③물리적 의미)로 설명하시오.",
+      "modelAnswer": "① 수식: Fr = V / √(gL) (V: 유속, g: 중력가속도, L: 특성길이)\n② 힘의 비: 유체 유동에서 '관성력(F_I) / 중력(F_G)' 비의 제곱근(√(F_I/F_G))으로 정의되는 무차원수이다.\n③ 물리적 의미·적용: 수면파가 발생하는 자유수면 유동과 선박의 조파저항을 지배한다. 모형시험에서 Fr_M = Fr_S 로 상사하면 파형과 조파저항계수가 일치하며, 실선 속도는 V_S = V_M · √λ 로 대응된다.",
+      "keywords": ["V/√(gL)", "관성력/중력", "자유수면", "조파저항", "V_S = V_M·√λ"],
+      "explanation": "1·2단계 빈칸(b-fr-01~03)을 그대로 이어 붙인 답안입니다.",
+      "sourceHint": "치트시트 2 · 기출 예시 2회 중복",
       "priority": "high"
     },
     {
-      "id": "e-nd-03",
+      "id": "e-03",
       "chapterId": "ch-nondim",
-      "prompt": "[기출 1순위] 캐비테이션 수(Cavitation number, σ)의 정의, 수식, 물리적 의미 및 발생 조건을 설명하시오.",
-      "modelAnswer": "1. 정의 및 수식: 캐비테이션 수(σ)는 주위 압력과 유체의 포화증기압 차이를 유동의 동압으로 나눈 무차원수이다.\n   σ = (P - P_v) / (½ρV²)\n   (P: 주위 기준 정압, P_v: 해당 온도에서의 유체 증기압, ρ: 밀도, V: 특성 유속)\n2. 물리적 의미: 유동에서 압력 강하로 인해 액체가 기화하는 공동현상(Cavitation)이 발생하기까지 얼마나 여유가 있는지를 나타내는 지표이다.\n3. 발생 조건: 유속 V가 증가해 동압이 커지거나 주위 압력 P가 낮아져 국소 압력이 증기압 P_v 이하로 떨어질수록 σ 값이 작아지며, 특정 임계값 이하가 되면 기포(공동)가 발생해 소음·진동·침식·성능 저하를 유발한다.",
-      "keywords": ["P - P_v", "½ρV²", "증기압", "동압", "공동현상", "압력 강하"],
-      "explanation": "사진 기출 예시 2곳 모두에 등장한 문항입니다. 수식 분자(P - P_v)와 분모(½ρV²), 그리고 σ가 작아질수록 캐비테이션이 발생하기 쉽다는 방향성을 정확히 서술하세요.",
-      "sourceHint": "기출 예시 + C07 p.9",
+      "prompt": "[기출 1순위] 캐비테이션 수(Cavitation number, σ)를 3칸 틀(①수식 · ②물리량 비 · ③물리적 의미)로 설명하시오.",
+      "modelAnswer": "① 수식: σ = (P - P_v) / (½ρV²) (P: 주위 정압, P_v: 포화증기압, ½ρV²: 동압)\n② 물리량 비: 주위 압력과 증기압의 차이(P - P_v)를 유동의 동압(½ρV²)으로 나눈 무차원수이다.\n③ 물리적 의미·적용: 공동현상(캐비테이션) 발생 가능성을 나타낸다. 유속 V가 빨라지거나 주위 압력 P가 낮아져 σ가 작아질수록 국소 압력이 증기압 이하로 떨어져 기포가 쉽게 발생하며 소음·진동·침식을 유발한다.",
+      "keywords": ["(P-P_v)/(½ρV²)", "증기압", "동압", "σ 작을수록 발생", "공동현상"],
+      "explanation": "1·2단계 빈칸(b-cav-01~03)을 그대로 이어 붙인 답안입니다.",
+      "sourceHint": "치트시트 3 · 기출 예시 2회 중복",
       "priority": "high"
     },
     {
-      "id": "e-nd-04",
+      "id": "e-04",
       "chapterId": "ch-nondim",
-      "prompt": "[기출 1순위] 스트로홀 수(Strouhal number, St)의 정의, 수식 및 물리적 의미를 설명하시오.",
-      "modelAnswer": "1. 정의 및 수식: 스트로홀 수(St)는 유체의 특성 유동 시간(t_flow = L/V)을 진동 주기(T = 1/f)로 나눈, 비정상(Unsteady) 진동 유동을 나타내는 무차원수이다.\n   St = fL / V\n   (f: 와류 방출 또는 진동 주파수, L: 특성길이, V: 유속)\n2. 물리적 의미: 물체 주위 유동이 박리되면서 주기적으로 발생하는 와류(예: 칼만 와류열)의 방출 주파수 f를 유속 V와 물체 크기 L로 무차원화한 값이다.\n3. 활용: 구조물의 공진(와류유기진동, VIV) 및 유동 소음 주파수 예측 시 모형과 실선 사이의 시간적·주기적 상사 조건으로 사용된다.",
-      "keywords": ["fL/V", "진동 주파수", "와류", "비정상", "특성 유동 시간", "주기"],
-      "explanation": "사진 기출 예시에 2회 모두 출제된 문항입니다. St = fL/V 수식과 '특성 시간 / 진동 주기' 및 '주기적 와류 방출' 의미를 적으면 됩니다.",
-      "sourceHint": "기출 예시 + C07 p.9",
+      "prompt": "[기출 1순위] 스트로홀 수(Strouhal number, St)를 3칸 틀(①수식 · ②물리량 비 · ③물리적 의미)로 설명하시오.",
+      "modelAnswer": "① 수식: St = fL / V (f: 와류방출·진동 주파수, L: 특성길이, V: 유속)\n② 물리량 비: 유체의 특성 유동 시간(L/V)을 진동 주기(1/f)로 나눈 무차원수이다.\n③ 물리적 의미·적용: 물체 후류에서 주기적으로 떨어져 나오는 와류방출(칼만 와류 등) 같은 비정상 진동 유동의 주파수 특성을 무차원화해 나타내며, 구조물 공진 및 유동소음 예측에 사용한다.",
+      "keywords": ["fL/V", "특성 유동 시간/진동 주기", "와류방출", "비정상 유동", "공진"],
+      "explanation": "1·2단계 빈칸(b-st-01~03)을 그대로 이어 붙인 답안입니다.",
+      "sourceHint": "치트시트 4 · 기출 예시 2회 중복",
       "priority": "high"
     },
     {
-      "id": "e-nd-05",
-      "chapterId": "ch-nondim",
-      "prompt": "[용어 설명] (1) 차원동질성, (2) 3대 상사법칙(기하·운동·역학적 상사), (3) 버킹엄 파이(Π) 정리를 각각 간략히 설명하시오.",
-      "modelAnswer": "1. 차원동질성(Dimensional Homogeneity): 물리 방정식에서 덧셈·뺄셈으로 연결된 모든 항은 반드시 동일한 차원을 가져야 한다는 원리이다. (예: 베르누이 식의 P, ½ρV², ρgz 모두 압력 차원 [m/(t²L)]을 가짐)\n2. 3대 상사법칙: 모형시험 결과를 원형(실선)에 적용하기 위한 조건으로, ① 기하학적 상사(모든 치수 축척비 동일), ② 운동학적 상사(대응점의 속도 방향·크기 비례), ③ 역학적 상사(대응하는 모든 힘의 비율 일정)가 모두 충족될 때 완전상사(Complete Similarity)라 한다.\n3. 버킹엄 파이(Π) 정리: 물리 현상에 관여하는 변수 개수가 n개이고 기본차원(예: m, L, t)이 j개일 때, 현상을 지배하는 독립 무차원수 Π의 개수는 k = n - j 개로 축소된다는 정리이다.",
-      "keywords": ["차원동질성", "기하학적 상사", "운동학적 상사", "역학적 상사", "완전상사", "k = n - j", "버킹엄"],
-      "explanation": "사진의 '1장에 용어 설명하기' 유형에 대응하는 C07 기초 핵심 용어 3종 세트입니다.",
-      "sourceHint": "기출 예시 + C07 p.4~6, 12",
+      "id": "e-05",
+      "chapterId": "ch-formula",
+      "prompt": "[기출 1순위] 베르누이 방정식을 쓰고, 피토관으로 유속 V를 계측하는 원리를 3칸 틀로 설명하시오.",
+      "modelAnswer": "① 수식 및 차원: P + ½ρV² + ρgz = Constant (비압축성·비점성 정상 유선). 정압(P)·동압(½ρV²)·위치압(ρgz) 모두 압력 차원 [m/(t²L)]을 가져 차원동질성을 만족한다.\n② 피토관 원리: 흐름이 정지하는 정체점의 전압(P_total)과 측면 정압공의 정압(P_static) 차이를 차압계로 측정하면 동압 ΔP = ½ρV² 이 된다.\n③ 유속 산출: ΔP = ½ρV² 로부터 V = √(2ΔP/ρ) 를 구한다. 사전에 튜브 수두차 ΔP = ρg(h₁ - h₂)와 출력전압(mV/V)의 선형 캘리브레이션 식을 구해 전압을 ΔP로 환산한다.",
+      "keywords": ["P + ½ρV² + ρgz = C", "[m/(t²L)]", "ΔP = ½ρV²", "V = √(2ΔP/ρ)", "ΔP = ρg(h₁-h₂)"],
+      "explanation": "1·2단계 빈칸(b-bn-01~03)을 그대로 이어 붙인 답안입니다.",
+      "sourceHint": "치트시트 5 · 기출 예시",
       "priority": "high"
     },
     {
-      "id": "e-ex-01",
-      "chapterId": "ch-extrap",
-      "prompt": "[기출 1순위] 선박 모형시험에서 Re와 Fr의 완전상사가 불가능한 이유를 증명하고, 이를 해결하는 ITTC 1957 2차원 외삽법의 절차와 수식을 서술하시오.",
-      "modelAnswer": "1. 완전상사 불가 증명:\n   - 레이놀즈 상사(Re_m = Re_p): V_m L_m / ν_m = V_p L_p / ν_p → V_m / V_p = (ν_m / ν_p)(L_p / L_m)\n   - 프루드 상사(Fr_m = Fr_p): V_m / √(gL_m) = V_p / √(gL_p) → V_m / V_p = (L_m / L_p)^(1/2)\n   - 두 식을 연립하면 ν_m / ν_p = (L_m / L_p)^(3/2) 가 되어야 한다. 축척비가 1/100이면 물보다 점성이 1/1000인 유체가 필요하므로 현실적으로 불가능하다.\n2. ITTC 1957 2차원 외삽법 절차:\n   ① Fr 상사 속도(V_M = V_S / √λ)로 모형 전저항 R_TM 을 계측해 전저항계수 산출: C_TM = R_TM / (½ρV_M²S_M)\n   ② 모형 마찰저항계수 계산(ITTC 1957): C_FM = 0.075 / (log₁₀Re_M - 2)²\n   ③ 모형 잉여저항계수 분리 및 실선 전이(2D 가정): C_RM = C_TM - C_FM, C_RS = C_RM\n   ④ 실선 마찰저항계수 계산: C_FS = 0.075 / (log₁₀Re_S - 2)²\n   ⑤ 실선 전저항계수 및 전저항 산출: C_TS = C_RS + C_FS + C_AS, R_TS = C_TS × (½ρV_S²S_S)",
-      "keywords": ["(L_m/L_p)^(3/2)", "C_TM = R_TM/(½ρV_M²S_M)", "0.075/(log₁₀Re-2)²", "C_RS = C_RM", "C_TS = C_RS + C_FS + C_AS"],
-      "explanation": "사진의 '2차원 외삽법 설명, 문풀'에 직결되는 최고 중요도 서술 문항입니다. 5단계 수식 흐름을 손으로 바로 쓸 수 있어야 합니다.",
-      "sourceHint": "기출 예시 + C07 p.20~21",
+      "id": "e-06",
+      "chapterId": "ch-formula",
+      "prompt": "[기출 1순위] 푸리에 변환 식을 쓰고, 수중소음계측(Exp3)에서 FFT의 물리적 의미를 설명하시오.",
+      "modelAnswer": "① 연속 푸리에 변환 식(CFT): F(ω) = ∫_{-∞}^{∞} f(t) · e^(-iωt) dt\n② 이산 푸리에 변환 식(DFT/FFT 기반): X[k] = Σ_{n=0}^{N-1} x[n] · e^(-i2πkn/N)\n③ 물리적 의미·실험 적용: 시간 영역의 신호 f(t)를 주파수 영역의 스펙트럼 F(ω)로 분해하는 변환이다. Exp3에서는 하이드로폰으로 측정한 시계열 압력[Pa] 데이터를 FFT로 주파수 계열로 변환해, 배경소음과 비교하여 발생 신호 주파수(예: 9,000 Hz)의 피크를 확인한다.",
+      "keywords": ["∫ f(t)e^(-iωt)dt", "Σ x[n]e^(-i2πkn/N)", "시간→주파수", "하이드로폰", "주파수 피크"],
+      "explanation": "1·2단계 빈칸(b-ft-01~02)을 그대로 이어 붙인 답안입니다. 연속식 1줄만 정확히 외워도 핵심 점수 확보!",
+      "sourceHint": "치트시트 6 · 기출 예시",
       "priority": "high"
     },
     {
-      "id": "e-ex-02",
-      "chapterId": "ch-extrap",
-      "prompt": "[기출 문풀 1] Exp5 잠수함 모형(L_M = 0.75 m, S_M = 0.34 m²)을 유속 V_M = 0.5 m/s에서 시험하여 전저항 R_TM = 0.25 N을 얻었다. 축척비 λ = 10인 실선(L_S = 7.5 m, S_S = 33.5 m²)의 전저항 R_TS를 ITTC 1957 2차원 외삽법으로 구하시오. (단, ρ = 1000 kg/m³, ν = 1.0 × 10⁻⁶ m²/s, C_AS = 0)",
-      "modelAnswer": "1. 모형 Re 및 전저항계수:\n   - Re_M = V_M·L_M / ν = (0.5 × 0.75) / 10⁻⁶ = 3.75 × 10⁵\n   - C_TM = R_TM / (½ρV_M²S_M) = 0.25 / (0.5 × 1000 × 0.5² × 0.34) = 0.25 / 42.5 ≈ 0.005882\n2. 모형 마찰저항계수 및 잉여저항계수:\n   - C_FM = 0.075 / (log₁₀(3.75×10⁵) - 2)² = 0.075 / (5.5740 - 2)² ≈ 0.005871\n   - C_RS = C_RM = C_TM - C_FM = 0.005882 - 0.005871 = 0.000011\n3. 실선 속도(Fr 상사) 및 Re_S:\n   - V_S = V_M × √λ = 0.5 × √10 ≈ 1.581 m/s\n   - Re_S = V_S·L_S / ν = (1.5811 × 7.5) / 10⁻⁶ ≈ 1.186 × 10⁷\n4. 실선 마찰저항계수 및 전저항:\n   - C_FS = 0.075 / (log₁₀(1.186×10⁷) - 2)² = 0.075 / (7.0740 - 2)² ≈ 0.002913\n   - C_TS = C_RS + C_FS + C_AS = 0.000011 + 0.002913 + 0 = 0.002924\n   - R_TS = C_TS × (½ρV_S²S_S) = 0.002924 × 0.5 × 1000 × (1.5811)² × 33.5 ≈ 122.44 N",
-      "keywords": ["3.75×10⁵", "0.005882", "0.005871", "1.581 m/s", "0.002913", "122.44 N"],
-      "explanation": "Exp5 p.10 실제 모형 제원(L=0.75m, S=0.34m² / L=7.5m, S=33.5m²)을 그대로 반영한 2차원 외삽법 실전 계산 문제입니다. 계산 순서(Re_M → C_TM → C_FM → C_RM=C_RS → V_S → Re_S → C_FS → C_TS → R_TS)를 익히세요.",
-      "sourceHint": "기출 예시 + C07 p.21 + Exp5 p.10",
+      "id": "e-07",
+      "chapterId": "ch-formula",
+      "prompt": "[기출 1순위] ITTC 1957 2차원 외삽법이 필요한 이유와 5단계 절차를 쓰고, 초간단 예시(C_TM=0.005, C_FM=0.003, C_FS=0.002, C_AS=0)로 C_TS를 구하시오.",
+      "modelAnswer": "0. 필요 이유: 선박 모형시험에서 Re와 Fr를 동시에 만족하려면 ν_m/ν_p = (L_m/L_p)^(3/2) 가 필요해 현실적으로 완전상사가 불가능하다. 따라서 Fr 상사만 맞춰 실험하고 마찰저항만 공식으로 보정한다.\n1. 5단계 절차:\n   ① 모형 전저항계수: C_TM = R_TM / (½ρV_M²S_M)  (Fr 상사 속도 V_M = V_S / √λ)\n   ② 모형 마찰저항계수(ITTC 1957): C_FM = 0.075 / (log₁₀Re_M - 2)²\n   ③ 잉여저항 분리 및 실선 전이(2D 핵심): C_RM = C_TM - C_FM  →  C_RS = C_RM\n   ④ 실선 마찰저항계수: C_FS = 0.075 / (log₁₀Re_S - 2)²\n   ⑤ 실선 전저항계수 및 전저항: C_TS = C_RS + C_FS + C_AS  →  R_TS = C_TS · (½ρV_S²S_S)\n2. 암산 예시 풀이:\n   - C_RM = C_TM - C_FM = 0.005 - 0.003 = 0.002 → C_RS = 0.002\n   - C_TS = C_RS + C_FS + C_AS = 0.002 + 0.002 + 0 = 0.004",
+      "keywords": ["(L_m/L_p)^(3/2)", "C_TM = R_TM/(½ρV_M²S_M)", "0.075/(log₁₀Re-2)²", "C_RS = C_RM", "C_TS = C_RS + C_FS + C_AS", "0.004"],
+      "explanation": "복잡한 로그 계산 대신 5단계 화살표 흐름과 '빼고(C_RM) → 넘기고(C_RS=C_RM) → 더한다(C_TS)' 구조만 완벽히 익히면 어떤 숫자가 나와도 바로 풀립니다.",
+      "sourceHint": "치트시트 7 · 기출 예시 '2차원 외삽법 설명, 문풀'",
       "priority": "high"
     },
     {
-      "id": "e-ex-03",
-      "chapterId": "ch-extrap",
-      "prompt": "[기출 문풀 2] C07 자동차 풍동시험 예제: 길이 L_p = 5 m, 정면면적 A_p = 4 m², 주행속도 V_p = 25 m/s인 실차의 항력을 1/5 축척 모형으로 측정하려 한다. (1) 동일 공기(ν_m = ν_p)에서 Re 상사를 만족하는 풍동 유속 V_m과, (2) 모형 항력계수 C_Dm = 0.25일 때 실차 항력 F_Dp를 구하시오. (ρ = 1.0 kg/m³)",
-      "modelAnswer": "1. 풍동 유속 V_m (레이놀즈 수 상사):\n   - Re_m = Re_p 이고 ν_m = ν_p 이므로 V_m·L_m = V_p·L_p\n   - V_m = V_p × (L_p / L_m) = 25 × 5 = 125 m/s\n2. 실차 항력 F_Dp (역학적 상사):\n   - Re가 일치하면 항력계수도 일치하므로 C_Dp = C_Dm = 0.25\n   - F_Dp = C_Dp × (½ρV_p²A_p) = 0.25 × (0.5 × 1.0 × 25² × 4) = 0.25 × 1250 = 312.5 N",
-      "keywords": ["Re_m = Re_p", "125 m/s", "C_Dp = C_Dm", "312.5 N"],
-      "explanation": "C07 p.15~16에 수록된 공식 예제입니다. 자유수면이 없는 풍동/수중 시험에서는 Re 상사를 직접 적용해 V_m = V_p(L_p/L_m)로 구합니다.",
-      "sourceHint": "C07 p.15~16",
+      "id": "e-08",
+      "chapterId": "ch-terms",
+      "prompt": "[용어 설명] (1) 차원동질성, (2) 3대 상사법칙, (3) 버킹엄 파이(Π) 정리, (4) 선형성과 이력현상을 각각 1~2줄로 설명하시오.",
+      "modelAnswer": "1. 차원동질성: 방정식에서 덧셈·뺄셈으로 연결된 모든 항은 반드시 동일한 차원을 가져야 한다는 원리이다.\n2. 3대 상사법칙: 기하학적 상사(형상·치수 비 동일), 운동학적 상사(속도 비례), 역학적 상사(힘의 비 일정)이며 셋을 모두 만족할 때 완전상사라 한다.\n3. 버킹엄 파이(Π) 정리: 관련 물리변수가 n개, 기본차원(m, L, t 등)이 j개일 때 독립 무차원수 Π의 개수는 k = n - j 개이다.\n4. 선형성 & 이력현상: 선형성(Linearity)은 센서 입출력이 이상적 직선에 가까운 정도이고, 이력현상(Hysteresis)은 하중을 올릴 때(Ascending)와 내릴 때(Descending) 동일 하중에서 출력이 다르게 나타나는 특성이다.",
+      "keywords": ["차원동질성", "기하·운동·역학적 상사", "k = n - j", "선형성", "이력현상"],
+      "explanation": "기출 예시 '1장에 용어 설명하기'에 대비하는 핵심 기초 용어 4종 세트입니다.",
+      "sourceHint": "치트시트 8 · 기출 예시",
       "priority": "high"
-    },
-    {
-      "id": "e-ex-04",
-      "chapterId": "ch-extrap",
-      "prompt": "마찰항력과 압력항력의 차이 및 유선형화(Streamlining)의 원리를 설명하고, Exp5 잠수함 실험에서 조파저항이 없음에도 프루드수 상사를 적용하는 이유를 서술하시오.",
-      "modelAnswer": "1. 마찰항력과 압력항력: 총 항력 F_D = F_D(friction) + F_D(pressure) 로 구성된다. 마찰항력은 표면 전단응력에 의해, 압력항력(형상항력)은 물체 전후면 압력차 및 유동 박리에 의해 발생한다.\n2. 유선형화(Streamlining): 물체를 유선형으로 설계하면 표면적이 커져 마찰항력은 다소 증가하지만, 유동 박리를 억제하여 압력항력을 대폭 감소시켜 총 항력(F_D)을 최소화하고 와류 방출에 의한 구조 음향 진동도 개선한다.\n3. 잠수함 Exp5 프루드 상사 이유: 잠수함은 수중 운항이라 조파저항이 없지만, 1:100 축척 모형에서 Re 상사를 적용하면 모형 유속이 실선의 100배가 되어 회류수조에서 실험이 불가능하다. 따라서 실선 속도는 프루드수(Fr) 기반으로 상사하고 2D 외삽법으로 저항을 추정한다.",
-      "keywords": ["마찰항력", "압력항력", "유동 박리", "100배", "프루드수", "2D 외삽법"],
-      "explanation": "C07 p.26~27과 Exp5 추가자료 p.1의 핵심 내용을 연결한 문제입니다.",
-      "sourceHint": "C07 p.26~27, Exp5 추가자료 p.1",
-      "priority": "normal"
-    },
-    {
-      "id": "e-e1-01",
-      "chapterId": "ch-exp1",
-      "prompt": "Exp1 유동관측(Reynolds) 실험에서 유량과 유속을 산출해 레이놀즈수를 구하는 절차와, 정확한 관측을 위한 핵심 주의사항 3가지를 서술하시오.",
-      "modelAnswer": "1. 데이터 처리 절차: 일정 시간 t 동안 출수된 물의 부피 V를 측정해 체적유량 Q = V/t 를 구하고, 관 단면적 A = πD²/4 로 나누어 평균 유속 v = Q/A 를 산출한 뒤 Re = vD/ν 에 대입해 층류·천이·난류를 판별한다.\n2. 핵심 주의사항:\n   - ① 잉크의 점성 영향으로 유동이 왜곡되지 않도록 적절한 소량만 중앙부에 주입한다.\n   - ② 수조의 수면 높이에 따라 유속이 달라지므로 배수 중에도 물을 계속 공급해 오버플로우 수위를 일정하게 유지한다.\n   - ③ 수력학적 입구 길이를 고려해 완전발달 유동 구간에서 관과 같은 눈높이로 관찰한다.",
-      "keywords": ["Q = V/t", "v = Q/A", "잉크 점성", "일정 수위", "오버플로우", "입구 길이"],
-      "explanation": "Exp1 S4~S8 핵심 절차 및 주의사항 요약 문항입니다.",
-      "sourceHint": "Exp1 S4~S8",
-      "priority": "normal"
-    },
-    {
-      "id": "e-e2-01",
-      "chapterId": "ch-exp2",
-      "prompt": "[기출 1순위] 베르누이 방정식의 수식·차원동질성을 쓰고, Exp2에서 피토관과 차압계 캘리브레이션을 통해 유속을 계측하는 원리를 설명하시오.",
-      "modelAnswer": "1. 베르누이 방정식 및 차원동질성:\n   - P + ½ρV² + ρgz = Constant (비압축성·비점성 정상 유선)\n   - 세 항(정압 P, 동압 ½ρV², 위치압 ρgz) 모두 압력 차원 [m/(t²L)]을 가져 차원동질성을 만족한다.\n2. 차압계 캘리브레이션: 양쪽 튜브 물 높이 차로부터 기준 압력차 ΔP = ρg(h₁ - h₂) 를 계산하고, catman으로 출력전압(mV/V)을 계측해 선형 관계식(y = αx + β₁)을 도출한다.\n3. 유속 계측 원리: 피토관의 전압과 정압의 차이(동압) ΔP = ½ρV² 을 캘리브레이션 식에 대입해 전압으로부터 ΔP를 구한 뒤, V = √(2ΔP/ρ) 로 유속을 산출한다.",
-      "keywords": ["P + ½ρV² + ρgz = C", "m/(t²L)", "ΔP = ρg(h₁-h₂)", "mV/V", "V = √(2ΔP/ρ)"],
-      "explanation": "사진 기출 예시의 '베르누이'와 Exp2 피토관 실험 목표 전체를 통합한 고득점 대비 문항입니다.",
-      "sourceHint": "기출 예시 + C07 p.5 + Exp2 p.2, 5~6",
-      "priority": "high"
-    },
-    {
-      "id": "e-e3-01",
-      "chapterId": "ch-exp3",
-      "prompt": "[기출 1순위] 푸리에 변환 식(연속 또는 이산)을 쓰고, Exp3 수중소음계측실험에서 하이드로폰과 FFT를 이용해 소음을 분석하는 과정을 설명하시오.",
-      "modelAnswer": "1. 푸리에 변환 식:\n   - 연속 푸리에 변환(CFT): F(ω) = ∫_{-∞}^{∞} f(t) e^(-iωt) dt\n   - 이산 푸리에 변환(DFT/FFT): X[k] = Σ_{n=0}^{N-1} x[n] e^(-i2πkn/N)\n   - 의미: 시간 영역의 신호 f(t)를 주파수 영역의 진폭·위상 스펙트럼 F(ω)로 분해한다.\n2. Exp3 수중소음 분석 과정:\n   - ① 두 하이드로폰을 신호발생장치와 신호연결장치(NI)에 연결해 수조에 설치한다.\n   - ② 신호를 주지 않은 상태에서 배경소음을 먼저 계측한다.\n   - ③ 특정 주파수(예: 9,000 Hz) 및 진폭의 신호를 발생시켜 시계열 압력[Pa] 데이터를 저장한다.\n   - ④ FFT 코드를 통해 시계열 데이터를 주파수 계열로 변환하고, 배경소음과 비교해 9,000 Hz 부근의 피크값을 확인한다.",
-      "keywords": ["∫ f(t)e^(-iωt)dt", "Σ x[n]e^(-i2πkn/N)", "하이드로폰", "배경소음", "시계열", "주파수 계열", "피크"],
-      "explanation": "사진 기출 예시 '푸리에변환 식'에 직결되는 문항입니다. 연속식 F(ω) = ∫ f(t)e^(-iωt)dt 와 시계열→주파수 변환 의미를 확실히 암기하세요.",
-      "sourceHint": "기출 예시 + Exp3 p.2, 6, 8~9",
-      "priority": "high"
-    },
-    {
-      "id": "e-e4-01",
-      "chapterId": "ch-exp4",
-      "prompt": "Exp4 Load Cell 교정실험에서 신호변환 과정과 주요 관계식(128, 2²⁴)을 쓰고, 교정 시 평가하는 선형성(Linearity) 및 이력현상(Hysteresis)을 설명하시오.",
-      "modelAnswer": "1. 신호변환 과정: Load(하중) → 로드셀 출력전압(V_out) → HX711 128배 증폭 → 24bit ADC 변환 → Arduino Raw ADC Count(C).\n2. 주요 관계식: (V_out / V_in)[mV/V] = C / (2²⁴ × 128) × 1000\n3. 센서 특성 평가:\n   - 선형성(Linearity): 하중과 출력 신호 사이의 Calibration 직선 회귀식으로부터 실제 측정값이 얼마나 직선에 가깝게 일치하는지를 나타내는 특성이다.\n   - 이력현상(Hysteresis): 분동을 100 g씩 증가시킬 때(Ascending)와 제거할 때(Descending) 동일 하중에서 출력값이 달라지는 오차 특성이다.",
-      "keywords": ["128", "2²⁴", "Raw ADC Count", "선형성", "이력현상", "Ascending", "Descending"],
-      "explanation": "Exp4 p.2, 6, 9의 핵심 원리 및 관계식을 정리한 문항입니다.",
-      "sourceHint": "Exp4 p.2, 6, 9",
-      "priority": "normal"
     }
   ]
 }
