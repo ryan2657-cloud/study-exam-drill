@@ -142,6 +142,28 @@ export function normalizeSubjectData(raw) {
         }))
     : [];
 
+  const formulaBlocks = Array.isArray(raw.formulaBlocks)
+    ? raw.formulaBlocks
+        .filter((q) => isPlainObject(q) && typeof q.id === 'string' && q.id.trim())
+        .map((q) => ({
+          id: q.id.trim(),
+          chapterId: typeof q.chapterId === 'string' ? q.chapterId.trim() : '',
+          title: typeof q.title === 'string' ? q.title.trim() : '',
+          prompt: typeof q.prompt === 'string' ? q.prompt.trim() : '',
+          prefix: typeof q.prefix === 'string' ? q.prefix.trim() : '',
+          answerBlocks: Array.isArray(q.answerBlocks)
+            ? q.answerBlocks.filter((b) => typeof b === 'string' && b.trim()).map((b) => b.trim())
+            : [],
+          distractors: Array.isArray(q.distractors)
+            ? q.distractors.filter((b) => typeof b === 'string' && b.trim()).map((b) => b.trim())
+            : [],
+          joiner: typeof q.joiner === 'string' ? q.joiner : ' ',
+          explanation: typeof q.explanation === 'string' ? q.explanation.trim() : '',
+          sourceHint: typeof q.sourceHint === 'string' ? q.sourceHint.trim() : '',
+          priority: q.priority === 'high' ? 'high' : 'normal',
+        }))
+    : [];
+
   return {
     schemaVersion: typeof raw.schemaVersion === 'number' ? raw.schemaVersion : 1,
     subjectId: typeof raw.subjectId === 'string' ? raw.subjectId.trim() : '',
@@ -153,6 +175,7 @@ export function normalizeSubjectData(raw) {
     examQuestions: Array.isArray(raw.examQuestions) ? raw.examQuestions.filter(isPlainObject) : [],
     blankQuestions,
     essayQuestions,
+    formulaBlocks,
   };
 }
 

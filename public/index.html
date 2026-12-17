@@ -9,7 +9,7 @@
     <title>계측공학실험 · 핵심 빈칸·서술형 드릴</title>
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css?v=20261218-02" />
+    <link rel="stylesheet" href="./styles.css?v=20261218-03" />
   </head>
   <body>
     <header class="app-header">
@@ -121,7 +121,7 @@
           aria-selected="false"
           data-mode="blank-input"
         >
-          2. 빈칸 직접 채우기
+          2. 공식·순서 블록 조합
         </button>
         <button
           type="button"
@@ -130,7 +130,7 @@
           aria-selected="false"
           data-mode="essay"
         >
-          3. 서술형 답안·설명
+          3. 서술형 가림막
         </button>
         <button
           type="button"
@@ -179,14 +179,14 @@
         <div id="blank-choice-body"></div>
       </section>
 
-      <!-- 2. 빈칸 직접 채우기 -->
+      <!-- 2. 공식·순서 블록 조합 -->
       <section id="stage-blank-input" class="card stage-panel" aria-labelledby="blank-input-heading" hidden>
         <div class="card-header">
           <div>
-            <h2 id="blank-input-heading">2. 빈칸 직접 채우기</h2>
-            <p class="muted">정답 용어를 직접 입력해 암기력을 점검하세요. 오타나 표기 차이는 자가 판정 버튼으로 바로 보정할 수 있습니다.</p>
+            <h2 id="blank-input-heading">2. 공식·순서 블록 조합 (클릭 · 드래그)</h2>
+            <p class="muted">특수기호 타이핑 없이 아래 블록을 클릭하거나 드래그해 공식과 2D 외삽법 순서를 직접 조립하세요.</p>
           </div>
-          <div class="sub-filter-group" role="group" aria-label="빈칸 직접 채우기 필터">
+          <div class="sub-filter-group" role="group" aria-label="공식 블록 필터">
             <button type="button" class="chip-btn is-active" data-bi-filter="all">전체</button>
             <button type="button" class="chip-btn" data-bi-filter="high">★ 핵심 강조만</button>
             <button type="button" id="bi-unmastered-btn" class="chip-btn" aria-pressed="false">
@@ -198,20 +198,26 @@
         <div id="blank-input-body"></div>
       </section>
 
-      <!-- 3. 서술형 답안·설명 -->
+      <!-- 3. 서술형 점진적 가림막 -->
       <section id="stage-essay" class="card stage-panel" aria-labelledby="essay-heading" hidden>
         <div class="card-header">
           <div>
-            <h2 id="essay-heading">3. 서술형 답안·설명</h2>
-            <p class="muted">서술형 예상 문제의 모범답안과 채점 핵심 키워드를 펼쳐 암기하고, 헷갈리는 문제는 오답노트에 담으세요.</p>
+            <h2 id="essay-heading">3. 서술형 점진적 가림막 (Lv.1 → Lv.2 → Lv.3)</h2>
+            <p class="muted">고정 빈칸 대신 랜덤 핵심 가림(Lv.1) → 칸별 가림(Lv.2) → 완전 백지(Lv.3) 순으로 실전 서술을 완성하세요.</p>
           </div>
           <div class="exam-toolbar">
+            <div class="sub-filter-group" role="group" aria-label="가림막 난이도">
+              <button type="button" class="chip-btn is-active" data-cloak-level="1">Lv.1 랜덤 가림</button>
+              <button type="button" class="chip-btn" data-cloak-level="2">Lv.2 칸별 가림</button>
+              <button type="button" class="chip-btn" data-cloak-level="3">Lv.3 완전 백지</button>
+            </div>
             <div class="sub-filter-group" role="group" aria-label="서술형 필터">
               <button type="button" class="chip-btn is-active" data-essay-filter="all">전체</button>
               <button type="button" class="chip-btn" data-essay-filter="unmastered">미완료만 보기</button>
             </div>
             <div class="filter-actions">
-              <button type="button" id="essay-expand-all-btn" class="btn btn-secondary">모두 펼치기</button>
+              <button type="button" id="essay-reroll-cloak-btn" class="btn btn-secondary">🎲 다시 가리기</button>
+              <button type="button" id="essay-expand-all-btn" class="btn btn-ghost">모두 펼치기</button>
               <button type="button" id="essay-collapse-all-btn" class="btn btn-ghost">모두 접기</button>
             </div>
           </div>
@@ -253,7 +259,7 @@
       </section>
     </main>
 
-    <script type="module" src="./js/app.js?v=20261218-02"></script>
+    <script type="module" src="./js/app.js?v=20261218-03"></script>
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {

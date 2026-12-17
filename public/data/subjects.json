@@ -4,7 +4,7 @@
     {
       "id": "eem-2026",
       "title": "계측공학실험 기말고사 · 초압축 서술형 대비",
-      "description": "기출 100% 직결 7대 핵심 + 필수 용어 | 5분 치트시트 8장 · 문장조립 빈칸 24문항 · 서술형 8문항",
+      "description": "기출 100% 직결 7대 핵심 + 필수 용어 | 치트시트 8 · 빈칸 24 · 공식조합 10 · 서술형 8",
       "dataPath": "./data/eem-2026.json",
       "examConfig": {
         "totalQuestions": 20,

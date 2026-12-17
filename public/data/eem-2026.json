@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "subjectId": "eem-2026",
   "title": "계측공학실험 기말고사 · 초압축 서술형 대비",
-  "description": "기출 100% 직결 7대 핵심 + 필수 용어 | 5분 치트시트 8장 · 문장조립 빈칸 24문항 · 서술형 8문항",
+  "description": "기출 100% 직결 7대 핵심 + 필수 용어 | 치트시트 8 · 빈칸 24 · 공식조합 10 · 서술형 8",
   "chapters": [
     {
       "id": "ch-nondim",
@@ -640,6 +640,144 @@
       "keywords": ["차원동질성", "기하·운동·역학적 상사", "k = n - j", "선형성", "이력현상"],
       "explanation": "기출 예시 '1장에 용어 설명하기'에 대비하는 핵심 기초 용어 4종 세트입니다.",
       "sourceHint": "치트시트 8 · 기출 예시",
+      "priority": "high"
+    }
+  ],
+  "formulaBlocks": [
+    {
+      "id": "fb-01",
+      "chapterId": "ch-nondim",
+      "title": "레이놀즈 수 (Re) 수식",
+      "prompt": "아래 기호 블록을 클릭하거나 드래그하여 레이놀즈 수(Re) 공식을 완성하세요.",
+      "prefix": "Re =",
+      "answerBlocks": ["ρVL", "/", "μ"],
+      "distractors": ["√(gL)", "½ρV²"],
+      "joiner": " ",
+      "explanation": "Re = 관성력 / 점성력 = ρVL / μ (= VL / ν). 분자에 ρVL, 분모에 점성계수 μ가 옵니다.",
+      "sourceHint": "치트시트 1 · 기출 1순위",
+      "priority": "high"
+    },
+    {
+      "id": "fb-02",
+      "chapterId": "ch-nondim",
+      "title": "레이놀즈 수 (Re) 힘의 비",
+      "prompt": "레이놀즈 수를 정의하는 두 힘의 비율을 조합하세요.",
+      "prefix": "Re =",
+      "answerBlocks": ["관성력", "/", "점성력"],
+      "distractors": ["중력", "표면장력"],
+      "joiner": " ",
+      "explanation": "관성력(분자) ÷ 점성력(분모)입니다. 점성력이 커질수록 Re가 작아져 층류가 됩니다.",
+      "sourceHint": "치트시트 1 · 기출 1순위",
+      "priority": "high"
+    },
+    {
+      "id": "fb-03",
+      "chapterId": "ch-nondim",
+      "title": "프루드 수 (Fr) 수식",
+      "prompt": "자유수면 유동과 조파저항을 지배하는 프루드 수(Fr) 공식을 조합하세요.",
+      "prefix": "Fr =",
+      "answerBlocks": ["V", "/", "√(gL)"],
+      "distractors": ["gL", "μ"],
+      "joiner": " ",
+      "explanation": "Fr = √(관성력/중력) = V / √(gL). 분모의 제곱근(√)을 빼먹지 마세요!",
+      "sourceHint": "치트시트 2 · 기출 1순위",
+      "priority": "high"
+    },
+    {
+      "id": "fb-04",
+      "chapterId": "ch-nondim",
+      "title": "캐비테이션 수 (σ) 수식",
+      "prompt": "공동현상(캐비테이션) 발생 조건을 나타내는 캐비테이션 수(σ) 공식을 조합하세요.",
+      "prefix": "σ =",
+      "answerBlocks": ["(P - P_v)", "/", "(½ρV²)"],
+      "distractors": ["(P - P_∞)", "ρg"],
+      "joiner": " ",
+      "explanation": "σ = (주위 정압 - 증기압) / 동압 = (P - P_v) / (½ρV²). σ가 작아질수록 캐비테이션이 쉽게 발생합니다.",
+      "sourceHint": "치트시트 3 · 기출 1순위",
+      "priority": "high"
+    },
+    {
+      "id": "fb-05",
+      "chapterId": "ch-nondim",
+      "title": "스트로홀 수 (St) 수식",
+      "prompt": "주기적 와류방출 등 비정상 유동의 주파수를 나타내는 스트로홀 수(St) 공식을 조합하세요.",
+      "prefix": "St =",
+      "answerBlocks": ["fL", "/", "V"],
+      "distractors": ["√(gL)", "μ"],
+      "joiner": " ",
+      "explanation": "St = 특성 유동 시간(L/V) / 진동 주기(1/f) = fL / V.",
+      "sourceHint": "치트시트 4 · 기출 1순위",
+      "priority": "high"
+    },
+    {
+      "id": "fb-06",
+      "chapterId": "ch-formula",
+      "title": "베르누이 방정식",
+      "prompt": "정압·동압·위치압의 합이 일정한 베르누이 방정식을 순서대로 조합하세요.",
+      "prefix": "",
+      "answerBlocks": ["P", "+", "½ρV²", "+", "ρgz", "= C"],
+      "distractors": ["μVL", "P_v"],
+      "joiner": " ",
+      "explanation": "P + ½ρV² + ρgz = C. 세 항 모두 압력 차원 [m/(t²L)]을 가져 차원동질성을 만족합니다.",
+      "sourceHint": "치트시트 5 · 기출 1순위",
+      "priority": "high"
+    },
+    {
+      "id": "fb-07",
+      "chapterId": "ch-formula",
+      "title": "피토관 유속 산출 공식",
+      "prompt": "동압차 ΔP = ½ρV² 로부터 유속 V를 구하는 공식을 조합하세요.",
+      "prefix": "V =",
+      "answerBlocks": ["√(", "2ΔP", "/", "ρ", ")"],
+      "distractors": ["½ΔP", "gL"],
+      "joiner": "",
+      "explanation": "ΔP = ½ρV² → V² = 2ΔP/ρ → V = √(2ΔP/ρ).",
+      "sourceHint": "치트시트 5 · Exp2 p.6",
+      "priority": "high"
+    },
+    {
+      "id": "fb-08",
+      "chapterId": "ch-formula",
+      "title": "연속 푸리에 변환 식 (CFT)",
+      "prompt": "시간 영역 신호 f(t)를 주파수 영역 F(ω)로 변환하는 연속 푸리에 변환 식을 조합하세요.",
+      "prefix": "F(ω) =",
+      "answerBlocks": ["∫_{-∞}^{∞}", "f(t)", "e^(-iωt)", "dt"],
+      "distractors": ["e^(ωt)", "dω"],
+      "joiner": " ",
+      "explanation": "F(ω) = ∫_{-∞}^{∞} f(t) e^(-iωt) dt. 정변환 지수는 마이너스(-iωt)입니다.",
+      "sourceHint": "치트시트 6 · 기출 1순위",
+      "priority": "high"
+    },
+    {
+      "id": "fb-09",
+      "chapterId": "ch-formula",
+      "title": "ITTC 1957 마찰저항계수 공식",
+      "prompt": "2차원 외삽법에서 모형(C_FM)과 실선(C_FS) 마찰저항계수를 구하는 ITTC 1957 공식을 조합하세요.",
+      "prefix": "C_F =",
+      "answerBlocks": ["0.075", "/", "(log₁₀Re - 2)²"],
+      "distractors": ["(log₁₀Re - 1)²", "½ρV²"],
+      "joiner": " ",
+      "explanation": "ITTC 1957 식: C_F = 0.075 / (log₁₀Re - 2)².",
+      "sourceHint": "치트시트 7 · C07 p.21",
+      "priority": "high"
+    },
+    {
+      "id": "fb-10",
+      "chapterId": "ch-formula",
+      "title": "2차원 외삽법 (ITTC 1957) 5단계 순서",
+      "prompt": "모형 전저항에서 실선 전저항계수까지 이어지는 2D 외삽법 5단계를 순서대로 조립하세요.",
+      "prefix": "순서:",
+      "answerBlocks": [
+        "① C_TM = R_TM/(½ρV_M²S_M)",
+        "② C_FM 계산",
+        "③ C_RM = C_TM - C_FM",
+        "④ C_RS = C_RM",
+        "⑤ C_TS = C_RS + C_FS + C_AS"
+      ],
+      "distractors": ["C_WS = C_WM (3D 방식)"],
+      "joiner": " → ",
+      "explanation": "빼고(C_RM = C_TM - C_FM) → 넘기고(C_RS = C_RM) → 더한다(C_TS = C_RS + C_FS + C_AS) 흐름을 기억하세요!",
+      "sourceHint": "치트시트 7 · 기출 1순위",
       "priority": "high"
     }
   ]
