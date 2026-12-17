@@ -1,17 +1,17 @@
-import { loadSubjectData, loadSubjects } from './dataLoader.js?v=20261218-03';
+import { loadSubjectData, loadSubjects } from './dataLoader.js?v=20261218-04';
 import {
   filterQuestionsByChapters,
   gradeBlankInput,
   gradeQuestion,
   shuffleArray,
   shuffleQuestionChoices,
-} from './quizEngine.js?v=20261218-03';
+} from './quizEngine.js?v=20261218-04';
 import {
   getSubjectProgress,
   loadAppState,
   saveAppState,
   updateSubjectProgress,
-} from './storage.js?v=20261218-03';
+} from './storage.js?v=20261218-04';
 
 const THEME_STORAGE_KEY = 'exam-drill-app:theme';
 
@@ -44,10 +44,12 @@ const ui = {
   goBlankChoiceBtn: document.getElementById('go-blank-choice-btn'),
   bcFilterBtns: Array.from(document.querySelectorAll('[data-bc-filter]')),
   bcUnmasteredBtn: document.getElementById('bc-unmastered-btn'),
+  bcFastAdvanceBtn: document.getElementById('bc-fast-advance-btn'),
   bcShuffleBtn: document.getElementById('bc-shuffle-btn'),
   blankChoiceBody: document.getElementById('blank-choice-body'),
   biFilterBtns: Array.from(document.querySelectorAll('[data-bi-filter]')),
   biUnmasteredBtn: document.getElementById('bi-unmastered-btn'),
+  biFastAdvanceBtn: document.getElementById('bi-fast-advance-btn'),
   biShuffleBtn: document.getElementById('bi-shuffle-btn'),
   blankInputBody: document.getElementById('blank-input-body'),
   essayFilterBtns: Array.from(document.querySelectorAll('[data-essay-filter]')),
@@ -73,6 +75,25 @@ let currentSubjectData = null;
 // UI 세션 상태
 let activeMode = 'cheat-sheet';
 let checkedEssayKeywords = new Set();
+let fastAdvance = false;
+let autoAdvanceTimer = null;
+
+function clearAutoAdvance() {
+  if (autoAdvanceTimer) {
+    clearTimeout(autoAdvanceTimer);
+    autoAdvanceTimer = null;
+  }
+}
+
+function syncFastAdvanceButtons() {
+  const label = fastAdvance ? '⚡ 빠른 넘기기: ON' : '⚡ 빠른 넘기기: OFF';
+  for (const btn of [ui.bcFastAdvanceBtn, ui.biFastAdvanceBtn]) {
+    if (!btn) continue;
+    btn.textContent = label;
+    btn.classList.toggle('is-active', fastAdvance);
+    btn.setAttribute('aria-pressed', String(fastAdvance));
+  }
+}
 
 // 1. 빈칸 선택 상태
 let bcFilter = 'all'; // 'all' | 'high'
@@ -220,11 +241,22 @@ function toggleWrong(itemId, forceState = null) {
   if (!itemId) return;
   mutateCurrentProgress((prev) => {
     const set = new Set(prev.wrongIds);
+    const counts = { ...(prev.wrongCounts ?? {}) };
     const shouldAdd = forceState === null ? !set.has(itemId) : Boolean(forceState);
-    if (shouldAdd) set.add(itemId);
-    else set.delete(itemId);
-    return { ...prev, wrongIds: Array.from(set) };
+    if (shouldAdd) {
+      set.add(itemId);
+      counts[itemId] = (counts[itemId] || 0) + 1;
+    } else {
+      set.delete(itemId);
+    }
+    return { ...prev, wrongIds: Array.from(set), wrongCounts: counts };
   });
+}
+
+function createWrongCountBadge(itemId) {
+  const count = getCurrentProgress().wrongCounts?.[itemId] || 0;
+  if (count <= 0) return null;
+  return createEl('span', 'badge badge-wrong-count', `❌ 오답 ${count}회`);
 }
 
 function createBookmarkButton(itemId, onChange) {
@@ -431,6 +463,8 @@ function renderBlankChoiceStage() {
   if (isCompleted) {
     leftMeta.appendChild(createEl('span', 'badge badge-done', '완료'));
   }
+  const bcWrongBadge = createWrongCountBadge(q.id);
+  if (bcWrongBadge) leftMeta.appendChild(bcWrongBadge);
   leftMeta.appendChild(createEl('span', 'muted', `${bcIndex + 1} / ${bcDeck.length}`));
   meta.appendChild(leftMeta);
 
@@ -462,23 +496,37 @@ function renderBlankChoiceStage() {
     btn.appendChild(createEl('span', 'choice-text', choice.text));
 
     btn.addEventListener('click', () => {
+      clearAutoAdvance();
       bcCurrentResult = gradeQuestion(q, [choice.id]);
       mutateCurrentProgress((prev) => {
         const completed = new Set(prev.completedConceptIds);
         const wrong = new Set(prev.wrongIds);
+        const counts = { ...(prev.wrongCounts ?? {}) };
         if (bcCurrentResult.isCorrect) {
           completed.add(q.id);
         } else {
           wrong.add(q.id);
+          counts[q.id] = (counts[q.id] || 0) + 1;
         }
         return {
           ...prev,
           completedConceptIds: Array.from(completed),
           wrongIds: Array.from(wrong),
+          wrongCounts: counts,
         };
       });
       renderSummary();
       renderBlankChoiceStage();
+
+      if (fastAdvance && bcIndex < bcDeck.length - 1) {
+        autoAdvanceTimer = setTimeout(() => {
+          autoAdvanceTimer = null;
+          if (activeMode !== 'blank-choice') return;
+          bcIndex = Math.min(bcDeck.length - 1, bcIndex + 1);
+          bcCurrentResult = null;
+          renderBlankChoiceStage();
+        }, 1000);
+      }
     });
 
     choiceList.appendChild(btn);
@@ -495,29 +543,33 @@ function renderBlankChoiceStage() {
         'strong',
         '',
         bcCurrentResult.isCorrect
-          ? `정답입니다! (${q.answer})`
-          : `오답입니다. 정답: ${q.answer}`
+          ? `정답입니다! (${q.answer})${fastAdvance && bcIndex < bcDeck.length - 1 ? ' — 1초 후 다음 문제' : ''}`
+          : `오답입니다. 정답: ${q.answer}${fastAdvance && bcIndex < bcDeck.length - 1 ? ' — 1초 후 다음 문제' : ''}`
       )
     );
-    if (q.explanation) fb.appendChild(createEl('p', '', q.explanation));
-    if (q.sourceHint) fb.appendChild(createEl('p', 'muted small-hint', `출처: ${q.sourceHint}`));
+    if (!fastAdvance) {
+      if (q.explanation) fb.appendChild(createEl('p', '', q.explanation));
+      if (q.sourceHint) fb.appendChild(createEl('p', 'muted small-hint', `출처: ${q.sourceHint}`));
+    }
     card.appendChild(fb);
   }
 
   const nav = createEl('div', 'question-nav');
-  const prevBtn = createEl('button', 'btn btn-ghost', '← 이전 문제');
+  const prevBtn = createEl('button', 'btn btn-ghost btn-nav', '← 이전 문제');
   prevBtn.type = 'button';
   prevBtn.disabled = bcIndex === 0;
   prevBtn.addEventListener('click', () => {
+    clearAutoAdvance();
     bcIndex = Math.max(0, bcIndex - 1);
     bcCurrentResult = null;
     renderBlankChoiceStage();
   });
 
-  const nextBtn = createEl('button', 'btn btn-primary', '다음 문제 →');
+  const nextBtn = createEl('button', 'btn btn-primary btn-nav', '다음 문제 →');
   nextBtn.type = 'button';
   nextBtn.disabled = bcIndex >= bcDeck.length - 1;
   nextBtn.addEventListener('click', () => {
+    clearAutoAdvance();
     bcIndex = Math.min(bcDeck.length - 1, bcIndex + 1);
     bcCurrentResult = null;
     renderBlankChoiceStage();
@@ -565,6 +617,8 @@ function renderFormulaBlockCard(q) {
   if (isCompleted) {
     leftMeta.appendChild(createEl('span', 'badge badge-done', '완료'));
   }
+  const fbWrongBadge = createWrongCountBadge(q.id);
+  if (fbWrongBadge) leftMeta.appendChild(fbWrongBadge);
   leftMeta.appendChild(createEl('span', 'muted', `${biIndex + 1} / ${biDeck.length}`));
   meta.appendChild(leftMeta);
 
@@ -677,6 +731,7 @@ function renderFormulaBlockCard(q) {
   checkBtn.type = 'button';
   checkBtn.disabled = Boolean(biCurrentResult) || fbSelectedIds.length === 0;
   checkBtn.addEventListener('click', () => {
+    clearAutoAdvance();
     const userTexts = fbSelectedIds.map((uid) => tokenMap.get(uid)?.text ?? '');
     const expected = q.answerBlocks.join(q.joiner);
     const actual = userTexts.join(q.joiner);
@@ -687,21 +742,39 @@ function renderFormulaBlockCard(q) {
     mutateCurrentProgress((prev) => {
       const completed = new Set(prev.completedConceptIds);
       const wrong = new Set(prev.wrongIds);
-      if (isCorrect) completed.add(q.id);
-      else wrong.add(q.id);
+      const counts = { ...(prev.wrongCounts ?? {}) };
+      if (isCorrect) {
+        completed.add(q.id);
+      } else {
+        wrong.add(q.id);
+        counts[q.id] = (counts[q.id] || 0) + 1;
+      }
       return {
         ...prev,
         completedConceptIds: Array.from(completed),
         wrongIds: Array.from(wrong),
+        wrongCounts: counts,
       };
     });
     renderSummary();
     renderBlankInputStage();
+
+    if (fastAdvance && biIndex < biDeck.length - 1) {
+      autoAdvanceTimer = setTimeout(() => {
+        autoAdvanceTimer = null;
+        if (activeMode !== 'blank-input') return;
+        biIndex = Math.min(biDeck.length - 1, biIndex + 1);
+        biCurrentResult = null;
+        fbSelectedIds = [];
+        renderBlankInputStage();
+      }, 1000);
+    }
   });
 
   const resetBtn = createEl('button', 'btn btn-ghost', '↺ 다시 조립');
   resetBtn.type = 'button';
   resetBtn.addEventListener('click', () => {
+    clearAutoAdvance();
     fbSelectedIds = [];
     biCurrentResult = null;
     renderBlankInputStage();
@@ -719,30 +792,34 @@ function renderFormulaBlockCard(q) {
         'strong',
         '',
         biCurrentResult.isCorrect
-          ? `정답입니다! ${prefixStr}${biCurrentResult.expected}`
-          : `오답입니다. 정답 조합: ${prefixStr}${biCurrentResult.expected}`
+          ? `정답입니다! ${prefixStr}${biCurrentResult.expected}${fastAdvance && biIndex < biDeck.length - 1 ? ' — 1초 후 다음 문제' : ''}`
+          : `오답입니다. 정답 조합: ${prefixStr}${biCurrentResult.expected}${fastAdvance && biIndex < biDeck.length - 1 ? ' — 1초 후 다음 문제' : ''}`
       )
     );
-    if (q.explanation) fb.appendChild(createEl('p', '', q.explanation));
-    if (q.sourceHint) fb.appendChild(createEl('p', 'muted small-hint', `출처: ${q.sourceHint}`));
+    if (!fastAdvance) {
+      if (q.explanation) fb.appendChild(createEl('p', '', q.explanation));
+      if (q.sourceHint) fb.appendChild(createEl('p', 'muted small-hint', `출처: ${q.sourceHint}`));
+    }
     card.appendChild(fb);
   }
 
   const nav = createEl('div', 'question-nav');
-  const prevBtn = createEl('button', 'btn btn-ghost', '← 이전 문제');
+  const prevBtn = createEl('button', 'btn btn-ghost btn-nav', '← 이전 문제');
   prevBtn.type = 'button';
   prevBtn.disabled = biIndex === 0;
   prevBtn.addEventListener('click', () => {
+    clearAutoAdvance();
     biIndex = Math.max(0, biIndex - 1);
     biCurrentResult = null;
     fbSelectedIds = [];
     renderBlankInputStage();
   });
 
-  const nextBtn = createEl('button', 'btn btn-primary', '다음 문제 →');
+  const nextBtn = createEl('button', 'btn btn-primary btn-nav', '다음 문제 →');
   nextBtn.type = 'button';
   nextBtn.disabled = biIndex >= biDeck.length - 1;
   nextBtn.addEventListener('click', () => {
+    clearAutoAdvance();
     biIndex = Math.min(biDeck.length - 1, biIndex + 1);
     biCurrentResult = null;
     fbSelectedIds = [];
@@ -785,6 +862,8 @@ function renderBlankInputStage() {
   if (isCompleted) {
     leftMeta.appendChild(createEl('span', 'badge badge-done', '완료'));
   }
+  const fbWrongBadge = createWrongCountBadge(q.id);
+  if (fbWrongBadge) leftMeta.appendChild(fbWrongBadge);
   leftMeta.appendChild(createEl('span', 'muted', `${biIndex + 1} / ${biDeck.length}`));
   meta.appendChild(leftMeta);
 
@@ -1159,6 +1238,8 @@ function renderReviewItemCard(entry, indexLabel) {
   left.appendChild(
     createEl('span', 'badge', kind === 'essay' ? '서술형' : kind === 'formula' ? '공식조합' : '빈칸')
   );
+  const rvWrongBadge = createWrongCountBadge(item.id);
+  if (rvWrongBadge) left.appendChild(rvWrongBadge);
   if (indexLabel) left.appendChild(createEl('span', 'muted', indexLabel));
   meta.appendChild(left);
 
@@ -1194,6 +1275,16 @@ function renderReviewItemCard(entry, indexLabel) {
       const box = createEl('div', 'essay-answer-box');
       box.appendChild(createEl('div', 'essay-model-answer', answerText));
       if (item.explanation) box.appendChild(createEl('p', 'muted essay-explanation', item.explanation));
+      const doneRow = createEl('div', 'self-judge-row');
+      const clearBtn = createEl(
+        'button',
+        'btn btn-primary btn-nav',
+        reviewFilter === 'wrong' ? '✓ 외웠음 (오답 해제 · 다음)' : '✓ 북마크 해제'
+      );
+      clearBtn.type = 'button';
+      clearBtn.addEventListener('click', () => removeFromCurrentReviewList(item.id));
+      doneRow.appendChild(clearBtn);
+      box.appendChild(doneRow);
       card.appendChild(box);
     }
     return card;
@@ -1226,48 +1317,79 @@ function renderReviewItemCard(entry, indexLabel) {
       }
       box.appendChild(createEl('div', 'essay-model-answer', item.modelAnswer));
       if (item.explanation) box.appendChild(createEl('p', 'muted essay-explanation', item.explanation));
+      const doneRow = createEl('div', 'self-judge-row');
+      const clearBtn = createEl(
+        'button',
+        'btn btn-primary btn-nav',
+        reviewFilter === 'wrong' ? '✓ 외웠음 (오답 해제 · 다음)' : '✓ 북마크 해제'
+      );
+      clearBtn.type = 'button';
+      clearBtn.addEventListener('click', () => removeFromCurrentReviewList(item.id));
+      doneRow.appendChild(clearBtn);
+      box.appendChild(doneRow);
       card.appendChild(box);
     }
     return card;
   }
 
-  // kind === 'blank'
-  const session = reviewSessions[item.id] ?? { result: null };
+  // kind === 'blank' (4지선다 복습 + 정답 시 자동 오답 해제)
+  if (!reviewSessions[item.id]) {
+    reviewSessions[item.id] = {
+      shuffledChoices: shuffleArray(item.choices ?? []),
+      result: null,
+    };
+  }
+  const session = reviewSessions[item.id];
   const promptEl = createEl('p', 'question-prompt');
   renderBlankPrompt(promptEl, item.prompt, session.result ? item.answer : null);
   card.appendChild(promptEl);
 
-  const formRow = createEl('form', 'blank-input-row');
-  const input = document.createElement('input');
-  input.type = 'text';
-  input.className = 'blank-text-input';
-  input.placeholder = '빈칸 답안 입력 후 Enter';
-  if (session.result) {
-    input.value = session.result.userInput;
-    input.disabled = true;
-  }
-  const submitBtn = createEl('button', 'btn btn-primary', '재채점');
-  submitBtn.type = 'submit';
-  submitBtn.disabled = Boolean(session.result);
-
-  formRow.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (session.result) return;
-    const res = gradeBlankInput(item, input.value);
-    reviewSessions[item.id] = { result: res };
-    if (res.isCorrect && reviewFilter === 'wrong') {
-      mutateCurrentProgress((prev) => ({
-        ...prev,
-        completedConceptIds: Array.from(new Set([...prev.completedConceptIds, item.id])),
-      }));
+  const choiceList = createEl('div', 'choice-list');
+  const labels = ['①', '②', '③', '④', '⑤'];
+  (session.shuffledChoices ?? []).forEach((choice, idx) => {
+    const btn = createEl('button', 'choice-btn');
+    btn.type = 'button';
+    btn.disabled = Boolean(session.result);
+    if (session.result) {
+      const rev = session.result.choiceReviews.find((r) => r.id === choice.id);
+      if (rev?.isCorrect) btn.classList.add('is-correct');
+      else if (rev?.isSelected) btn.classList.add('is-wrong');
     }
-    renderSummary();
-    renderReviewStage();
-  });
+    btn.appendChild(createEl('span', 'choice-num', labels[idx] ?? `${idx + 1}.`));
+    btn.appendChild(createEl('span', 'choice-text', choice.text));
+    btn.addEventListener('click', () => {
+      clearAutoAdvance();
+      const qObj = { ...item, type: 'blank_choice', choices: session.shuffledChoices };
+      const res = gradeQuestion(qObj, [choice.id]);
+      reviewSessions[item.id] = { ...session, result: res };
 
-  formRow.appendChild(input);
-  formRow.appendChild(submitBtn);
-  card.appendChild(formRow);
+      if (res.isCorrect) {
+        mutateCurrentProgress((prev) => ({
+          ...prev,
+          completedConceptIds: Array.from(new Set([...prev.completedConceptIds, item.id])),
+        }));
+        renderSummary();
+        renderReviewStage();
+        if (reviewFilter === 'wrong') {
+          autoAdvanceTimer = setTimeout(() => {
+            autoAdvanceTimer = null;
+            if (activeMode !== 'review') return;
+            removeFromCurrentReviewList(item.id);
+          }, 900);
+        }
+      } else {
+        mutateCurrentProgress((prev) => {
+          const counts = { ...(prev.wrongCounts ?? {}) };
+          counts[item.id] = (counts[item.id] || 0) + 1;
+          return { ...prev, wrongCounts: counts };
+        });
+        renderSummary();
+        renderReviewStage();
+      }
+    });
+    choiceList.appendChild(btn);
+  });
+  card.appendChild(choiceList);
 
   if (session.result) {
     const fb = createEl(
@@ -1279,27 +1401,24 @@ function renderReviewItemCard(entry, indexLabel) {
         'strong',
         '',
         session.result.isCorrect
-          ? `정답입니다! (${item.answer})`
+          ? `정답입니다! (${item.answer})${reviewFilter === 'wrong' ? ' — 오답노트에서 자동 해제됩니다' : ''}`
           : `오답입니다. 정답: ${item.answer}`
       )
     );
-    if (item.explanation) fb.appendChild(createEl('p', '', item.explanation));
-
-    const actions = createEl('div', 'self-judge-row');
-    if (session.result.isCorrect && reviewFilter === 'wrong') {
-      const clearBtn = createEl('button', 'btn btn-secondary', '✓ 맞았으니 오답노트에서 지우기');
-      clearBtn.type = 'button';
-      clearBtn.addEventListener('click', () => removeFromCurrentReviewList(item.id));
-      actions.appendChild(clearBtn);
+    if (!session.result.isCorrect && item.explanation) {
+      fb.appendChild(createEl('p', '', item.explanation));
     }
-    const retryBtn = createEl('button', 'btn btn-ghost', '다시 풀기');
-    retryBtn.type = 'button';
-    retryBtn.addEventListener('click', () => {
-      delete reviewSessions[item.id];
-      renderReviewStage();
-    });
-    actions.appendChild(retryBtn);
-    fb.appendChild(actions);
+    if (!session.result.isCorrect) {
+      const actions = createEl('div', 'self-judge-row');
+      const retryBtn = createEl('button', 'btn btn-secondary', '↺ 바로 다시 풀기');
+      retryBtn.type = 'button';
+      retryBtn.addEventListener('click', () => {
+        delete reviewSessions[item.id];
+        renderReviewStage();
+      });
+      actions.appendChild(retryBtn);
+      fb.appendChild(actions);
+    }
     card.appendChild(fb);
   }
 
@@ -1337,18 +1456,20 @@ function renderReviewStage() {
 
   const card = renderReviewItemCard(items[reviewIndex], `${reviewIndex + 1} / ${items.length}`);
   const nav = createEl('div', 'question-nav');
-  const prevBtn = createEl('button', 'btn btn-ghost', '← 이전');
+  const prevBtn = createEl('button', 'btn btn-ghost btn-nav', '← 이전');
   prevBtn.type = 'button';
   prevBtn.disabled = reviewIndex === 0;
   prevBtn.addEventListener('click', () => {
+    clearAutoAdvance();
     reviewIndex = Math.max(0, reviewIndex - 1);
     renderReviewStage();
   });
 
-  const nextBtn = createEl('button', 'btn btn-primary', '다음 →');
+  const nextBtn = createEl('button', 'btn btn-primary btn-nav', '다음 →');
   nextBtn.type = 'button';
   nextBtn.disabled = reviewIndex >= items.length - 1;
   nextBtn.addEventListener('click', () => {
+    clearAutoAdvance();
     reviewIndex = Math.min(items.length - 1, reviewIndex + 1);
     renderReviewStage();
   });
@@ -1587,7 +1708,19 @@ function bindEvents() {
   });
 
   for (const tab of ui.modeTabs) {
-    tab.addEventListener('click', () => setActiveMode(tab.dataset.mode));
+    tab.addEventListener('click', () => {
+      clearAutoAdvance();
+      setActiveMode(tab.dataset.mode);
+    });
+  }
+
+  for (const fastBtn of [ui.bcFastAdvanceBtn, ui.biFastAdvanceBtn]) {
+    if (!fastBtn) continue;
+    fastBtn.addEventListener('click', () => {
+      clearAutoAdvance();
+      fastAdvance = !fastAdvance;
+      syncFastAdvanceButtons();
+    });
   }
 
   if (ui.goBlankChoiceBtn) {

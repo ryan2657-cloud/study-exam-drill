@@ -2198,3 +2198,100 @@ body {
   color: var(--text);
   font-weight: 500;
 }
+
+/* 상단 압축 헤더 & 접이식 범위/검색 드로어 */
+.app-header {
+  padding: 10px 0;
+}
+
+.app-header h1 {
+  font-size: 1.15rem;
+}
+
+.app-header .subject-desc {
+  font-size: 0.78rem;
+  margin-top: 2px;
+}
+
+.main-content {
+  padding-top: 12px;
+  gap: 12px;
+}
+
+.top-controls-drawer {
+  padding: 0;
+  overflow: hidden;
+}
+
+.top-controls-summary {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.86rem;
+}
+
+.top-controls-summary::-webkit-details-marker {
+  display: none;
+}
+
+.top-controls-title {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.top-controls-stats {
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.top-controls-stats strong {
+  color: var(--text);
+}
+
+.top-controls-body {
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.drawer-chapter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* 선택지 버튼 & 이전/다음 버튼 대형화 */
+.choice-btn {
+  min-height: 62px;
+  padding: 16px 18px;
+  font-size: 1.05rem;
+  border-width: 2px;
+}
+
+.choice-num {
+  font-size: 1.15rem;
+}
+
+.btn-nav {
+  min-height: 48px;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 700;
+  min-width: 140px;
+}
+
+.badge-wrong-count {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger);
+  font-weight: 700;
+}
