@@ -6,16 +6,16 @@
     <meta name="theme-color" content="#2563eb" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <title>공학도를 위한 세계문화 · 빈칸·서술형 드릴</title>
+    <title>계측공학실험 · 핵심 빈칸·서술형 드릴</title>
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css?v=20261217-02" />
+    <link rel="stylesheet" href="./styles.css?v=20261218-05" />
   </head>
   <body>
     <header class="app-header">
       <div class="container header-inner">
         <div class="brand">
-          <h1 id="app-title">공학도를 위한 세계문화 · 빈칸·서술형 드릴</h1>
+          <h1 id="app-title">계측공학실험 · 핵심 빈칸·서술형 드릴</h1>
           <p id="subject-description" class="subject-desc">과목 데이터를 불러오는 중...</p>
         </div>
         <div class="header-controls">
@@ -40,60 +40,40 @@
     <main class="container main-content">
       <div id="status-banner" class="status-banner" role="alert" hidden></div>
 
-      <section class="card search-card" aria-label="키워드 통합 검색">
-        <div class="search-row">
-          <input
-            type="search"
-            id="global-search-input"
-            class="search-input"
-            placeholder="키워드 빠른 검색 (예: 마오쩌둥, 덩샤오핑, 이슬람, 할랄, 히스기야, 아세안)"
-            aria-label="빈칸 및 서술형 문항 키워드 검색"
-          />
-          <button type="button" id="global-search-clear-btn" class="btn btn-ghost" hidden>
-            검색 지우기
-          </button>
-        </div>
-        <div id="global-search-results" class="search-results" hidden></div>
-      </section>
+      <details class="card top-controls-drawer">
+        <summary class="top-controls-summary">
+          <span class="top-controls-title">⚙ 범위 · 검색 설정</span>
+          <span class="top-controls-stats">
+            단원 <strong id="stat-chapters">0 / 0</strong> · 빈칸 <strong id="stat-blanks">0문항</strong> · 서술 <strong id="stat-essays">0문항</strong> · <strong id="stat-saved">오답 0 · 북마크 0</strong>
+          </span>
+        </summary>
+        <div class="top-controls-body">
+          <div class="search-row">
+            <input
+              type="search"
+              id="global-search-input"
+              class="search-input"
+              placeholder="키워드 빠른 검색 (예: 레이놀즈수, 프루드수, 캐비테이션, 스트로홀, 베르누이, 푸리에, 2차원 외삽법)"
+              aria-label="빈칸 및 서술형 문항 키워드 검색"
+            />
+            <button type="button" id="global-search-clear-btn" class="btn btn-ghost" hidden>
+              검색 지우기
+            </button>
+          </div>
+          <div id="global-search-results" class="search-results" hidden></div>
 
-      <section class="card" aria-labelledby="chapter-filter-heading">
-        <div class="card-header">
-          <div>
-            <h2 id="chapter-filter-heading">단원별 학습 범위 필터</h2>
-            <p class="muted">원하는 단원만 체크하여 빈칸 선택, 빈칸 직접 채우기, 서술형 학습 범위를 지정하세요.</p>
+          <div class="drawer-chapter-header">
+            <span class="muted">학습 단원 선택</span>
+            <div class="filter-actions">
+              <button type="button" id="select-all-btn" class="btn btn-sm btn-secondary">전체 선택</button>
+              <button type="button" id="clear-all-btn" class="btn btn-sm btn-ghost">전체 해제</button>
+            </div>
           </div>
-          <div class="filter-actions">
-            <button type="button" id="select-all-btn" class="btn btn-secondary">전체 선택</button>
-            <button type="button" id="clear-all-btn" class="btn btn-ghost">전체 해제</button>
+          <div id="chapter-filter-list" class="chapter-grid" role="group" aria-label="단원 선택 목록">
+            <p class="muted">단원 정보를 불러오는 중...</p>
           </div>
         </div>
-
-        <div id="chapter-filter-list" class="chapter-grid" role="group" aria-label="단원 선택 목록">
-          <p class="muted">단원 정보를 불러오는 중...</p>
-        </div>
-      </section>
-
-      <section class="card summary-card" aria-labelledby="summary-heading">
-        <h2 id="summary-heading">선택 범위 요약</h2>
-        <dl class="stats-grid">
-          <div class="stat-item">
-            <dt>선택 단원</dt>
-            <dd id="stat-chapters">0 / 0</dd>
-          </div>
-          <div class="stat-item">
-            <dt>빈칸 문제</dt>
-            <dd id="stat-blanks">0문항</dd>
-          </div>
-          <div class="stat-item">
-            <dt>서술형 문제</dt>
-            <dd id="stat-essays">0문항</dd>
-          </div>
-          <div class="stat-item">
-            <dt>오답 · 북마크</dt>
-            <dd id="stat-saved">오답 0 · 북마크 0</dd>
-          </div>
-        </dl>
-      </section>
+      </details>
 
       <nav class="mode-tabs" role="tablist" aria-label="학습 모드 선택">
         <button
@@ -101,6 +81,15 @@
           class="mode-tab is-active"
           role="tab"
           aria-selected="true"
+          data-mode="cheat-sheet"
+        >
+          0. 5분 직관 치트시트
+        </button>
+        <button
+          type="button"
+          class="mode-tab"
+          role="tab"
+          aria-selected="false"
           data-mode="blank-choice"
         >
           1. 빈칸 선택
@@ -112,7 +101,7 @@
           aria-selected="false"
           data-mode="blank-input"
         >
-          2. 빈칸 직접 채우기
+          2. 공식·순서 블록 조합
         </button>
         <button
           type="button"
@@ -121,7 +110,7 @@
           aria-selected="false"
           data-mode="essay"
         >
-          3. 서술형 답안·설명
+          3. 서술형 가림막
         </button>
         <button
           type="button"
@@ -135,8 +124,24 @@
         </button>
       </nav>
 
+      <!-- 0. 5분 직관 치트시트 -->
+      <section id="stage-cheat-sheet" class="card stage-panel" aria-labelledby="cheat-sheet-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="cheat-sheet-heading">0. 5분 직관 치트시트 (3칸 만능 틀)</h2>
+            <p class="muted">먼저 5분 만에 원리·공식·비유를 이해한 뒤 1~2단계 빈칸을 돌리면 3단계 서술형이 자동으로 써집니다.</p>
+          </div>
+          <div class="filter-actions">
+            <button type="button" id="go-blank-choice-btn" class="btn btn-primary">
+              1단계 빈칸 선택 시작 →
+            </button>
+          </div>
+        </div>
+        <div id="cheat-sheet-body"></div>
+      </section>
+
       <!-- 1. 빈칸 선택 -->
-      <section id="stage-blank-choice" class="card stage-panel" aria-labelledby="blank-choice-heading">
+      <section id="stage-blank-choice" class="card stage-panel" aria-labelledby="blank-choice-heading" hidden>
         <div class="card-header">
           <div>
             <h2 id="blank-choice-heading">1. 빈칸 선택</h2>
@@ -144,9 +149,12 @@
           </div>
           <div class="sub-filter-group" role="group" aria-label="빈칸 선택 필터">
             <button type="button" class="chip-btn is-active" data-bc-filter="all">전체</button>
-            <button type="button" class="chip-btn" data-bc-filter="high">★ 핵심 강조만</button>
+            <button type="button" class="chip-btn" data-bc-filter="high">★ 핵심만</button>
             <button type="button" id="bc-unmastered-btn" class="chip-btn" aria-pressed="false">
-              미완료만 보기
+              미완료만
+            </button>
+            <button type="button" id="bc-fast-advance-btn" class="chip-btn" aria-pressed="false">
+              ⚡ 빠른 넘기기: OFF
             </button>
             <button type="button" id="bc-shuffle-btn" class="btn btn-secondary">순서 섞기</button>
           </div>
@@ -154,18 +162,21 @@
         <div id="blank-choice-body"></div>
       </section>
 
-      <!-- 2. 빈칸 직접 채우기 -->
+      <!-- 2. 공식·순서 블록 조합 -->
       <section id="stage-blank-input" class="card stage-panel" aria-labelledby="blank-input-heading" hidden>
         <div class="card-header">
           <div>
-            <h2 id="blank-input-heading">2. 빈칸 직접 채우기</h2>
-            <p class="muted">정답 용어를 직접 입력해 암기력을 점검하세요. 오타나 표기 차이는 자가 판정 버튼으로 바로 보정할 수 있습니다.</p>
+            <h2 id="blank-input-heading">2. 공식·순서 블록 조합 (원클릭 슬롯)</h2>
+            <p class="muted">아래 블록을 클릭하면 파란 빈칸에 순서대로 쏙 들어갑니다. 바꿀 칸을 클릭하면 바로 비우고 교체할 수 있습니다.</p>
           </div>
-          <div class="sub-filter-group" role="group" aria-label="빈칸 직접 채우기 필터">
+          <div class="sub-filter-group" role="group" aria-label="공식 블록 필터">
             <button type="button" class="chip-btn is-active" data-bi-filter="all">전체</button>
-            <button type="button" class="chip-btn" data-bi-filter="high">★ 핵심 강조만</button>
+            <button type="button" class="chip-btn" data-bi-filter="high">★ 핵심만</button>
             <button type="button" id="bi-unmastered-btn" class="chip-btn" aria-pressed="false">
-              미완료만 보기
+              미완료만
+            </button>
+            <button type="button" id="bi-fast-advance-btn" class="chip-btn" aria-pressed="false">
+              ⚡ 빠른 넘기기: OFF
             </button>
             <button type="button" id="bi-shuffle-btn" class="btn btn-secondary">순서 섞기</button>
           </div>
@@ -173,20 +184,26 @@
         <div id="blank-input-body"></div>
       </section>
 
-      <!-- 3. 서술형 답안·설명 -->
+      <!-- 3. 서술형 점진적 가림막 -->
       <section id="stage-essay" class="card stage-panel" aria-labelledby="essay-heading" hidden>
         <div class="card-header">
           <div>
-            <h2 id="essay-heading">3. 서술형 답안·설명</h2>
-            <p class="muted">서술형 예상 문제의 모범답안과 채점 핵심 키워드를 펼쳐 암기하고, 헷갈리는 문제는 오답노트에 담으세요.</p>
+            <h2 id="essay-heading">3. 서술형 점진적 가림막 (Lv.1 → Lv.2 → Lv.3)</h2>
+            <p class="muted">고정 빈칸 대신 랜덤 핵심 가림(Lv.1) → 칸별 가림(Lv.2) → 완전 백지(Lv.3) 순으로 실전 서술을 완성하세요.</p>
           </div>
           <div class="exam-toolbar">
+            <div class="sub-filter-group" role="group" aria-label="가림막 난이도">
+              <button type="button" class="chip-btn is-active" data-cloak-level="1">Lv.1 랜덤 가림</button>
+              <button type="button" class="chip-btn" data-cloak-level="2">Lv.2 칸별 가림</button>
+              <button type="button" class="chip-btn" data-cloak-level="3">Lv.3 완전 백지</button>
+            </div>
             <div class="sub-filter-group" role="group" aria-label="서술형 필터">
               <button type="button" class="chip-btn is-active" data-essay-filter="all">전체</button>
               <button type="button" class="chip-btn" data-essay-filter="unmastered">미완료만 보기</button>
             </div>
             <div class="filter-actions">
-              <button type="button" id="essay-expand-all-btn" class="btn btn-secondary">모두 펼치기</button>
+              <button type="button" id="essay-reroll-cloak-btn" class="btn btn-secondary">🎲 다시 가리기</button>
+              <button type="button" id="essay-expand-all-btn" class="btn btn-ghost">모두 펼치기</button>
               <button type="button" id="essay-collapse-all-btn" class="btn btn-ghost">모두 접기</button>
             </div>
           </div>
@@ -228,7 +245,7 @@
       </section>
     </main>
 
-    <script type="module" src="./js/app.js?v=20261217-01"></script>
+    <script type="module" src="./js/app.js?v=20261218-05"></script>
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {

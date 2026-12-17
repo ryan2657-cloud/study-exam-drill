@@ -2011,3 +2011,328 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+.cheat-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.cheat-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.cheat-table th,
+.cheat-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.cheat-table th {
+  background: var(--primary-soft);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.cheat-table tr:last-child td {
+  border-bottom: none;
+}
+
+.cheat-trap-tip {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.keyword-check-btn {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  font-family: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.keyword-check-btn.is-checked {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success);
+  font-weight: 700;
+}
+
+/* 2단계: 공식·순서 블록 조합 */
+.formula-dropzone {
+  min-height: 62px;
+  padding: 12px 14px;
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.formula-dropzone.is-drag-over {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.formula-prefix {
+  font-weight: 800;
+  font-size: 1.04rem;
+  color: var(--primary);
+  margin-right: 4px;
+}
+
+.formula-placeholder {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.formula-palette {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.formula-chip {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: grab;
+  user-select: none;
+  transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.formula-chip:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  transform: translateY(-1px);
+}
+
+.formula-chip.is-placed {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.formula-chip:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+.formula-actions {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 3단계: 서술형 점진적 가림막 */
+.cloak-slot {
+  display: inline-block;
+  padding: 1px 8px;
+  margin: 0 2px;
+  border-radius: 6px;
+  border: 1px dashed var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  vertical-align: baseline;
+}
+
+.cloak-slot.is-revealed {
+  border-style: solid;
+  border-color: var(--success-border);
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.cloak-line-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.cloak-line-btn {
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px dashed var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.cloak-line-btn.is-revealed {
+  border-style: solid;
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* 상단 압축 헤더 & 접이식 범위/검색 드로어 */
+.app-header {
+  padding: 10px 0;
+}
+
+.app-header h1 {
+  font-size: 1.15rem;
+}
+
+.app-header .subject-desc {
+  font-size: 0.78rem;
+  margin-top: 2px;
+}
+
+.main-content {
+  padding-top: 12px;
+  gap: 12px;
+}
+
+.top-controls-drawer {
+  padding: 0;
+  overflow: hidden;
+}
+
+.top-controls-summary {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.86rem;
+}
+
+.top-controls-summary::-webkit-details-marker {
+  display: none;
+}
+
+.top-controls-title {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.top-controls-stats {
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.top-controls-stats strong {
+  color: var(--text);
+}
+
+.top-controls-body {
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.drawer-chapter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* 선택지 버튼 & 이전/다음 버튼 대형화 */
+.choice-btn {
+  min-height: 62px;
+  padding: 16px 18px;
+  font-size: 1.05rem;
+  border-width: 2px;
+}
+
+.choice-num {
+  font-size: 1.15rem;
+}
+
+.btn-nav {
+  min-height: 48px;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 700;
+  min-width: 140px;
+}
+
+.badge-wrong-count {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger);
+  font-weight: 700;
+}
+
+/* 원클릭 고정 슬롯 조합 스타일 */
+.formula-slot-btn {
+  min-width: 78px;
+  min-height: 46px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 2px dashed var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+}
+
+.formula-slot-btn.is-active-slot {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.formula-slot-btn.is-filled-slot {
+  border-style: solid;
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.formula-slot-btn:disabled {
+  cursor: default;
+  opacity: 0.9;
+}
+
+.formula-chip {
+  min-height: 46px;
+  padding: 10px 16px;
+  cursor: pointer;
+}

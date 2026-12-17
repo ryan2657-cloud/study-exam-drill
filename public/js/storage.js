@@ -25,10 +25,24 @@ function normalizeStringIdList(value) {
   return result;
 }
 
+function normalizeWrongCounts(value) {
+  if (!isPlainObject(value)) return {};
+  const result = {};
+  for (const [k, v] of Object.entries(value)) {
+    const cleanKey = typeof k === 'string' ? k.trim() : '';
+    const count = typeof v === 'number' && Number.isFinite(v) ? Math.floor(v) : 0;
+    if (cleanKey && count > 0) {
+      result[cleanKey] = count;
+    }
+  }
+  return result;
+}
+
 export function createEmptySubjectProgress() {
   return {
     selectedChapterIds: null,
     wrongIds: [],
+    wrongCounts: {},
     bookmarkIds: [],
     hintIds: [],
     completedConceptIds: [],
@@ -75,10 +89,12 @@ function normalizeSubjectProgress(rawProgress) {
   const completedNoteIds = normalizeStringIdList(
     rawProgress.completedNoteIds ?? rawProgress.checkedNotes
   );
+  const wrongCounts = normalizeWrongCounts(rawProgress.wrongCounts);
 
   return {
     selectedChapterIds,
     wrongIds,
+    wrongCounts,
     bookmarkIds,
     hintIds,
     completedConceptIds,
