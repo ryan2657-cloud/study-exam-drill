@@ -179,7 +179,7 @@
     {
       "id": "b-re-01",
       "chapterId": "ch-nondim",
-      "prompt": "[레이놀즈수 ①수식] 레이놀즈 수(Re)를 밀도 ρ, 유속 V, 특성길이 L, 점성계수 μ로 나타내면 Re = ____ (= VL/ν) 이다.",
+      "prompt": "[레이놀즈수 ①수식] 레이놀즈 수(Re)를 밀도 ρ, 유속 V, 특성길이 L, 점성계수 μ로 나타내면 Re = ____ 이다.",
       "answer": "ρVL/μ",
       "aliases": ["VL/ν", "rhoVL/mu", "ρVLμ"],
       "choices": [
@@ -195,7 +195,7 @@
     {
       "id": "b-re-02",
       "chapterId": "ch-nondim",
-      "prompt": "[레이놀즈수 ②힘의 비] 레이놀즈 수는 유체 유동에서 관성력(F_I)과 ____(F_V)의 비로 정의되는 무차원수이다.",
+      "prompt": "[레이놀즈수 ②힘의 비] 레이놀즈 수는 유체 유동에서 관성력과 ____의 비로 정의되는 무차원수이다.",
       "answer": "점성력",
       "aliases": ["점성 저항력", "viscous force"],
       "choices": [
@@ -243,7 +243,7 @@
     {
       "id": "b-fr-02",
       "chapterId": "ch-nondim",
-      "prompt": "[프루드수 ②힘의 비] 프루드 수는 유체 유동에서 관성력(F_I)과 ____(F_G)의 비의 제곱근으로 정의된다.",
+      "prompt": "[프루드수 ②힘의 비] 프루드 수는 유체 유동에서 관성력과 ____의 비의 제곱근으로 정의된다.",
       "answer": "중력",
       "aliases": ["gravitational force"],
       "choices": [
@@ -339,7 +339,7 @@
     {
       "id": "b-st-02",
       "chapterId": "ch-nondim",
-      "prompt": "[스트로홀수 ②물리량 비] 스트로홀 수는 유체의 특성 유동 시간(L/V)을 진동 ____(1/f)로 나눈 무차원수이다.",
+      "prompt": "[스트로홀수 ②물리량 비] 스트로홀 수는 유체의 특성 유동 시간(L/V)을 진동 ____로 나눈 무차원수이다.",
       "answer": "주기",
       "aliases": ["진동 주기", "진동주기", "period"],
       "choices": [
@@ -355,7 +355,7 @@
     {
       "id": "b-st-03",
       "chapterId": "ch-nondim",
-      "prompt": "[스트로홀수 ③의미] 스트로홀 수는 물체 후류에서 주기적으로 떨어져 나오는 ____(Vortex shedding) 같은 비정상 진동 유동의 주파수 특성을 나타낸다.",
+      "prompt": "[스트로홀수 ③의미] 스트로홀 수는 물체 후류에서 주기적으로 떨어져 나오는 ____ 같은 비정상 진동 유동의 주파수 특성을 나타낸다.",
       "answer": "와류방출",
       "aliases": ["와류 방출", "와류", "칼만 와류", "vortex shedding"],
       "choices": [
@@ -371,7 +371,7 @@
     {
       "id": "b-bn-01",
       "chapterId": "ch-formula",
-      "prompt": "[베르누이 ①수식] 비압축성·비점성 정상 유선 위에서 정압 P, 동압 ____, 위치압 ρgz 의 합은 일정하다(P + ½ρV² + ρgz = C).",
+      "prompt": "[베르누이 ①수식] 비압축성·비점성 정상 유선 위에서 정압 P, 동압 ____, 위치압 ρgz 의 합은 일정하다.",
       "answer": "½ρV²",
       "aliases": ["1/2ρV²", "0.5ρV²", "1/2*ρ*V^2"],
       "choices": [
@@ -419,7 +419,7 @@
     {
       "id": "b-ft-01",
       "chapterId": "ch-formula",
-      "prompt": "[푸리에 ①수식] 연속 푸리에 변환 식 F(ω) = ∫_{-∞}^{∞} f(t) · ____ dt 에서 시간 신호를 각주파수 ω 성분으로 분해하는 복소지수 항은 e^(-iωt) 이다.",
+      "prompt": "[푸리에 ①수식] 연속 푸리에 변환 식 F(ω) = ∫_{-∞}^{∞} f(t) · ____ dt 에서 빈칸에 들어갈 복소지수 항은 무엇인가?",
       "answer": "e^(-iωt)",
       "aliases": ["exp(-iωt)", "e^(-jωt)", "e^-iωt", "e^(-i2πft)"],
       "choices": [
@@ -435,7 +435,7 @@
     {
       "id": "b-ft-02",
       "chapterId": "ch-formula",
-      "prompt": "[푸리에 ②의미·FFT] Exp3에서 하이드로폰으로 계측한 시간-압력(시계열) 데이터를 ____(주파수 스펙트럼) 데이터로 변환해 발생 신호의 주파수 피크를 확인한다.",
+      "prompt": "[푸리에 ②의미·FFT] Exp3에서 하이드로폰으로 계측한 시간-압력(시계열) 데이터를 ____ 데이터로 변환해 발생 신호의 피크를 확인한다.",
       "answer": "주파수 계열",
       "aliases": ["주파수계열", "주파수 영역", "주파수영역", "주파수"],
       "choices": [
@@ -483,7 +483,7 @@
     {
       "id": "b-2d-03",
       "chapterId": "ch-formula",
-      "prompt": "[2D 외삽 ③핵심가정] 2차원 외삽법은 모형에서 C_RM = C_TM - C_FM 을 구한 뒤, 프루드 상사 조건에서 실선과 모형의 ____가 같다고 놓는다(C_RS = C_RM).",
+      "prompt": "[2D 외삽 ③핵심가정] 2차원 외삽법은 모형에서 C_RM = C_TM - C_FM 을 구한 뒤, 프루드 상사 조건에서 실선과 모형의 ____가 같다고 놓는다.",
       "answer": "잉여저항계수",
       "aliases": ["잉여저항 계수", "잔여저항계수", "C_R", "CR"],
       "choices": [
@@ -515,7 +515,7 @@
     {
       "id": "b-tm-01",
       "chapterId": "ch-terms",
-      "prompt": "[핵심 용어 ①] 물리 방정식에서 덧셈·뺄셈으로 연결된 모든 항은 반드시 동일한 차원을 가져야 한다는 원리를 ____(Dimensional Homogeneity)이라 한다.",
+      "prompt": "[핵심 용어 ①] 물리 방정식에서 덧셈·뺄셈으로 연결된 모든 항은 반드시 동일한 차원을 가져야 한다는 원리를 ____이라 한다.",
       "answer": "차원동질성",
       "aliases": ["차원 동질성", "Dimensional Homogeneity", "차원의 동질성"],
       "choices": [
@@ -547,7 +547,7 @@
     {
       "id": "b-tm-03",
       "chapterId": "ch-terms",
-      "prompt": "[핵심 용어 ③] 센서 교정 시 하중을 증가시킬 때(Ascending)와 감소시킬 때(Descending) 동일 하중에서 출력값이 서로 다르게 나타나는 오차 특성을 ____(Hysteresis)이라 한다.",
+      "prompt": "[핵심 용어 ③] 센서 교정 시 하중을 증가시킬 때와 감소시킬 때 동일 하중에서 출력값이 서로 다르게 나타나는 오차 특성을 ____이라 한다.",
       "answer": "이력현상",
       "aliases": ["이력 현상", "히스테리시스", "Hysteresis"],
       "choices": [
@@ -726,7 +726,7 @@
       "id": "fb-07",
       "chapterId": "ch-formula",
       "title": "피토관 유속 산출 공식",
-      "prompt": "동압차 ΔP = ½ρV² 로부터 유속 V를 구하는 공식을 조합하세요.",
+      "prompt": "피토관으로 계측한 동압차 ΔP와 유체 밀도 ρ로 유속 V를 구하는 공식을 조합하세요.",
       "prefix": "V =",
       "answerBlocks": ["√(", "2ΔP", "/", "ρ", ")"],
       "distractors": ["½ΔP", "gL"],
@@ -768,13 +768,13 @@
       "prompt": "모형 전저항에서 실선 전저항계수까지 이어지는 2D 외삽법 5단계를 순서대로 조립하세요.",
       "prefix": "순서:",
       "answerBlocks": [
-        "① C_TM = R_TM/(½ρV_M²S_M)",
-        "② C_FM 계산",
-        "③ C_RM = C_TM - C_FM",
-        "④ C_RS = C_RM",
-        "⑤ C_TS = C_RS + C_FS + C_AS"
+        "C_TM = R_TM/(½ρV_M²S_M)",
+        "C_FM 계산",
+        "C_RM = C_TM - C_FM",
+        "C_RS = C_RM",
+        "C_TS = C_RS + C_FS + C_AS"
       ],
-      "distractors": ["C_WS = C_WM (3D 방식)"],
+      "distractors": ["C_WS = C_WM"],
       "joiner": " → ",
       "explanation": "빼고(C_RM = C_TM - C_FM) → 넘기고(C_RS = C_RM) → 더한다(C_TS = C_RS + C_FS + C_AS) 흐름을 기억하세요!",
       "sourceHint": "치트시트 7 · 기출 1순위",
