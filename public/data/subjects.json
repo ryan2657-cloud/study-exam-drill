@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "subjects": [
     {
-      "id": "world-culture-2026",
-      "title": "공학도를 위한 세계문화 기말고사",
-      "description": "중국 · 중동/북아프리카 · 동남아(4~7) · 온라인 동영상 | 빈칸 68문항 · 서술형 5문항",
-      "dataPath": "./data/world-culture-2026.json",
+      "id": "eem-2026",
+      "title": "계측공학실험 기말고사",
+      "description": "C07 차원해석·무차원수 · 2D 외삽법 · Exp1~5 핵심 | 빈칸 40문항 · 서술/계산 13문항",
+      "dataPath": "./data/eem-2026.json",
       "examConfig": {
         "totalQuestions": 20,
         "multiCorrectRatio": 0.6,

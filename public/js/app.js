@@ -1,17 +1,17 @@
-import { loadSubjectData, loadSubjects } from './dataLoader.js?v=20261217-01';
+import { loadSubjectData, loadSubjects } from './dataLoader.js?v=20261218-01';
 import {
   filterQuestionsByChapters,
   gradeBlankInput,
   gradeQuestion,
   shuffleArray,
   shuffleQuestionChoices,
-} from './quizEngine.js?v=20261217-01';
+} from './quizEngine.js?v=20261218-01';
 import {
   getSubjectProgress,
   loadAppState,
   saveAppState,
   updateSubjectProgress,
-} from './storage.js?v=20261217-01';
+} from './storage.js?v=20261218-01';
 
 const THEME_STORAGE_KEY = 'exam-drill-app:theme';
 

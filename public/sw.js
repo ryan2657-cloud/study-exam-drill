@@ -1,17 +1,17 @@
-const CACHE_NAME = 'exam-drill-cache-v21';
+const CACHE_NAME = 'exam-drill-cache-v22';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=20261217-02',
+  './styles.css?v=20261218-01',
   './manifest.webmanifest',
   './icon.svg',
-  './js/app.js?v=20261217-01',
-  './js/dataLoader.js?v=20261217-01',
-  './js/quizEngine.js?v=20261217-01',
-  './js/storage.js?v=20261217-01',
-  './js/studyFormatter.js?v=20261217-01',
+  './js/app.js?v=20261218-01',
+  './js/dataLoader.js?v=20261218-01',
+  './js/quizEngine.js?v=20261218-01',
+  './js/storage.js?v=20261218-01',
+  './js/studyFormatter.js?v=20261218-01',
   './data/subjects.json',
-  './data/world-culture-2026.json',
+  './data/eem-2026.json',
 ];
 
 self.addEventListener('install', (event) => {
