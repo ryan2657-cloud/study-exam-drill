@@ -2295,3 +2295,44 @@ body {
   color: var(--danger);
   font-weight: 700;
 }
+
+/* 원클릭 고정 슬롯 조합 스타일 */
+.formula-slot-btn {
+  min-width: 78px;
+  min-height: 46px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 2px dashed var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+}
+
+.formula-slot-btn.is-active-slot {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.formula-slot-btn.is-filled-slot {
+  border-style: solid;
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.formula-slot-btn:disabled {
+  cursor: default;
+  opacity: 0.9;
+}
+
+.formula-chip {
+  min-height: 46px;
+  padding: 10px 16px;
+  cursor: pointer;
+}

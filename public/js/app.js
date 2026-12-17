@@ -1,17 +1,17 @@
-import { loadSubjectData, loadSubjects } from './dataLoader.js?v=20261218-04';
+import { loadSubjectData, loadSubjects } from './dataLoader.js?v=20261218-05';
 import {
   filterQuestionsByChapters,
   gradeBlankInput,
   gradeQuestion,
   shuffleArray,
   shuffleQuestionChoices,
-} from './quizEngine.js?v=20261218-04';
+} from './quizEngine.js?v=20261218-05';
 import {
   getSubjectProgress,
   loadAppState,
   saveAppState,
   updateSubjectProgress,
-} from './storage.js?v=20261218-04';
+} from './storage.js?v=20261218-05';
 
 const THEME_STORAGE_KEY = 'exam-drill-app:theme';
 
@@ -111,7 +111,7 @@ let biDeck = [];
 let biIndex = 0;
 let biCurrentResult = null;
 let fbSelectedIds = [];
-let fbDragPayload = null;
+let fbActiveSlot = 0;
 
 // 3. 서술형 점진적 가림막 상태
 let essayFilter = 'all'; // 'all' | 'unmastered'
@@ -602,10 +602,30 @@ function submitBlankInput(q, rawValue) {
   renderBlankInputStage();
 }
 
+function initFormulaSlotsFor(q) {
+  const len = Array.isArray(q?.answerBlocks) ? q.answerBlocks.length : 0;
+  fbSelectedIds = Array(len).fill(null);
+  fbActiveSlot = 0;
+}
+
+function findNextEmptySlot(slots, fromIdx = 0) {
+  for (let i = fromIdx; i < slots.length; i += 1) {
+    if (!slots[i]) return i;
+  }
+  for (let i = 0; i < fromIdx; i += 1) {
+    if (!slots[i]) return i;
+  }
+  return Math.max(0, slots.length - 1);
+}
+
 function renderFormulaBlockCard(q) {
   const progress = getCurrentProgress();
   const isCompleted = progress.completedConceptIds.includes(q.id);
   const tokenMap = new Map((q.poolTokens ?? []).map((t) => [t.uid, t]));
+  const slotCount = q.answerBlocks.length;
+  if (fbSelectedIds.length !== slotCount) {
+    initFormulaSlotsFor(q);
+  }
 
   const card = createEl('div', 'question-card');
   const meta = createEl('div', 'question-meta');
@@ -630,95 +650,55 @@ function renderFormulaBlockCard(q) {
   if (q.title) card.appendChild(createEl('h3', 'essay-prompt', q.title));
   card.appendChild(createEl('p', 'muted', q.prompt));
 
-  // 조합 슬롯 (드롭존)
+  // 원클릭 고정 슬롯 영역
   const dropzone = createEl('div', 'formula-dropzone');
   if (q.prefix) {
     dropzone.appendChild(createEl('span', 'formula-prefix', q.prefix));
   }
 
-  dropzone.addEventListener('dragover', (e) => {
-    if (biCurrentResult) return;
-    e.preventDefault();
-    dropzone.classList.add('is-drag-over');
-  });
-  dropzone.addEventListener('dragleave', () => {
-    dropzone.classList.remove('is-drag-over');
-  });
-  dropzone.addEventListener('drop', (e) => {
-    if (biCurrentResult) return;
-    e.preventDefault();
-    dropzone.classList.remove('is-drag-over');
-    if (!fbDragPayload) return;
-    const { uid, source } = fbDragPayload;
-    fbDragPayload = null;
-    if (source === 'palette' && !fbSelectedIds.includes(uid)) {
-      fbSelectedIds = [...fbSelectedIds, uid];
-      renderBlankInputStage();
-    }
-  });
-
-  if (fbSelectedIds.length === 0) {
-    dropzone.appendChild(
-      createEl('span', 'formula-placeholder', '아래 블록을 클릭하거나 여기로 드래그해 공식을 조립하세요')
+  for (let idx = 0; idx < slotCount; idx += 1) {
+    const uid = fbSelectedIds[idx];
+    const token = uid ? tokenMap.get(uid) : null;
+    const isActive = !biCurrentResult && idx === fbActiveSlot;
+    const slotBtn = createEl(
+      'button',
+      `formula-slot-btn ${token ? 'is-filled-slot' : ''} ${isActive ? 'is-active-slot' : ''}`,
+      token ? token.text : `${idx + 1}번 칸`
     );
-  } else {
-    fbSelectedIds.forEach((uid, idx) => {
-      const token = tokenMap.get(uid);
-      if (!token) return;
-      const chip = createEl('button', 'formula-chip is-placed', token.text);
-      chip.type = 'button';
-      chip.draggable = !biCurrentResult;
-      chip.disabled = Boolean(biCurrentResult);
-      chip.title = '클릭하면 제거, 드래그하면 순서 이동';
-      chip.addEventListener('click', () => {
-        if (biCurrentResult) return;
-        fbSelectedIds = fbSelectedIds.filter((id) => id !== uid);
-        renderBlankInputStage();
-      });
-      chip.addEventListener('dragstart', () => {
-        fbDragPayload = { uid, source: 'slot', index: idx };
-      });
-      chip.addEventListener('dragover', (e) => {
-        if (biCurrentResult) return;
-        e.preventDefault();
-      });
-      chip.addEventListener('drop', (e) => {
-        if (biCurrentResult) return;
-        e.preventDefault();
-        e.stopPropagation();
-        if (!fbDragPayload) return;
-        const { uid: dragUid, source } = fbDragPayload;
-        fbDragPayload = null;
-        const next = fbSelectedIds.filter((id) => id !== dragUid);
-        const insertAt = source === 'slot' ? next.indexOf(uid) : idx;
-        if (insertAt >= 0) next.splice(insertAt, 0, dragUid);
-        else next.push(dragUid);
-        fbSelectedIds = next;
-        renderBlankInputStage();
-      });
-      dropzone.appendChild(chip);
+    slotBtn.type = 'button';
+    slotBtn.disabled = Boolean(biCurrentResult);
+    slotBtn.title = token ? '클릭하면 이 칸을 비우고 바로 교체합니다' : '클릭하면 이 칸부터 채웁니다';
+    slotBtn.addEventListener('click', () => {
+      if (biCurrentResult) return;
+      if (fbSelectedIds[idx]) {
+        fbSelectedIds[idx] = null;
+      }
+      fbActiveSlot = idx;
+      renderBlankInputStage();
     });
+    dropzone.appendChild(slotBtn);
   }
   card.appendChild(dropzone);
 
-  // 아래 기호 블록 팔레트
+  // 아래 기호 블록 팔레트 (클릭 1번으로 활성 칸에 즉시 배치)
   const palette = createEl('div', 'formula-palette');
-  const remaining = (q.poolTokens ?? []).filter((t) => !fbSelectedIds.includes(t.uid));
+  const usedSet = new Set(fbSelectedIds.filter(Boolean));
+  const remaining = (q.poolTokens ?? []).filter((t) => !usedSet.has(t.uid));
   if (remaining.length === 0) {
-    palette.appendChild(createEl('span', 'muted', '모든 블록을 배치했습니다. 위 블록을 클릭해 뺄 수 있습니다.'));
+    palette.appendChild(createEl('span', 'muted', '모든 블록을 배치했습니다. 바꿀 칸을 클릭하면 바로 교체됩니다.'));
   } else {
     for (const token of remaining) {
       const chip = createEl('button', 'formula-chip', token.text);
       chip.type = 'button';
-      chip.draggable = !biCurrentResult;
       chip.disabled = Boolean(biCurrentResult);
       chip.addEventListener('click', () => {
         if (biCurrentResult) return;
-        fbSelectedIds = [...fbSelectedIds, token.uid];
+        const targetIdx = fbSelectedIds[fbActiveSlot]
+          ? findNextEmptySlot(fbSelectedIds, fbActiveSlot)
+          : fbActiveSlot;
+        fbSelectedIds[targetIdx] = token.uid;
+        fbActiveSlot = findNextEmptySlot(fbSelectedIds, targetIdx + 1);
         renderBlankInputStage();
-      });
-      chip.addEventListener('dragstart', () => {
-        fbDragPayload = { uid: token.uid, source: 'palette' };
       });
       palette.appendChild(chip);
     }
@@ -726,10 +706,11 @@ function renderFormulaBlockCard(q) {
   card.appendChild(palette);
 
   // 액션 버튼
+  const filledCount = fbSelectedIds.filter(Boolean).length;
   const actions = createEl('div', 'formula-actions');
-  const checkBtn = createEl('button', 'btn btn-primary', '조합 채점하기');
+  const checkBtn = createEl('button', 'btn btn-primary btn-nav', '조합 채점하기');
   checkBtn.type = 'button';
-  checkBtn.disabled = Boolean(biCurrentResult) || fbSelectedIds.length === 0;
+  checkBtn.disabled = Boolean(biCurrentResult) || filledCount < slotCount;
   checkBtn.addEventListener('click', () => {
     clearAutoAdvance();
     const userTexts = fbSelectedIds.map((uid) => tokenMap.get(uid)?.text ?? '');
@@ -765,22 +746,37 @@ function renderFormulaBlockCard(q) {
         if (activeMode !== 'blank-input') return;
         biIndex = Math.min(biDeck.length - 1, biIndex + 1);
         biCurrentResult = null;
-        fbSelectedIds = [];
+        initFormulaSlotsFor(biDeck[biIndex]);
         renderBlankInputStage();
       }, 1000);
     }
   });
 
-  const resetBtn = createEl('button', 'btn btn-ghost', '↺ 다시 조립');
+  const undoBtn = createEl('button', 'btn btn-secondary', '⌫ 한 칸 지우기');
+  undoBtn.type = 'button';
+  undoBtn.disabled = Boolean(biCurrentResult) || filledCount === 0;
+  undoBtn.addEventListener('click', () => {
+    for (let i = slotCount - 1; i >= 0; i -= 1) {
+      if (fbSelectedIds[i]) {
+        fbSelectedIds[i] = null;
+        fbActiveSlot = i;
+        break;
+      }
+    }
+    renderBlankInputStage();
+  });
+
+  const resetBtn = createEl('button', 'btn btn-ghost', '↺ 전체 비우기');
   resetBtn.type = 'button';
   resetBtn.addEventListener('click', () => {
     clearAutoAdvance();
-    fbSelectedIds = [];
+    initFormulaSlotsFor(q);
     biCurrentResult = null;
     renderBlankInputStage();
   });
 
   actions.appendChild(checkBtn);
+  actions.appendChild(undoBtn);
   actions.appendChild(resetBtn);
   card.appendChild(actions);
 
@@ -811,7 +807,7 @@ function renderFormulaBlockCard(q) {
     clearAutoAdvance();
     biIndex = Math.max(0, biIndex - 1);
     biCurrentResult = null;
-    fbSelectedIds = [];
+    initFormulaSlotsFor(biDeck[biIndex]);
     renderBlankInputStage();
   });
 
@@ -822,7 +818,7 @@ function renderFormulaBlockCard(q) {
     clearAutoAdvance();
     biIndex = Math.min(biDeck.length - 1, biIndex + 1);
     biCurrentResult = null;
-    fbSelectedIds = [];
+    initFormulaSlotsFor(biDeck[biIndex]);
     renderBlankInputStage();
   });
 
